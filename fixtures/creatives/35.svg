@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1430" height="1430" viewBox="0 0 1430 1430" font-family="sans-serif">
+  <defs><linearGradient id="scene" x2="1" y2="1"><stop stop-color="#150e23"/><stop offset="1" stop-color="#233855"/></linearGradient></defs>
+  <rect width="100%" height="100%" fill="url(#scene)"/><circle cx="972.4000000000001" cy="800.8000000000001" r="328.90000000000003" stroke="#f0e5ff" opacity=".24" fill="none" stroke-width="3"/>
+  <text x="143" y="143" font-size="50.050000000000004" fill="#efe3ff">MOONLINE</text>
+  <g><rect x="396.11" y="200.20000000000002" width="557.7" height="143" fill="#171126" rx="4"/>
+    <text x="674.96" y="280.28000000000003" dominant-baseline="middle" text-anchor="middle" font-size="51.48" fill="#ece8ff">TICKET OFFER</text></g><g><rect x="614.9" y="1196.91" width="386.1" height="85.8" fill="#ece8ff" rx="4"/>
+    <text x="807.95" y="1244.958" dominant-baseline="middle" text-anchor="middle" font-size="30.887999999999998" fill="#211633">TICKET DISCLOSURE</text></g></svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="1340" viewBox="0 0 1340 1340" font-family="sans-serif">
+  <defs><linearGradient id="scene" x2="1" y2="1"><stop stop-color="#150e23"/><stop offset="1" stop-color="#8e4335"/></linearGradient></defs>
+  <rect width="100%" height="100%" fill="url(#scene)"/><circle cx="911.2" cy="750.4000000000001" r="308.2" stroke="#f0e5ff" opacity=".24" fill="none" stroke-width="3"/>
+  <text x="134" y="134" font-size="46.900000000000006" fill="#efe3ff">ANTENNA CLUB</text>
+  <g><rect x="462.3" y="1045.2" width="442.20000000000005" height="120.6" fill="#171126" rx="4"/>
+    <text x="683.4000000000001" y="1112.736" dominant-baseline="middle" text-anchor="middle" font-size="43.416" fill="#ece8ff">DISCLOSURE</text></g></svg>

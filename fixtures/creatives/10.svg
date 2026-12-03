@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1108" height="1385" viewBox="0 0 1108 1385" font-family="sans-serif">
+  <defs><linearGradient id="scene" x2="1" y2="1"><stop stop-color="#150e23"/><stop offset="1" stop-color="#43295a"/></linearGradient></defs>
+  <rect width="100%" height="100%" fill="url(#scene)"/><circle cx="753.44" cy="775.6" r="254.84" stroke="#f0e5ff" opacity=".24" fill="none" stroke-width="3"/>
+  <text x="110.80000000000001" y="138.5" font-size="38.78" fill="#efe3ff">QUIET DYNAMO</text>
+  <g><rect x="211.62800000000001" y="290.84999999999997" width="265.92" height="138.5" fill="#171126" rx="4"/>
+    <text x="344.588" y="368.40999999999997" dominant-baseline="middle" text-anchor="middle" font-size="49.86" fill="#ece8ff">LOGO</text></g><g><rect x="354.56" y="569.235" width="332.4" height="193.9" fill="#ece8ff" rx="4"/>
+    <text x="520.76" y="677.8190000000001" dominant-baseline="middle" text-anchor="middle" font-size="50.36363636363635" fill="#211633">MAIN OFFER</text></g><g><rect x="465.35999999999996" y="983.3499999999999" width="265.92" height="69.25" fill="#171126" rx="4"/>
+    <text x="598.3199999999999" y="1022.1299999999999" dominant-baseline="middle" text-anchor="middle" font-size="24.93" fill="#ece8ff">DISCLOSURE</text></g></svg>

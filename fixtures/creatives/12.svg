@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="983" height="1475" viewBox="0 0 983 1475" font-family="sans-serif">
+  <defs><linearGradient id="scene" x2="1" y2="1"><stop stop-color="#150e23"/><stop offset="1" stop-color="#68274e"/></linearGradient></defs>
+  <rect width="100%" height="100%" fill="url(#scene)"/><circle cx="668.44" cy="826.0000000000001" r="226.09" stroke="#f0e5ff" opacity=".24" fill="none" stroke-width="3"/>
+  <text x="98.30000000000001" y="147.5" font-size="34.405" fill="#efe3ff">SILVER GRID</text>
+  <g><rect x="199.549" y="309.75" width="235.92" height="147.5" fill="#171126" rx="4"/>
+    <text x="317.509" y="392.35" dominant-baseline="middle" text-anchor="middle" font-size="53.1" fill="#ece8ff">LOGO</text></g><g><rect x="314.56" y="623.9250000000001" width="294.9" height="206.50000000000003" fill="#ece8ff" rx="4"/>
+    <text x="462.01" y="739.565" dominant-baseline="middle" text-anchor="middle" font-size="44.68181818181817" fill="#211633">MAIN OFFER</text></g><g><rect x="412.85999999999996" y="1047.25" width="235.92" height="73.75" fill="#171126" rx="4"/>
+    <text x="530.8199999999999" y="1088.55" dominant-baseline="middle" text-anchor="middle" font-size="26.55" fill="#ece8ff">DISCLOSURE</text></g></svg>

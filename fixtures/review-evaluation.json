@@ -1,0 +1,6554 @@
+[
+  {
+    "name": "Night Transit · clean",
+    "category": "clean",
+    "split": "development",
+    "expected": "Ready",
+    "rationale": "All required rectangles lie inside the centered rule safe area and clear its masks.",
+    "campaign": {
+      "name": "Night Transit · clean",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Night Transit · clean",
+          "src": "",
+          "w": 980,
+          "h": 980,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.17,
+              "y": 0.21,
+              "w": 0.24,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Main offer",
+              "name": "Main offer",
+              "type": "Offer",
+              "x": 0.32,
+              "y": 0.39,
+              "w": 0.3,
+              "h": 0.14,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.42,
+              "y": 0.71,
+              "w": 0.24,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "square-feed",
+            "name": "Square Feed",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.05,
+              "w": 0.92,
+              "h": 0.9
+            },
+            "masks": [],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Studio Kilo · clean",
+    "category": "clean",
+    "split": "development",
+    "expected": "Ready",
+    "rationale": "All required rectangles lie inside the centered rule safe area and clear its masks.",
+    "campaign": {
+      "name": "Studio Kilo · clean",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Studio Kilo · clean",
+          "src": "",
+          "w": 820,
+          "h": 1025,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.17600000000000002,
+              "y": 0.21,
+              "w": 0.24,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Main offer",
+              "name": "Main offer",
+              "type": "Offer",
+              "x": 0.32,
+              "y": 0.396,
+              "w": 0.3,
+              "h": 0.14,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.42,
+              "y": 0.71,
+              "w": 0.24,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "portrait-feed",
+            "name": "Portrait Feed",
+            "w": 4,
+            "h": 5,
+            "ratio": "4:5",
+            "version": "1.0",
+            "safe": {
+              "x": 0.035,
+              "y": 0.055,
+              "w": 0.93,
+              "h": 0.89
+            },
+            "masks": [
+              {
+                "x": 0.84,
+                "y": 0.05,
+                "w": 0.16,
+                "h": 0.15,
+                "name": "Badge"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Saffron Room · clean",
+    "category": "clean",
+    "split": "development",
+    "expected": "Ready",
+    "rationale": "All required rectangles lie inside the centered rule safe area and clear its masks.",
+    "campaign": {
+      "name": "Saffron Room · clean",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Saffron Room · clean",
+          "src": "",
+          "w": 803,
+          "h": 1070,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.18200000000000002,
+              "y": 0.21,
+              "w": 0.24,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Main offer",
+              "name": "Main offer",
+              "type": "Offer",
+              "x": 0.32,
+              "y": 0.402,
+              "w": 0.3,
+              "h": 0.14,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.42,
+              "y": 0.71,
+              "w": 0.24,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "discovery-tile",
+            "name": "Discovery Tile",
+            "w": 3,
+            "h": 4,
+            "ratio": "3:4",
+            "version": "1.0",
+            "safe": {
+              "x": 0.025,
+              "y": 0.04,
+              "w": 0.95,
+              "h": 0.92
+            },
+            "masks": [
+              {
+                "x": 0,
+                "y": 0.95,
+                "w": 1,
+                "h": 0.05,
+                "name": "Caption"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Afterglow · clean",
+    "category": "clean",
+    "split": "development",
+    "expected": "Ready",
+    "rationale": "All required rectangles lie inside the centered rule safe area and clear its masks.",
+    "campaign": {
+      "name": "Afterglow · clean",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Afterglow · clean",
+          "src": "",
+          "w": 743,
+          "h": 1115,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.188,
+              "y": 0.21,
+              "w": 0.24,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Main offer",
+              "name": "Main offer",
+              "type": "Offer",
+              "x": 0.32,
+              "y": 0.40800000000000003,
+              "w": 0.3,
+              "h": 0.14,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.42,
+              "y": 0.71,
+              "w": 0.24,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "portrait-card",
+            "name": "Portrait Card",
+            "w": 2,
+            "h": 3,
+            "ratio": "2:3",
+            "version": "1.0",
+            "safe": {
+              "x": 0.028,
+              "y": 0.07,
+              "w": 0.944,
+              "h": 0.86
+            },
+            "masks": [],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "North Circuit · clean",
+    "category": "clean",
+    "split": "development",
+    "expected": "Ready",
+    "rationale": "All required rectangles lie inside the centered rule safe area and clear its masks.",
+    "campaign": {
+      "name": "North Circuit · clean",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "North Circuit · clean",
+          "src": "",
+          "w": 1160,
+          "h": 1160,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.194,
+              "y": 0.21,
+              "w": 0.24,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Main offer",
+              "name": "Main offer",
+              "type": "Offer",
+              "x": 0.32,
+              "y": 0.41400000000000003,
+              "w": 0.3,
+              "h": 0.14,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.42,
+              "y": 0.71,
+              "w": 0.24,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "square-feed",
+            "name": "Square Feed",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.05,
+              "w": 0.92,
+              "h": 0.9
+            },
+            "masks": [],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Velvet Relay · clean",
+    "category": "clean",
+    "split": "development",
+    "expected": "Ready",
+    "rationale": "All required rectangles lie inside the centered rule safe area and clear its masks.",
+    "campaign": {
+      "name": "Velvet Relay · clean",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Velvet Relay · clean",
+          "src": "",
+          "w": 964,
+          "h": 1205,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.2,
+              "y": 0.21,
+              "w": 0.24,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Main offer",
+              "name": "Main offer",
+              "type": "Offer",
+              "x": 0.32,
+              "y": 0.42000000000000004,
+              "w": 0.3,
+              "h": 0.14,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.42,
+              "y": 0.71,
+              "w": 0.24,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "portrait-feed",
+            "name": "Portrait Feed",
+            "w": 4,
+            "h": 5,
+            "ratio": "4:5",
+            "version": "1.0",
+            "safe": {
+              "x": 0.035,
+              "y": 0.055,
+              "w": 0.93,
+              "h": 0.89
+            },
+            "masks": [
+              {
+                "x": 0.84,
+                "y": 0.05,
+                "w": 0.16,
+                "h": 0.15,
+                "name": "Badge"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Orbit Garden · clean",
+    "category": "clean",
+    "split": "development",
+    "expected": "Ready",
+    "rationale": "All required rectangles lie inside the centered rule safe area and clear its masks.",
+    "campaign": {
+      "name": "Orbit Garden · clean",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Orbit Garden · clean",
+          "src": "",
+          "w": 938,
+          "h": 1250,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.17300000000000001,
+              "y": 0.21,
+              "w": 0.24,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Main offer",
+              "name": "Main offer",
+              "type": "Offer",
+              "x": 0.32,
+              "y": 0.393,
+              "w": 0.3,
+              "h": 0.14,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.42,
+              "y": 0.71,
+              "w": 0.24,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "discovery-tile",
+            "name": "Discovery Tile",
+            "w": 3,
+            "h": 4,
+            "ratio": "3:4",
+            "version": "1.0",
+            "safe": {
+              "x": 0.025,
+              "y": 0.04,
+              "w": 0.95,
+              "h": 0.92
+            },
+            "masks": [
+              {
+                "x": 0,
+                "y": 0.95,
+                "w": 1,
+                "h": 0.05,
+                "name": "Caption"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Chroma Foundry · clean",
+    "category": "clean",
+    "split": "development",
+    "expected": "Ready",
+    "rationale": "All required rectangles lie inside the centered rule safe area and clear its masks.",
+    "campaign": {
+      "name": "Chroma Foundry · clean",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Chroma Foundry · clean",
+          "src": "",
+          "w": 863,
+          "h": 1295,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.17900000000000002,
+              "y": 0.21,
+              "w": 0.24,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Main offer",
+              "name": "Main offer",
+              "type": "Offer",
+              "x": 0.32,
+              "y": 0.399,
+              "w": 0.3,
+              "h": 0.14,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.42,
+              "y": 0.71,
+              "w": 0.24,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "portrait-card",
+            "name": "Portrait Card",
+            "w": 2,
+            "h": 3,
+            "ratio": "2:3",
+            "version": "1.0",
+            "safe": {
+              "x": 0.028,
+              "y": 0.07,
+              "w": 0.944,
+              "h": 0.86
+            },
+            "masks": [],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Antenna Club · clean",
+    "category": "clean",
+    "split": "held-out",
+    "expected": "Ready",
+    "rationale": "All required rectangles lie inside the centered rule safe area and clear its masks.",
+    "campaign": {
+      "name": "Antenna Club · clean",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Antenna Club · clean",
+          "src": "",
+          "w": 1340,
+          "h": 1340,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.185,
+              "y": 0.21,
+              "w": 0.24,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Main offer",
+              "name": "Main offer",
+              "type": "Offer",
+              "x": 0.32,
+              "y": 0.405,
+              "w": 0.3,
+              "h": 0.14,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.42,
+              "y": 0.71,
+              "w": 0.24,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "square-feed",
+            "name": "Square Feed",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.05,
+              "w": 0.92,
+              "h": 0.9
+            },
+            "masks": [],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Quiet Dynamo · clean",
+    "category": "clean",
+    "split": "held-out",
+    "expected": "Ready",
+    "rationale": "All required rectangles lie inside the centered rule safe area and clear its masks.",
+    "campaign": {
+      "name": "Quiet Dynamo · clean",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Quiet Dynamo · clean",
+          "src": "",
+          "w": 1108,
+          "h": 1385,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.191,
+              "y": 0.21,
+              "w": 0.24,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Main offer",
+              "name": "Main offer",
+              "type": "Offer",
+              "x": 0.32,
+              "y": 0.41100000000000003,
+              "w": 0.3,
+              "h": 0.14,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.42,
+              "y": 0.71,
+              "w": 0.24,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "portrait-feed",
+            "name": "Portrait Feed",
+            "w": 4,
+            "h": 5,
+            "ratio": "4:5",
+            "version": "1.0",
+            "safe": {
+              "x": 0.035,
+              "y": 0.055,
+              "w": 0.93,
+              "h": 0.89
+            },
+            "masks": [
+              {
+                "x": 0.84,
+                "y": 0.05,
+                "w": 0.16,
+                "h": 0.15,
+                "name": "Badge"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Moonline · clean",
+    "category": "clean",
+    "split": "held-out",
+    "expected": "Ready",
+    "rationale": "All required rectangles lie inside the centered rule safe area and clear its masks.",
+    "campaign": {
+      "name": "Moonline · clean",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Moonline · clean",
+          "src": "",
+          "w": 1073,
+          "h": 1430,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.197,
+              "y": 0.21,
+              "w": 0.24,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Main offer",
+              "name": "Main offer",
+              "type": "Offer",
+              "x": 0.32,
+              "y": 0.41700000000000004,
+              "w": 0.3,
+              "h": 0.14,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.42,
+              "y": 0.71,
+              "w": 0.24,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "discovery-tile",
+            "name": "Discovery Tile",
+            "w": 3,
+            "h": 4,
+            "ratio": "3:4",
+            "version": "1.0",
+            "safe": {
+              "x": 0.025,
+              "y": 0.04,
+              "w": 0.95,
+              "h": 0.92
+            },
+            "masks": [
+              {
+                "x": 0,
+                "y": 0.95,
+                "w": 1,
+                "h": 0.05,
+                "name": "Caption"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Silver Grid · clean",
+    "category": "clean",
+    "split": "held-out",
+    "expected": "Ready",
+    "rationale": "All required rectangles lie inside the centered rule safe area and clear its masks.",
+    "campaign": {
+      "name": "Silver Grid · clean",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Silver Grid · clean",
+          "src": "",
+          "w": 983,
+          "h": 1475,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.203,
+              "y": 0.21,
+              "w": 0.24,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Main offer",
+              "name": "Main offer",
+              "type": "Offer",
+              "x": 0.32,
+              "y": 0.42300000000000004,
+              "w": 0.3,
+              "h": 0.14,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.42,
+              "y": 0.71,
+              "w": 0.24,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "portrait-card",
+            "name": "Portrait Card",
+            "w": 2,
+            "h": 3,
+            "ratio": "2:3",
+            "version": "1.0",
+            "safe": {
+              "x": 0.028,
+              "y": 0.07,
+              "w": 0.944,
+              "h": 0.86
+            },
+            "masks": [],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Night Transit · repairable",
+    "category": "repairable",
+    "split": "development",
+    "expected": "Needs edit",
+    "rationale": "The left-aligned vertical crop cuts the CTA or disclosure. A centered crop shifts the safe area right and clears all three.",
+    "campaign": {
+      "name": "Night Transit · repairable",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Night Transit · repairable",
+          "src": "",
+          "w": 980,
+          "h": 980,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.26,
+              "y": 0.4,
+              "w": 0.36,
+              "h": 0.095,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Book now",
+              "name": "Book now",
+              "type": "CTA",
+              "x": 0.44,
+              "y": 0.64,
+              "w": 0.17,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Age restriction",
+              "name": "Age restriction",
+              "type": "Legal",
+              "x": 0.56,
+              "y": 0.82,
+              "w": 0.15,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "vertical-story",
+            "name": "Vertical Story",
+            "w": 9,
+            "h": 16,
+            "ratio": "9:16",
+            "version": "1.0",
+            "safe": {
+              "x": 0.025,
+              "y": 0.075,
+              "w": 0.95,
+              "h": 0.85
+            },
+            "masks": [
+              {
+                "x": 0.84,
+                "y": 0.11,
+                "w": 0.16,
+                "h": 0.16,
+                "name": "Actions"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Studio Kilo · repairable",
+    "category": "repairable",
+    "split": "development",
+    "expected": "Needs edit",
+    "rationale": "The left-aligned vertical crop cuts the CTA or disclosure. A centered crop shifts the safe area right and clears all three.",
+    "campaign": {
+      "name": "Studio Kilo · repairable",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Studio Kilo · repairable",
+          "src": "",
+          "w": 1025,
+          "h": 1025,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.266,
+              "y": 0.4,
+              "w": 0.36,
+              "h": 0.095,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Book now",
+              "name": "Book now",
+              "type": "CTA",
+              "x": 0.44,
+              "y": 0.646,
+              "w": 0.17,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Age restriction",
+              "name": "Age restriction",
+              "type": "Legal",
+              "x": 0.5660000000000001,
+              "y": 0.82,
+              "w": 0.15,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "vertical-story",
+            "name": "Vertical Story",
+            "w": 9,
+            "h": 16,
+            "ratio": "9:16",
+            "version": "1.0",
+            "safe": {
+              "x": 0.025,
+              "y": 0.075,
+              "w": 0.95,
+              "h": 0.85
+            },
+            "masks": [
+              {
+                "x": 0.84,
+                "y": 0.11,
+                "w": 0.16,
+                "h": 0.16,
+                "name": "Actions"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Saffron Room · repairable",
+    "category": "repairable",
+    "split": "development",
+    "expected": "Needs edit",
+    "rationale": "The left-aligned vertical crop cuts the CTA or disclosure. A centered crop shifts the safe area right and clears all three.",
+    "campaign": {
+      "name": "Saffron Room · repairable",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Saffron Room · repairable",
+          "src": "",
+          "w": 1070,
+          "h": 1070,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.272,
+              "y": 0.4,
+              "w": 0.36,
+              "h": 0.095,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Book now",
+              "name": "Book now",
+              "type": "CTA",
+              "x": 0.44,
+              "y": 0.652,
+              "w": 0.17,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Age restriction",
+              "name": "Age restriction",
+              "type": "Legal",
+              "x": 0.5720000000000001,
+              "y": 0.82,
+              "w": 0.15,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "vertical-story",
+            "name": "Vertical Story",
+            "w": 9,
+            "h": 16,
+            "ratio": "9:16",
+            "version": "1.0",
+            "safe": {
+              "x": 0.025,
+              "y": 0.075,
+              "w": 0.95,
+              "h": 0.85
+            },
+            "masks": [
+              {
+                "x": 0.84,
+                "y": 0.11,
+                "w": 0.16,
+                "h": 0.16,
+                "name": "Actions"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Afterglow · repairable",
+    "category": "repairable",
+    "split": "development",
+    "expected": "Needs edit",
+    "rationale": "The left-aligned vertical crop cuts the CTA or disclosure. A centered crop shifts the safe area right and clears all three.",
+    "campaign": {
+      "name": "Afterglow · repairable",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Afterglow · repairable",
+          "src": "",
+          "w": 1115,
+          "h": 1115,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.278,
+              "y": 0.4,
+              "w": 0.36,
+              "h": 0.095,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Book now",
+              "name": "Book now",
+              "type": "CTA",
+              "x": 0.44,
+              "y": 0.658,
+              "w": 0.17,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Age restriction",
+              "name": "Age restriction",
+              "type": "Legal",
+              "x": 0.5780000000000001,
+              "y": 0.82,
+              "w": 0.15,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "vertical-story",
+            "name": "Vertical Story",
+            "w": 9,
+            "h": 16,
+            "ratio": "9:16",
+            "version": "1.0",
+            "safe": {
+              "x": 0.025,
+              "y": 0.075,
+              "w": 0.95,
+              "h": 0.85
+            },
+            "masks": [
+              {
+                "x": 0.84,
+                "y": 0.11,
+                "w": 0.16,
+                "h": 0.16,
+                "name": "Actions"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "North Circuit · repairable",
+    "category": "repairable",
+    "split": "development",
+    "expected": "Needs edit",
+    "rationale": "The left-aligned vertical crop cuts the CTA or disclosure. A centered crop shifts the safe area right and clears all three.",
+    "campaign": {
+      "name": "North Circuit · repairable",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "North Circuit · repairable",
+          "src": "",
+          "w": 1160,
+          "h": 1160,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.28400000000000003,
+              "y": 0.4,
+              "w": 0.36,
+              "h": 0.095,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Book now",
+              "name": "Book now",
+              "type": "CTA",
+              "x": 0.44,
+              "y": 0.664,
+              "w": 0.17,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Age restriction",
+              "name": "Age restriction",
+              "type": "Legal",
+              "x": 0.5840000000000001,
+              "y": 0.82,
+              "w": 0.15,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "vertical-story",
+            "name": "Vertical Story",
+            "w": 9,
+            "h": 16,
+            "ratio": "9:16",
+            "version": "1.0",
+            "safe": {
+              "x": 0.025,
+              "y": 0.075,
+              "w": 0.95,
+              "h": 0.85
+            },
+            "masks": [
+              {
+                "x": 0.84,
+                "y": 0.11,
+                "w": 0.16,
+                "h": 0.16,
+                "name": "Actions"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Velvet Relay · repairable",
+    "category": "repairable",
+    "split": "development",
+    "expected": "Needs edit",
+    "rationale": "The left-aligned vertical crop cuts the CTA or disclosure. A centered crop shifts the safe area right and clears all three.",
+    "campaign": {
+      "name": "Velvet Relay · repairable",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Velvet Relay · repairable",
+          "src": "",
+          "w": 1205,
+          "h": 1205,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.29000000000000004,
+              "y": 0.4,
+              "w": 0.36,
+              "h": 0.095,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Book now",
+              "name": "Book now",
+              "type": "CTA",
+              "x": 0.44,
+              "y": 0.67,
+              "w": 0.17,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Age restriction",
+              "name": "Age restriction",
+              "type": "Legal",
+              "x": 0.5900000000000001,
+              "y": 0.82,
+              "w": 0.15,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "vertical-story",
+            "name": "Vertical Story",
+            "w": 9,
+            "h": 16,
+            "ratio": "9:16",
+            "version": "1.0",
+            "safe": {
+              "x": 0.025,
+              "y": 0.075,
+              "w": 0.95,
+              "h": 0.85
+            },
+            "masks": [
+              {
+                "x": 0.84,
+                "y": 0.11,
+                "w": 0.16,
+                "h": 0.16,
+                "name": "Actions"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Orbit Garden · repairable",
+    "category": "repairable",
+    "split": "development",
+    "expected": "Needs edit",
+    "rationale": "The left-aligned vertical crop cuts the CTA or disclosure. A centered crop shifts the safe area right and clears all three.",
+    "campaign": {
+      "name": "Orbit Garden · repairable",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Orbit Garden · repairable",
+          "src": "",
+          "w": 1250,
+          "h": 1250,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.263,
+              "y": 0.4,
+              "w": 0.36,
+              "h": 0.095,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Book now",
+              "name": "Book now",
+              "type": "CTA",
+              "x": 0.44,
+              "y": 0.643,
+              "w": 0.17,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Age restriction",
+              "name": "Age restriction",
+              "type": "Legal",
+              "x": 0.5630000000000001,
+              "y": 0.82,
+              "w": 0.15,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "vertical-story",
+            "name": "Vertical Story",
+            "w": 9,
+            "h": 16,
+            "ratio": "9:16",
+            "version": "1.0",
+            "safe": {
+              "x": 0.025,
+              "y": 0.075,
+              "w": 0.95,
+              "h": 0.85
+            },
+            "masks": [
+              {
+                "x": 0.84,
+                "y": 0.11,
+                "w": 0.16,
+                "h": 0.16,
+                "name": "Actions"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Chroma Foundry · repairable",
+    "category": "repairable",
+    "split": "development",
+    "expected": "Needs edit",
+    "rationale": "The left-aligned vertical crop cuts the CTA or disclosure. A centered crop shifts the safe area right and clears all three.",
+    "campaign": {
+      "name": "Chroma Foundry · repairable",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Chroma Foundry · repairable",
+          "src": "",
+          "w": 1295,
+          "h": 1295,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.269,
+              "y": 0.4,
+              "w": 0.36,
+              "h": 0.095,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Book now",
+              "name": "Book now",
+              "type": "CTA",
+              "x": 0.44,
+              "y": 0.649,
+              "w": 0.17,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Age restriction",
+              "name": "Age restriction",
+              "type": "Legal",
+              "x": 0.5690000000000001,
+              "y": 0.82,
+              "w": 0.15,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "vertical-story",
+            "name": "Vertical Story",
+            "w": 9,
+            "h": 16,
+            "ratio": "9:16",
+            "version": "1.0",
+            "safe": {
+              "x": 0.025,
+              "y": 0.075,
+              "w": 0.95,
+              "h": 0.85
+            },
+            "masks": [
+              {
+                "x": 0.84,
+                "y": 0.11,
+                "w": 0.16,
+                "h": 0.16,
+                "name": "Actions"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Antenna Club · repairable",
+    "category": "repairable",
+    "split": "held-out",
+    "expected": "Needs edit",
+    "rationale": "The left-aligned vertical crop cuts the CTA or disclosure. A centered crop shifts the safe area right and clears all three.",
+    "campaign": {
+      "name": "Antenna Club · repairable",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Antenna Club · repairable",
+          "src": "",
+          "w": 1340,
+          "h": 1340,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.275,
+              "y": 0.4,
+              "w": 0.36,
+              "h": 0.095,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Book now",
+              "name": "Book now",
+              "type": "CTA",
+              "x": 0.44,
+              "y": 0.655,
+              "w": 0.17,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Age restriction",
+              "name": "Age restriction",
+              "type": "Legal",
+              "x": 0.5750000000000001,
+              "y": 0.82,
+              "w": 0.15,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "vertical-story",
+            "name": "Vertical Story",
+            "w": 9,
+            "h": 16,
+            "ratio": "9:16",
+            "version": "1.0",
+            "safe": {
+              "x": 0.025,
+              "y": 0.075,
+              "w": 0.95,
+              "h": 0.85
+            },
+            "masks": [
+              {
+                "x": 0.84,
+                "y": 0.11,
+                "w": 0.16,
+                "h": 0.16,
+                "name": "Actions"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Quiet Dynamo · repairable",
+    "category": "repairable",
+    "split": "held-out",
+    "expected": "Needs edit",
+    "rationale": "The left-aligned vertical crop cuts the CTA or disclosure. A centered crop shifts the safe area right and clears all three.",
+    "campaign": {
+      "name": "Quiet Dynamo · repairable",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Quiet Dynamo · repairable",
+          "src": "",
+          "w": 1385,
+          "h": 1385,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.281,
+              "y": 0.4,
+              "w": 0.36,
+              "h": 0.095,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Book now",
+              "name": "Book now",
+              "type": "CTA",
+              "x": 0.44,
+              "y": 0.661,
+              "w": 0.17,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Age restriction",
+              "name": "Age restriction",
+              "type": "Legal",
+              "x": 0.5810000000000001,
+              "y": 0.82,
+              "w": 0.15,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "vertical-story",
+            "name": "Vertical Story",
+            "w": 9,
+            "h": 16,
+            "ratio": "9:16",
+            "version": "1.0",
+            "safe": {
+              "x": 0.025,
+              "y": 0.075,
+              "w": 0.95,
+              "h": 0.85
+            },
+            "masks": [
+              {
+                "x": 0.84,
+                "y": 0.11,
+                "w": 0.16,
+                "h": 0.16,
+                "name": "Actions"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Moonline · repairable",
+    "category": "repairable",
+    "split": "held-out",
+    "expected": "Needs edit",
+    "rationale": "The left-aligned vertical crop cuts the CTA or disclosure. A centered crop shifts the safe area right and clears all three.",
+    "campaign": {
+      "name": "Moonline · repairable",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Moonline · repairable",
+          "src": "",
+          "w": 1430,
+          "h": 1430,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.28700000000000003,
+              "y": 0.4,
+              "w": 0.36,
+              "h": 0.095,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Book now",
+              "name": "Book now",
+              "type": "CTA",
+              "x": 0.44,
+              "y": 0.667,
+              "w": 0.17,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Age restriction",
+              "name": "Age restriction",
+              "type": "Legal",
+              "x": 0.5870000000000001,
+              "y": 0.82,
+              "w": 0.15,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "vertical-story",
+            "name": "Vertical Story",
+            "w": 9,
+            "h": 16,
+            "ratio": "9:16",
+            "version": "1.0",
+            "safe": {
+              "x": 0.025,
+              "y": 0.075,
+              "w": 0.95,
+              "h": 0.85
+            },
+            "masks": [
+              {
+                "x": 0.84,
+                "y": 0.11,
+                "w": 0.16,
+                "h": 0.16,
+                "name": "Actions"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Silver Grid · repairable",
+    "category": "repairable",
+    "split": "held-out",
+    "expected": "Needs edit",
+    "rationale": "The left-aligned vertical crop cuts the CTA or disclosure. A centered crop shifts the safe area right and clears all three.",
+    "campaign": {
+      "name": "Silver Grid · repairable",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Silver Grid · repairable",
+          "src": "",
+          "w": 1475,
+          "h": 1475,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.29300000000000004,
+              "y": 0.4,
+              "w": 0.36,
+              "h": 0.095,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Book now",
+              "name": "Book now",
+              "type": "CTA",
+              "x": 0.44,
+              "y": 0.673,
+              "w": 0.17,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Age restriction",
+              "name": "Age restriction",
+              "type": "Legal",
+              "x": 0.5930000000000001,
+              "y": 0.82,
+              "w": 0.15,
+              "h": 0.05,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "vertical-story",
+            "name": "Vertical Story",
+            "w": 9,
+            "h": 16,
+            "ratio": "9:16",
+            "version": "1.0",
+            "safe": {
+              "x": 0.025,
+              "y": 0.075,
+              "w": 0.95,
+              "h": 0.85
+            },
+            "masks": [
+              {
+                "x": 0.84,
+                "y": 0.11,
+                "w": 0.16,
+                "h": 0.16,
+                "name": "Actions"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Night Transit · impossible",
+    "category": "impossible",
+    "split": "development",
+    "expected": "Blocked",
+    "rationale": "The outer vertical span is at least 73% of the square source. The 16:9 safe height is at most 43.875%.",
+    "campaign": {
+      "name": "Night Transit · impossible",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Night Transit · impossible",
+          "src": "",
+          "w": 980,
+          "h": 980,
+          "regions": [
+            {
+              "id": "Ticket offer",
+              "name": "Ticket offer",
+              "type": "Offer",
+              "x": 0.25,
+              "y": 0.14,
+              "w": 0.39,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Ticket disclosure",
+              "name": "Ticket disclosure",
+              "type": "Legal",
+              "x": 0.43,
+              "y": 0.81,
+              "w": 0.27,
+              "h": 0.06,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "wide-preroll",
+            "name": "Wide Pre-roll",
+            "w": 16,
+            "h": 9,
+            "ratio": "16:9",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.1,
+              "w": 0.92,
+              "h": 0.78
+            },
+            "masks": [
+              {
+                "x": 0.03,
+                "y": 0.76,
+                "w": 0.24,
+                "h": 0.15,
+                "name": "Lower overlay"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Studio Kilo · impossible",
+    "category": "impossible",
+    "split": "development",
+    "expected": "Blocked",
+    "rationale": "The outer vertical span is at least 73% of the square source. The 16:9 safe height is at most 43.875%.",
+    "campaign": {
+      "name": "Studio Kilo · impossible",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Studio Kilo · impossible",
+          "src": "",
+          "w": 1025,
+          "h": 1025,
+          "regions": [
+            {
+              "id": "Ticket offer",
+              "name": "Ticket offer",
+              "type": "Offer",
+              "x": 0.256,
+              "y": 0.14,
+              "w": 0.39,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Ticket disclosure",
+              "name": "Ticket disclosure",
+              "type": "Legal",
+              "x": 0.43,
+              "y": 0.8160000000000001,
+              "w": 0.27,
+              "h": 0.06,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "wide-preroll",
+            "name": "Wide Pre-roll",
+            "w": 16,
+            "h": 9,
+            "ratio": "16:9",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.1,
+              "w": 0.92,
+              "h": 0.78
+            },
+            "masks": [
+              {
+                "x": 0.03,
+                "y": 0.76,
+                "w": 0.24,
+                "h": 0.15,
+                "name": "Lower overlay"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Saffron Room · impossible",
+    "category": "impossible",
+    "split": "development",
+    "expected": "Blocked",
+    "rationale": "The outer vertical span is at least 73% of the square source. The 16:9 safe height is at most 43.875%.",
+    "campaign": {
+      "name": "Saffron Room · impossible",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Saffron Room · impossible",
+          "src": "",
+          "w": 1070,
+          "h": 1070,
+          "regions": [
+            {
+              "id": "Ticket offer",
+              "name": "Ticket offer",
+              "type": "Offer",
+              "x": 0.262,
+              "y": 0.14,
+              "w": 0.39,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Ticket disclosure",
+              "name": "Ticket disclosure",
+              "type": "Legal",
+              "x": 0.43,
+              "y": 0.8220000000000001,
+              "w": 0.27,
+              "h": 0.06,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "wide-preroll",
+            "name": "Wide Pre-roll",
+            "w": 16,
+            "h": 9,
+            "ratio": "16:9",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.1,
+              "w": 0.92,
+              "h": 0.78
+            },
+            "masks": [
+              {
+                "x": 0.03,
+                "y": 0.76,
+                "w": 0.24,
+                "h": 0.15,
+                "name": "Lower overlay"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Afterglow · impossible",
+    "category": "impossible",
+    "split": "development",
+    "expected": "Blocked",
+    "rationale": "The outer vertical span is at least 73% of the square source. The 16:9 safe height is at most 43.875%.",
+    "campaign": {
+      "name": "Afterglow · impossible",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Afterglow · impossible",
+          "src": "",
+          "w": 1115,
+          "h": 1115,
+          "regions": [
+            {
+              "id": "Ticket offer",
+              "name": "Ticket offer",
+              "type": "Offer",
+              "x": 0.268,
+              "y": 0.14,
+              "w": 0.39,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Ticket disclosure",
+              "name": "Ticket disclosure",
+              "type": "Legal",
+              "x": 0.43,
+              "y": 0.8280000000000001,
+              "w": 0.27,
+              "h": 0.06,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "wide-preroll",
+            "name": "Wide Pre-roll",
+            "w": 16,
+            "h": 9,
+            "ratio": "16:9",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.1,
+              "w": 0.92,
+              "h": 0.78
+            },
+            "masks": [
+              {
+                "x": 0.03,
+                "y": 0.76,
+                "w": 0.24,
+                "h": 0.15,
+                "name": "Lower overlay"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "North Circuit · impossible",
+    "category": "impossible",
+    "split": "development",
+    "expected": "Blocked",
+    "rationale": "The outer vertical span is at least 73% of the square source. The 16:9 safe height is at most 43.875%.",
+    "campaign": {
+      "name": "North Circuit · impossible",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "North Circuit · impossible",
+          "src": "",
+          "w": 1160,
+          "h": 1160,
+          "regions": [
+            {
+              "id": "Ticket offer",
+              "name": "Ticket offer",
+              "type": "Offer",
+              "x": 0.274,
+              "y": 0.14,
+              "w": 0.39,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Ticket disclosure",
+              "name": "Ticket disclosure",
+              "type": "Legal",
+              "x": 0.43,
+              "y": 0.8340000000000001,
+              "w": 0.27,
+              "h": 0.06,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "wide-preroll",
+            "name": "Wide Pre-roll",
+            "w": 16,
+            "h": 9,
+            "ratio": "16:9",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.1,
+              "w": 0.92,
+              "h": 0.78
+            },
+            "masks": [
+              {
+                "x": 0.03,
+                "y": 0.76,
+                "w": 0.24,
+                "h": 0.15,
+                "name": "Lower overlay"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Velvet Relay · impossible",
+    "category": "impossible",
+    "split": "development",
+    "expected": "Blocked",
+    "rationale": "The outer vertical span is at least 73% of the square source. The 16:9 safe height is at most 43.875%.",
+    "campaign": {
+      "name": "Velvet Relay · impossible",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Velvet Relay · impossible",
+          "src": "",
+          "w": 1205,
+          "h": 1205,
+          "regions": [
+            {
+              "id": "Ticket offer",
+              "name": "Ticket offer",
+              "type": "Offer",
+              "x": 0.28,
+              "y": 0.14,
+              "w": 0.39,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Ticket disclosure",
+              "name": "Ticket disclosure",
+              "type": "Legal",
+              "x": 0.43,
+              "y": 0.8400000000000001,
+              "w": 0.27,
+              "h": 0.06,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "wide-preroll",
+            "name": "Wide Pre-roll",
+            "w": 16,
+            "h": 9,
+            "ratio": "16:9",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.1,
+              "w": 0.92,
+              "h": 0.78
+            },
+            "masks": [
+              {
+                "x": 0.03,
+                "y": 0.76,
+                "w": 0.24,
+                "h": 0.15,
+                "name": "Lower overlay"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Orbit Garden · impossible",
+    "category": "impossible",
+    "split": "development",
+    "expected": "Blocked",
+    "rationale": "The outer vertical span is at least 73% of the square source. The 16:9 safe height is at most 43.875%.",
+    "campaign": {
+      "name": "Orbit Garden · impossible",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Orbit Garden · impossible",
+          "src": "",
+          "w": 1250,
+          "h": 1250,
+          "regions": [
+            {
+              "id": "Ticket offer",
+              "name": "Ticket offer",
+              "type": "Offer",
+              "x": 0.253,
+              "y": 0.14,
+              "w": 0.39,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Ticket disclosure",
+              "name": "Ticket disclosure",
+              "type": "Legal",
+              "x": 0.43,
+              "y": 0.8130000000000001,
+              "w": 0.27,
+              "h": 0.06,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "wide-preroll",
+            "name": "Wide Pre-roll",
+            "w": 16,
+            "h": 9,
+            "ratio": "16:9",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.1,
+              "w": 0.92,
+              "h": 0.78
+            },
+            "masks": [
+              {
+                "x": 0.03,
+                "y": 0.76,
+                "w": 0.24,
+                "h": 0.15,
+                "name": "Lower overlay"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Chroma Foundry · impossible",
+    "category": "impossible",
+    "split": "development",
+    "expected": "Blocked",
+    "rationale": "The outer vertical span is at least 73% of the square source. The 16:9 safe height is at most 43.875%.",
+    "campaign": {
+      "name": "Chroma Foundry · impossible",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Chroma Foundry · impossible",
+          "src": "",
+          "w": 1295,
+          "h": 1295,
+          "regions": [
+            {
+              "id": "Ticket offer",
+              "name": "Ticket offer",
+              "type": "Offer",
+              "x": 0.259,
+              "y": 0.14,
+              "w": 0.39,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Ticket disclosure",
+              "name": "Ticket disclosure",
+              "type": "Legal",
+              "x": 0.43,
+              "y": 0.8190000000000001,
+              "w": 0.27,
+              "h": 0.06,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "wide-preroll",
+            "name": "Wide Pre-roll",
+            "w": 16,
+            "h": 9,
+            "ratio": "16:9",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.1,
+              "w": 0.92,
+              "h": 0.78
+            },
+            "masks": [
+              {
+                "x": 0.03,
+                "y": 0.76,
+                "w": 0.24,
+                "h": 0.15,
+                "name": "Lower overlay"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Antenna Club · impossible",
+    "category": "impossible",
+    "split": "held-out",
+    "expected": "Blocked",
+    "rationale": "The outer vertical span is at least 73% of the square source. The 16:9 safe height is at most 43.875%.",
+    "campaign": {
+      "name": "Antenna Club · impossible",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Antenna Club · impossible",
+          "src": "",
+          "w": 1340,
+          "h": 1340,
+          "regions": [
+            {
+              "id": "Ticket offer",
+              "name": "Ticket offer",
+              "type": "Offer",
+              "x": 0.265,
+              "y": 0.14,
+              "w": 0.39,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Ticket disclosure",
+              "name": "Ticket disclosure",
+              "type": "Legal",
+              "x": 0.43,
+              "y": 0.8250000000000001,
+              "w": 0.27,
+              "h": 0.06,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "wide-preroll",
+            "name": "Wide Pre-roll",
+            "w": 16,
+            "h": 9,
+            "ratio": "16:9",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.1,
+              "w": 0.92,
+              "h": 0.78
+            },
+            "masks": [
+              {
+                "x": 0.03,
+                "y": 0.76,
+                "w": 0.24,
+                "h": 0.15,
+                "name": "Lower overlay"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Quiet Dynamo · impossible",
+    "category": "impossible",
+    "split": "held-out",
+    "expected": "Blocked",
+    "rationale": "The outer vertical span is at least 73% of the square source. The 16:9 safe height is at most 43.875%.",
+    "campaign": {
+      "name": "Quiet Dynamo · impossible",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Quiet Dynamo · impossible",
+          "src": "",
+          "w": 1385,
+          "h": 1385,
+          "regions": [
+            {
+              "id": "Ticket offer",
+              "name": "Ticket offer",
+              "type": "Offer",
+              "x": 0.271,
+              "y": 0.14,
+              "w": 0.39,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Ticket disclosure",
+              "name": "Ticket disclosure",
+              "type": "Legal",
+              "x": 0.43,
+              "y": 0.8310000000000001,
+              "w": 0.27,
+              "h": 0.06,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "wide-preroll",
+            "name": "Wide Pre-roll",
+            "w": 16,
+            "h": 9,
+            "ratio": "16:9",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.1,
+              "w": 0.92,
+              "h": 0.78
+            },
+            "masks": [
+              {
+                "x": 0.03,
+                "y": 0.76,
+                "w": 0.24,
+                "h": 0.15,
+                "name": "Lower overlay"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Moonline · impossible",
+    "category": "impossible",
+    "split": "held-out",
+    "expected": "Blocked",
+    "rationale": "The outer vertical span is at least 73% of the square source. The 16:9 safe height is at most 43.875%.",
+    "campaign": {
+      "name": "Moonline · impossible",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Moonline · impossible",
+          "src": "",
+          "w": 1430,
+          "h": 1430,
+          "regions": [
+            {
+              "id": "Ticket offer",
+              "name": "Ticket offer",
+              "type": "Offer",
+              "x": 0.277,
+              "y": 0.14,
+              "w": 0.39,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Ticket disclosure",
+              "name": "Ticket disclosure",
+              "type": "Legal",
+              "x": 0.43,
+              "y": 0.8370000000000001,
+              "w": 0.27,
+              "h": 0.06,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "wide-preroll",
+            "name": "Wide Pre-roll",
+            "w": 16,
+            "h": 9,
+            "ratio": "16:9",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.1,
+              "w": 0.92,
+              "h": 0.78
+            },
+            "masks": [
+              {
+                "x": 0.03,
+                "y": 0.76,
+                "w": 0.24,
+                "h": 0.15,
+                "name": "Lower overlay"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Silver Grid · impossible",
+    "category": "impossible",
+    "split": "held-out",
+    "expected": "Blocked",
+    "rationale": "The outer vertical span is at least 73% of the square source. The 16:9 safe height is at most 43.875%.",
+    "campaign": {
+      "name": "Silver Grid · impossible",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Silver Grid · impossible",
+          "src": "",
+          "w": 1475,
+          "h": 1475,
+          "regions": [
+            {
+              "id": "Ticket offer",
+              "name": "Ticket offer",
+              "type": "Offer",
+              "x": 0.28300000000000003,
+              "y": 0.14,
+              "w": 0.39,
+              "h": 0.1,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Ticket disclosure",
+              "name": "Ticket disclosure",
+              "type": "Legal",
+              "x": 0.43,
+              "y": 0.8430000000000001,
+              "w": 0.27,
+              "h": 0.06,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "wide-preroll",
+            "name": "Wide Pre-roll",
+            "w": 16,
+            "h": 9,
+            "ratio": "16:9",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.1,
+              "w": 0.92,
+              "h": 0.78
+            },
+            "masks": [
+              {
+                "x": 0.03,
+                "y": 0.76,
+                "w": 0.24,
+                "h": 0.15,
+                "name": "Lower overlay"
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Night Transit · overlap",
+    "category": "overlap",
+    "split": "development",
+    "expected": "Ready",
+    "rationale": "Both masks intersect optional decoration and share area. The required headline is well above either mask.",
+    "campaign": {
+      "name": "Night Transit · overlap",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Night Transit · overlap",
+          "src": "",
+          "w": 980,
+          "h": 980,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.28,
+              "y": 0.24,
+              "w": 0.31,
+              "h": 0.12,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Decoration",
+              "name": "Decoration",
+              "type": "Brand",
+              "x": 0.43,
+              "y": 0.74,
+              "w": 0.44,
+              "h": 0.2,
+              "required": false,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-overlay",
+            "name": "Evaluation · overlapping overlay",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Shared overlay A",
+                "x": 0.3,
+                "y": 0.72,
+                "w": 0.5,
+                "h": 0.24
+              },
+              {
+                "name": "Shared overlay B",
+                "x": 0.52,
+                "y": 0.76,
+                "w": 0.38,
+                "h": 0.24
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Studio Kilo · overlap",
+    "category": "overlap",
+    "split": "development",
+    "expected": "Ready",
+    "rationale": "Both masks intersect optional decoration and share area. The required headline is well above either mask.",
+    "campaign": {
+      "name": "Studio Kilo · overlap",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Studio Kilo · overlap",
+          "src": "",
+          "w": 1025,
+          "h": 1025,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.28600000000000003,
+              "y": 0.24,
+              "w": 0.31,
+              "h": 0.12,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Decoration",
+              "name": "Decoration",
+              "type": "Brand",
+              "x": 0.43,
+              "y": 0.74,
+              "w": 0.44,
+              "h": 0.2,
+              "required": false,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-overlay",
+            "name": "Evaluation · overlapping overlay",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Shared overlay A",
+                "x": 0.3,
+                "y": 0.72,
+                "w": 0.5,
+                "h": 0.24
+              },
+              {
+                "name": "Shared overlay B",
+                "x": 0.52,
+                "y": 0.76,
+                "w": 0.38,
+                "h": 0.24
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Saffron Room · overlap",
+    "category": "overlap",
+    "split": "development",
+    "expected": "Ready",
+    "rationale": "Both masks intersect optional decoration and share area. The required headline is well above either mask.",
+    "campaign": {
+      "name": "Saffron Room · overlap",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Saffron Room · overlap",
+          "src": "",
+          "w": 1070,
+          "h": 1070,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.29200000000000004,
+              "y": 0.24,
+              "w": 0.31,
+              "h": 0.12,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Decoration",
+              "name": "Decoration",
+              "type": "Brand",
+              "x": 0.43,
+              "y": 0.74,
+              "w": 0.44,
+              "h": 0.2,
+              "required": false,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-overlay",
+            "name": "Evaluation · overlapping overlay",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Shared overlay A",
+                "x": 0.3,
+                "y": 0.72,
+                "w": 0.5,
+                "h": 0.24
+              },
+              {
+                "name": "Shared overlay B",
+                "x": 0.52,
+                "y": 0.76,
+                "w": 0.38,
+                "h": 0.24
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Afterglow · overlap",
+    "category": "overlap",
+    "split": "development",
+    "expected": "Ready",
+    "rationale": "Both masks intersect optional decoration and share area. The required headline is well above either mask.",
+    "campaign": {
+      "name": "Afterglow · overlap",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Afterglow · overlap",
+          "src": "",
+          "w": 1115,
+          "h": 1115,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.29800000000000004,
+              "y": 0.24,
+              "w": 0.31,
+              "h": 0.12,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Decoration",
+              "name": "Decoration",
+              "type": "Brand",
+              "x": 0.43,
+              "y": 0.74,
+              "w": 0.44,
+              "h": 0.2,
+              "required": false,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-overlay",
+            "name": "Evaluation · overlapping overlay",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Shared overlay A",
+                "x": 0.3,
+                "y": 0.72,
+                "w": 0.5,
+                "h": 0.24
+              },
+              {
+                "name": "Shared overlay B",
+                "x": 0.52,
+                "y": 0.76,
+                "w": 0.38,
+                "h": 0.24
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "North Circuit · overlap",
+    "category": "overlap",
+    "split": "development",
+    "expected": "Ready",
+    "rationale": "Both masks intersect optional decoration and share area. The required headline is well above either mask.",
+    "campaign": {
+      "name": "North Circuit · overlap",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "North Circuit · overlap",
+          "src": "",
+          "w": 1160,
+          "h": 1160,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.30400000000000005,
+              "y": 0.24,
+              "w": 0.31,
+              "h": 0.12,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Decoration",
+              "name": "Decoration",
+              "type": "Brand",
+              "x": 0.43,
+              "y": 0.74,
+              "w": 0.44,
+              "h": 0.2,
+              "required": false,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-overlay",
+            "name": "Evaluation · overlapping overlay",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Shared overlay A",
+                "x": 0.3,
+                "y": 0.72,
+                "w": 0.5,
+                "h": 0.24
+              },
+              {
+                "name": "Shared overlay B",
+                "x": 0.52,
+                "y": 0.76,
+                "w": 0.38,
+                "h": 0.24
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Velvet Relay · overlap",
+    "category": "overlap",
+    "split": "development",
+    "expected": "Ready",
+    "rationale": "Both masks intersect optional decoration and share area. The required headline is well above either mask.",
+    "campaign": {
+      "name": "Velvet Relay · overlap",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Velvet Relay · overlap",
+          "src": "",
+          "w": 1205,
+          "h": 1205,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.31000000000000005,
+              "y": 0.24,
+              "w": 0.31,
+              "h": 0.12,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Decoration",
+              "name": "Decoration",
+              "type": "Brand",
+              "x": 0.43,
+              "y": 0.74,
+              "w": 0.44,
+              "h": 0.2,
+              "required": false,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-overlay",
+            "name": "Evaluation · overlapping overlay",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Shared overlay A",
+                "x": 0.3,
+                "y": 0.72,
+                "w": 0.5,
+                "h": 0.24
+              },
+              {
+                "name": "Shared overlay B",
+                "x": 0.52,
+                "y": 0.76,
+                "w": 0.38,
+                "h": 0.24
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Orbit Garden · overlap",
+    "category": "overlap",
+    "split": "development",
+    "expected": "Ready",
+    "rationale": "Both masks intersect optional decoration and share area. The required headline is well above either mask.",
+    "campaign": {
+      "name": "Orbit Garden · overlap",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Orbit Garden · overlap",
+          "src": "",
+          "w": 1250,
+          "h": 1250,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.28300000000000003,
+              "y": 0.24,
+              "w": 0.31,
+              "h": 0.12,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Decoration",
+              "name": "Decoration",
+              "type": "Brand",
+              "x": 0.43,
+              "y": 0.74,
+              "w": 0.44,
+              "h": 0.2,
+              "required": false,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-overlay",
+            "name": "Evaluation · overlapping overlay",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Shared overlay A",
+                "x": 0.3,
+                "y": 0.72,
+                "w": 0.5,
+                "h": 0.24
+              },
+              {
+                "name": "Shared overlay B",
+                "x": 0.52,
+                "y": 0.76,
+                "w": 0.38,
+                "h": 0.24
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Chroma Foundry · overlap",
+    "category": "overlap",
+    "split": "development",
+    "expected": "Ready",
+    "rationale": "Both masks intersect optional decoration and share area. The required headline is well above either mask.",
+    "campaign": {
+      "name": "Chroma Foundry · overlap",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Chroma Foundry · overlap",
+          "src": "",
+          "w": 1295,
+          "h": 1295,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.28900000000000003,
+              "y": 0.24,
+              "w": 0.31,
+              "h": 0.12,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Decoration",
+              "name": "Decoration",
+              "type": "Brand",
+              "x": 0.43,
+              "y": 0.74,
+              "w": 0.44,
+              "h": 0.2,
+              "required": false,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-overlay",
+            "name": "Evaluation · overlapping overlay",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Shared overlay A",
+                "x": 0.3,
+                "y": 0.72,
+                "w": 0.5,
+                "h": 0.24
+              },
+              {
+                "name": "Shared overlay B",
+                "x": 0.52,
+                "y": 0.76,
+                "w": 0.38,
+                "h": 0.24
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Antenna Club · overlap",
+    "category": "overlap",
+    "split": "held-out",
+    "expected": "Ready",
+    "rationale": "Both masks intersect optional decoration and share area. The required headline is well above either mask.",
+    "campaign": {
+      "name": "Antenna Club · overlap",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Antenna Club · overlap",
+          "src": "",
+          "w": 1340,
+          "h": 1340,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.29500000000000004,
+              "y": 0.24,
+              "w": 0.31,
+              "h": 0.12,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Decoration",
+              "name": "Decoration",
+              "type": "Brand",
+              "x": 0.43,
+              "y": 0.74,
+              "w": 0.44,
+              "h": 0.2,
+              "required": false,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-overlay",
+            "name": "Evaluation · overlapping overlay",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Shared overlay A",
+                "x": 0.3,
+                "y": 0.72,
+                "w": 0.5,
+                "h": 0.24
+              },
+              {
+                "name": "Shared overlay B",
+                "x": 0.52,
+                "y": 0.76,
+                "w": 0.38,
+                "h": 0.24
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Quiet Dynamo · overlap",
+    "category": "overlap",
+    "split": "held-out",
+    "expected": "Ready",
+    "rationale": "Both masks intersect optional decoration and share area. The required headline is well above either mask.",
+    "campaign": {
+      "name": "Quiet Dynamo · overlap",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Quiet Dynamo · overlap",
+          "src": "",
+          "w": 1385,
+          "h": 1385,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.30100000000000005,
+              "y": 0.24,
+              "w": 0.31,
+              "h": 0.12,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Decoration",
+              "name": "Decoration",
+              "type": "Brand",
+              "x": 0.43,
+              "y": 0.74,
+              "w": 0.44,
+              "h": 0.2,
+              "required": false,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-overlay",
+            "name": "Evaluation · overlapping overlay",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Shared overlay A",
+                "x": 0.3,
+                "y": 0.72,
+                "w": 0.5,
+                "h": 0.24
+              },
+              {
+                "name": "Shared overlay B",
+                "x": 0.52,
+                "y": 0.76,
+                "w": 0.38,
+                "h": 0.24
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Moonline · overlap",
+    "category": "overlap",
+    "split": "held-out",
+    "expected": "Ready",
+    "rationale": "Both masks intersect optional decoration and share area. The required headline is well above either mask.",
+    "campaign": {
+      "name": "Moonline · overlap",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Moonline · overlap",
+          "src": "",
+          "w": 1430,
+          "h": 1430,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.30700000000000005,
+              "y": 0.24,
+              "w": 0.31,
+              "h": 0.12,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Decoration",
+              "name": "Decoration",
+              "type": "Brand",
+              "x": 0.43,
+              "y": 0.74,
+              "w": 0.44,
+              "h": 0.2,
+              "required": false,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-overlay",
+            "name": "Evaluation · overlapping overlay",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Shared overlay A",
+                "x": 0.3,
+                "y": 0.72,
+                "w": 0.5,
+                "h": 0.24
+              },
+              {
+                "name": "Shared overlay B",
+                "x": 0.52,
+                "y": 0.76,
+                "w": 0.38,
+                "h": 0.24
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Silver Grid · overlap",
+    "category": "overlap",
+    "split": "held-out",
+    "expected": "Ready",
+    "rationale": "Both masks intersect optional decoration and share area. The required headline is well above either mask.",
+    "campaign": {
+      "name": "Silver Grid · overlap",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Silver Grid · overlap",
+          "src": "",
+          "w": 1475,
+          "h": 1475,
+          "regions": [
+            {
+              "id": "Headline",
+              "name": "Headline",
+              "type": "Offer",
+              "x": 0.31300000000000006,
+              "y": 0.24,
+              "w": 0.31,
+              "h": 0.12,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Decoration",
+              "name": "Decoration",
+              "type": "Brand",
+              "x": 0.43,
+              "y": 0.74,
+              "w": 0.44,
+              "h": 0.2,
+              "required": false,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-overlay",
+            "name": "Evaluation · overlapping overlay",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Shared overlay A",
+                "x": 0.3,
+                "y": 0.72,
+                "w": 0.5,
+                "h": 0.24
+              },
+              {
+                "name": "Shared overlay B",
+                "x": 0.52,
+                "y": 0.76,
+                "w": 0.38,
+                "h": 0.24
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Night Transit · manual",
+    "category": "manual",
+    "split": "development",
+    "expected": "Review required",
+    "rationale": "The placement is fixed at 1×. Controls cover the disclosure. This partial threshold and mask conflict are outside the bounded safe-span proof.",
+    "campaign": {
+      "name": "Night Transit · manual",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Night Transit · manual",
+          "src": "",
+          "w": 980,
+          "h": 980,
+          "regions": [
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.33,
+              "y": 0.78,
+              "w": 0.33,
+              "h": 0.09,
+              "required": true,
+              "threshold": 0.8
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-unknown",
+            "name": "Evaluation · insufficient evidence",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Bottom player controls",
+                "x": 0,
+                "y": 0.74,
+                "w": 1,
+                "h": 0.26
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Studio Kilo · manual",
+    "category": "manual",
+    "split": "development",
+    "expected": "Review required",
+    "rationale": "The placement is fixed at 1×. Controls cover the disclosure. This partial threshold and mask conflict are outside the bounded safe-span proof.",
+    "campaign": {
+      "name": "Studio Kilo · manual",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Studio Kilo · manual",
+          "src": "",
+          "w": 1025,
+          "h": 1025,
+          "regions": [
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.336,
+              "y": 0.78,
+              "w": 0.33,
+              "h": 0.09,
+              "required": true,
+              "threshold": 0.8
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-unknown",
+            "name": "Evaluation · insufficient evidence",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Bottom player controls",
+                "x": 0,
+                "y": 0.74,
+                "w": 1,
+                "h": 0.26
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Saffron Room · manual",
+    "category": "manual",
+    "split": "development",
+    "expected": "Review required",
+    "rationale": "The placement is fixed at 1×. Controls cover the disclosure. This partial threshold and mask conflict are outside the bounded safe-span proof.",
+    "campaign": {
+      "name": "Saffron Room · manual",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Saffron Room · manual",
+          "src": "",
+          "w": 1070,
+          "h": 1070,
+          "regions": [
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.342,
+              "y": 0.78,
+              "w": 0.33,
+              "h": 0.09,
+              "required": true,
+              "threshold": 0.8
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-unknown",
+            "name": "Evaluation · insufficient evidence",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Bottom player controls",
+                "x": 0,
+                "y": 0.74,
+                "w": 1,
+                "h": 0.26
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Afterglow · manual",
+    "category": "manual",
+    "split": "development",
+    "expected": "Review required",
+    "rationale": "The placement is fixed at 1×. Controls cover the disclosure. This partial threshold and mask conflict are outside the bounded safe-span proof.",
+    "campaign": {
+      "name": "Afterglow · manual",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Afterglow · manual",
+          "src": "",
+          "w": 1115,
+          "h": 1115,
+          "regions": [
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.34800000000000003,
+              "y": 0.78,
+              "w": 0.33,
+              "h": 0.09,
+              "required": true,
+              "threshold": 0.8
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-unknown",
+            "name": "Evaluation · insufficient evidence",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Bottom player controls",
+                "x": 0,
+                "y": 0.74,
+                "w": 1,
+                "h": 0.26
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "North Circuit · manual",
+    "category": "manual",
+    "split": "development",
+    "expected": "Review required",
+    "rationale": "The placement is fixed at 1×. Controls cover the disclosure. This partial threshold and mask conflict are outside the bounded safe-span proof.",
+    "campaign": {
+      "name": "North Circuit · manual",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "North Circuit · manual",
+          "src": "",
+          "w": 1160,
+          "h": 1160,
+          "regions": [
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.35400000000000004,
+              "y": 0.78,
+              "w": 0.33,
+              "h": 0.09,
+              "required": true,
+              "threshold": 0.8
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-unknown",
+            "name": "Evaluation · insufficient evidence",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Bottom player controls",
+                "x": 0,
+                "y": 0.74,
+                "w": 1,
+                "h": 0.26
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Velvet Relay · manual",
+    "category": "manual",
+    "split": "development",
+    "expected": "Review required",
+    "rationale": "The placement is fixed at 1×. Controls cover the disclosure. This partial threshold and mask conflict are outside the bounded safe-span proof.",
+    "campaign": {
+      "name": "Velvet Relay · manual",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Velvet Relay · manual",
+          "src": "",
+          "w": 1205,
+          "h": 1205,
+          "regions": [
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.36,
+              "y": 0.78,
+              "w": 0.33,
+              "h": 0.09,
+              "required": true,
+              "threshold": 0.8
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-unknown",
+            "name": "Evaluation · insufficient evidence",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Bottom player controls",
+                "x": 0,
+                "y": 0.74,
+                "w": 1,
+                "h": 0.26
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Orbit Garden · manual",
+    "category": "manual",
+    "split": "development",
+    "expected": "Review required",
+    "rationale": "The placement is fixed at 1×. Controls cover the disclosure. This partial threshold and mask conflict are outside the bounded safe-span proof.",
+    "campaign": {
+      "name": "Orbit Garden · manual",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Orbit Garden · manual",
+          "src": "",
+          "w": 1250,
+          "h": 1250,
+          "regions": [
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.333,
+              "y": 0.78,
+              "w": 0.33,
+              "h": 0.09,
+              "required": true,
+              "threshold": 0.8
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-unknown",
+            "name": "Evaluation · insufficient evidence",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Bottom player controls",
+                "x": 0,
+                "y": 0.74,
+                "w": 1,
+                "h": 0.26
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Chroma Foundry · manual",
+    "category": "manual",
+    "split": "development",
+    "expected": "Review required",
+    "rationale": "The placement is fixed at 1×. Controls cover the disclosure. This partial threshold and mask conflict are outside the bounded safe-span proof.",
+    "campaign": {
+      "name": "Chroma Foundry · manual",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Chroma Foundry · manual",
+          "src": "",
+          "w": 1295,
+          "h": 1295,
+          "regions": [
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.339,
+              "y": 0.78,
+              "w": 0.33,
+              "h": 0.09,
+              "required": true,
+              "threshold": 0.8
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-unknown",
+            "name": "Evaluation · insufficient evidence",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Bottom player controls",
+                "x": 0,
+                "y": 0.74,
+                "w": 1,
+                "h": 0.26
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Antenna Club · manual",
+    "category": "manual",
+    "split": "held-out",
+    "expected": "Review required",
+    "rationale": "The placement is fixed at 1×. Controls cover the disclosure. This partial threshold and mask conflict are outside the bounded safe-span proof.",
+    "campaign": {
+      "name": "Antenna Club · manual",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Antenna Club · manual",
+          "src": "",
+          "w": 1340,
+          "h": 1340,
+          "regions": [
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.34500000000000003,
+              "y": 0.78,
+              "w": 0.33,
+              "h": 0.09,
+              "required": true,
+              "threshold": 0.8
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-unknown",
+            "name": "Evaluation · insufficient evidence",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Bottom player controls",
+                "x": 0,
+                "y": 0.74,
+                "w": 1,
+                "h": 0.26
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Quiet Dynamo · manual",
+    "category": "manual",
+    "split": "held-out",
+    "expected": "Review required",
+    "rationale": "The placement is fixed at 1×. Controls cover the disclosure. This partial threshold and mask conflict are outside the bounded safe-span proof.",
+    "campaign": {
+      "name": "Quiet Dynamo · manual",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Quiet Dynamo · manual",
+          "src": "",
+          "w": 1385,
+          "h": 1385,
+          "regions": [
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.35100000000000003,
+              "y": 0.78,
+              "w": 0.33,
+              "h": 0.09,
+              "required": true,
+              "threshold": 0.8
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-unknown",
+            "name": "Evaluation · insufficient evidence",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Bottom player controls",
+                "x": 0,
+                "y": 0.74,
+                "w": 1,
+                "h": 0.26
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Moonline · manual",
+    "category": "manual",
+    "split": "held-out",
+    "expected": "Review required",
+    "rationale": "The placement is fixed at 1×. Controls cover the disclosure. This partial threshold and mask conflict are outside the bounded safe-span proof.",
+    "campaign": {
+      "name": "Moonline · manual",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Moonline · manual",
+          "src": "",
+          "w": 1430,
+          "h": 1430,
+          "regions": [
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.35700000000000004,
+              "y": 0.78,
+              "w": 0.33,
+              "h": 0.09,
+              "required": true,
+              "threshold": 0.8
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-unknown",
+            "name": "Evaluation · insufficient evidence",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Bottom player controls",
+                "x": 0,
+                "y": 0.74,
+                "w": 1,
+                "h": 0.26
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Silver Grid · manual",
+    "category": "manual",
+    "split": "held-out",
+    "expected": "Review required",
+    "rationale": "The placement is fixed at 1×. Controls cover the disclosure. This partial threshold and mask conflict are outside the bounded safe-span proof.",
+    "campaign": {
+      "name": "Silver Grid · manual",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Silver Grid · manual",
+          "src": "",
+          "w": 1475,
+          "h": 1475,
+          "regions": [
+            {
+              "id": "Disclosure",
+              "name": "Disclosure",
+              "type": "Legal",
+              "x": 0.363,
+              "y": 0.78,
+              "w": 0.33,
+              "h": 0.09,
+              "required": true,
+              "threshold": 0.8
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "evaluation-unknown",
+            "name": "Evaluation · insufficient evidence",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            },
+            "masks": [
+              {
+                "name": "Bottom player controls",
+                "x": 0,
+                "y": 0.74,
+                "w": 1,
+                "h": 0.26
+              }
+            ],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              1
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Night Transit · subtle",
+    "category": "subtle",
+    "split": "development",
+    "expected": "Needs edit",
+    "rationale": "The terms extend just beyond the left-aligned crop’s right safe edge near 92.3% of source width. A 4% wider source leaves enough pan room to reveal it.",
+    "campaign": {
+      "name": "Night Transit · subtle",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Night Transit · subtle",
+          "src": "",
+          "w": 1019,
+          "h": 980,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.25,
+              "y": 0.23,
+              "w": 0.25,
+              "h": 0.11,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Terms",
+              "name": "Terms",
+              "type": "Legal",
+              "x": 0.737,
+              "y": 0.73,
+              "w": 0.198,
+              "h": 0.045,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "square-feed",
+            "name": "Square Feed",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.05,
+              "w": 0.92,
+              "h": 0.9
+            },
+            "masks": [],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Studio Kilo · subtle",
+    "category": "subtle",
+    "split": "development",
+    "expected": "Needs edit",
+    "rationale": "The terms extend just beyond the left-aligned crop’s right safe edge near 92.3% of source width. A 4% wider source leaves enough pan room to reveal it.",
+    "campaign": {
+      "name": "Studio Kilo · subtle",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Studio Kilo · subtle",
+          "src": "",
+          "w": 1066,
+          "h": 1025,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.256,
+              "y": 0.23,
+              "w": 0.25,
+              "h": 0.11,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Terms",
+              "name": "Terms",
+              "type": "Legal",
+              "x": 0.7394,
+              "y": 0.73,
+              "w": 0.198,
+              "h": 0.045,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "square-feed",
+            "name": "Square Feed",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.05,
+              "w": 0.92,
+              "h": 0.9
+            },
+            "masks": [],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Saffron Room · subtle",
+    "category": "subtle",
+    "split": "development",
+    "expected": "Needs edit",
+    "rationale": "The terms extend just beyond the left-aligned crop’s right safe edge near 92.3% of source width. A 4% wider source leaves enough pan room to reveal it.",
+    "campaign": {
+      "name": "Saffron Room · subtle",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Saffron Room · subtle",
+          "src": "",
+          "w": 1113,
+          "h": 1070,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.262,
+              "y": 0.23,
+              "w": 0.25,
+              "h": 0.11,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Terms",
+              "name": "Terms",
+              "type": "Legal",
+              "x": 0.7418,
+              "y": 0.73,
+              "w": 0.198,
+              "h": 0.045,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "square-feed",
+            "name": "Square Feed",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.05,
+              "w": 0.92,
+              "h": 0.9
+            },
+            "masks": [],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Afterglow · subtle",
+    "category": "subtle",
+    "split": "development",
+    "expected": "Needs edit",
+    "rationale": "The terms extend just beyond the left-aligned crop’s right safe edge near 92.3% of source width. A 4% wider source leaves enough pan room to reveal it.",
+    "campaign": {
+      "name": "Afterglow · subtle",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Afterglow · subtle",
+          "src": "",
+          "w": 1160,
+          "h": 1115,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.268,
+              "y": 0.23,
+              "w": 0.25,
+              "h": 0.11,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Terms",
+              "name": "Terms",
+              "type": "Legal",
+              "x": 0.7442,
+              "y": 0.73,
+              "w": 0.198,
+              "h": 0.045,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "square-feed",
+            "name": "Square Feed",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.05,
+              "w": 0.92,
+              "h": 0.9
+            },
+            "masks": [],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "North Circuit · subtle",
+    "category": "subtle",
+    "split": "development",
+    "expected": "Needs edit",
+    "rationale": "The terms extend just beyond the left-aligned crop’s right safe edge near 92.3% of source width. A 4% wider source leaves enough pan room to reveal it.",
+    "campaign": {
+      "name": "North Circuit · subtle",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "North Circuit · subtle",
+          "src": "",
+          "w": 1206,
+          "h": 1160,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.274,
+              "y": 0.23,
+              "w": 0.25,
+              "h": 0.11,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Terms",
+              "name": "Terms",
+              "type": "Legal",
+              "x": 0.7466,
+              "y": 0.73,
+              "w": 0.198,
+              "h": 0.045,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "square-feed",
+            "name": "Square Feed",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.05,
+              "w": 0.92,
+              "h": 0.9
+            },
+            "masks": [],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Velvet Relay · subtle",
+    "category": "subtle",
+    "split": "development",
+    "expected": "Needs edit",
+    "rationale": "The terms extend just beyond the left-aligned crop’s right safe edge near 92.3% of source width. A 4% wider source leaves enough pan room to reveal it.",
+    "campaign": {
+      "name": "Velvet Relay · subtle",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Velvet Relay · subtle",
+          "src": "",
+          "w": 1253,
+          "h": 1205,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.28,
+              "y": 0.23,
+              "w": 0.25,
+              "h": 0.11,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Terms",
+              "name": "Terms",
+              "type": "Legal",
+              "x": 0.749,
+              "y": 0.73,
+              "w": 0.198,
+              "h": 0.045,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "square-feed",
+            "name": "Square Feed",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.05,
+              "w": 0.92,
+              "h": 0.9
+            },
+            "masks": [],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Orbit Garden · subtle",
+    "category": "subtle",
+    "split": "development",
+    "expected": "Needs edit",
+    "rationale": "The terms extend just beyond the left-aligned crop’s right safe edge near 92.3% of source width. A 4% wider source leaves enough pan room to reveal it.",
+    "campaign": {
+      "name": "Orbit Garden · subtle",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Orbit Garden · subtle",
+          "src": "",
+          "w": 1300,
+          "h": 1250,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.253,
+              "y": 0.23,
+              "w": 0.25,
+              "h": 0.11,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Terms",
+              "name": "Terms",
+              "type": "Legal",
+              "x": 0.7382,
+              "y": 0.73,
+              "w": 0.198,
+              "h": 0.045,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "square-feed",
+            "name": "Square Feed",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.05,
+              "w": 0.92,
+              "h": 0.9
+            },
+            "masks": [],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Chroma Foundry · subtle",
+    "category": "subtle",
+    "split": "development",
+    "expected": "Needs edit",
+    "rationale": "The terms extend just beyond the left-aligned crop’s right safe edge near 92.3% of source width. A 4% wider source leaves enough pan room to reveal it.",
+    "campaign": {
+      "name": "Chroma Foundry · subtle",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Chroma Foundry · subtle",
+          "src": "",
+          "w": 1347,
+          "h": 1295,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.259,
+              "y": 0.23,
+              "w": 0.25,
+              "h": 0.11,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Terms",
+              "name": "Terms",
+              "type": "Legal",
+              "x": 0.7406,
+              "y": 0.73,
+              "w": 0.198,
+              "h": 0.045,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "square-feed",
+            "name": "Square Feed",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.05,
+              "w": 0.92,
+              "h": 0.9
+            },
+            "masks": [],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Antenna Club · subtle",
+    "category": "subtle",
+    "split": "held-out",
+    "expected": "Needs edit",
+    "rationale": "The terms extend just beyond the left-aligned crop’s right safe edge near 92.3% of source width. A 4% wider source leaves enough pan room to reveal it.",
+    "campaign": {
+      "name": "Antenna Club · subtle",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Antenna Club · subtle",
+          "src": "",
+          "w": 1394,
+          "h": 1340,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.265,
+              "y": 0.23,
+              "w": 0.25,
+              "h": 0.11,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Terms",
+              "name": "Terms",
+              "type": "Legal",
+              "x": 0.743,
+              "y": 0.73,
+              "w": 0.198,
+              "h": 0.045,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "square-feed",
+            "name": "Square Feed",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.05,
+              "w": 0.92,
+              "h": 0.9
+            },
+            "masks": [],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Quiet Dynamo · subtle",
+    "category": "subtle",
+    "split": "held-out",
+    "expected": "Needs edit",
+    "rationale": "The terms extend just beyond the left-aligned crop’s right safe edge near 92.3% of source width. A 4% wider source leaves enough pan room to reveal it.",
+    "campaign": {
+      "name": "Quiet Dynamo · subtle",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Quiet Dynamo · subtle",
+          "src": "",
+          "w": 1440,
+          "h": 1385,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.271,
+              "y": 0.23,
+              "w": 0.25,
+              "h": 0.11,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Terms",
+              "name": "Terms",
+              "type": "Legal",
+              "x": 0.7454,
+              "y": 0.73,
+              "w": 0.198,
+              "h": 0.045,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "square-feed",
+            "name": "Square Feed",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.05,
+              "w": 0.92,
+              "h": 0.9
+            },
+            "masks": [],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Moonline · subtle",
+    "category": "subtle",
+    "split": "held-out",
+    "expected": "Needs edit",
+    "rationale": "The terms extend just beyond the left-aligned crop’s right safe edge near 92.3% of source width. A 4% wider source leaves enough pan room to reveal it.",
+    "campaign": {
+      "name": "Moonline · subtle",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Moonline · subtle",
+          "src": "",
+          "w": 1487,
+          "h": 1430,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.277,
+              "y": 0.23,
+              "w": 0.25,
+              "h": 0.11,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Terms",
+              "name": "Terms",
+              "type": "Legal",
+              "x": 0.7478,
+              "y": 0.73,
+              "w": 0.198,
+              "h": 0.045,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "square-feed",
+            "name": "Square Feed",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.05,
+              "w": 0.92,
+              "h": 0.9
+            },
+            "masks": [],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Silver Grid · subtle",
+    "category": "subtle",
+    "split": "held-out",
+    "expected": "Needs edit",
+    "rationale": "The terms extend just beyond the left-aligned crop’s right safe edge near 92.3% of source width. A 4% wider source leaves enough pan room to reveal it.",
+    "campaign": {
+      "name": "Silver Grid · subtle",
+      "assets": [
+        {
+          "id": "creative",
+          "name": "Silver Grid · subtle",
+          "src": "",
+          "w": 1534,
+          "h": 1475,
+          "regions": [
+            {
+              "id": "Logo",
+              "name": "Logo",
+              "type": "Brand",
+              "x": 0.28300000000000003,
+              "y": 0.23,
+              "w": 0.25,
+              "h": 0.11,
+              "required": true,
+              "threshold": 1
+            },
+            {
+              "id": "Terms",
+              "name": "Terms",
+              "type": "Legal",
+              "x": 0.7502,
+              "y": 0.73,
+              "w": 0.198,
+              "h": 0.045,
+              "required": true,
+              "threshold": 1
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "rule": {
+            "id": "square-feed",
+            "name": "Square Feed",
+            "w": 1,
+            "h": 1,
+            "ratio": "1:1",
+            "version": "1.0",
+            "safe": {
+              "x": 0.04,
+              "y": 0.05,
+              "w": 0.92,
+              "h": 0.9
+            },
+            "masks": [],
+            "verification": "Simulated",
+            "sourceUrl": null,
+            "checked": "2026-12-03",
+            "note": "Frame Audit fixture. Safe area and masks are authored for this demo.",
+            "zoom": [
+              1,
+              3
+            ],
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 1
+            }
+          },
+          "assetId": "creative",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      ]
+    }
+  }
+]

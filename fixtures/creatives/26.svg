@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1025" height="1025" viewBox="0 0 1025 1025" font-family="sans-serif">
+  <defs><linearGradient id="scene" x2="1" y2="1"><stop stop-color="#150e23"/><stop offset="1" stop-color="#38483f"/></linearGradient></defs>
+  <rect width="100%" height="100%" fill="url(#scene)"/><circle cx="697" cy="574" r="235.75" stroke="#f0e5ff" opacity=".24" fill="none" stroke-width="3"/>
+  <text x="102.5" y="102.5" font-size="35.875" fill="#efe3ff">STUDIO KILO</text>
+  <g><rect x="262.4" y="143.5" width="399.75" height="102.5" fill="#171126" rx="4"/>
+    <text x="462.275" y="200.9" dominant-baseline="middle" text-anchor="middle" font-size="36.9" fill="#ece8ff">TICKET OFFER</text></g><g><rect x="440.75" y="836.4000000000001" width="276.75" height="61.5" fill="#ece8ff" rx="4"/>
+    <text x="579.125" y="870.8400000000001" dominant-baseline="middle" text-anchor="middle" font-size="22.14" fill="#211633">TICKET DISCLOSURE</text></g></svg>

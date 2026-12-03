@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="964" height="1205" viewBox="0 0 964 1205" font-family="sans-serif">
+  <defs><linearGradient id="scene" x2="1" y2="1"><stop stop-color="#150e23"/><stop offset="1" stop-color="#68274e"/></linearGradient></defs>
+  <rect width="100%" height="100%" fill="url(#scene)"/><circle cx="655.5200000000001" cy="674.8000000000001" r="221.72" stroke="#f0e5ff" opacity=".24" fill="none" stroke-width="3"/>
+  <text x="96.4" y="120.5" font-size="33.74" fill="#efe3ff">VELVET RELAY</text>
+  <g><rect x="192.8" y="253.04999999999998" width="231.35999999999999" height="120.5" fill="#171126" rx="4"/>
+    <text x="308.48" y="320.53" dominant-baseline="middle" text-anchor="middle" font-size="43.379999999999995" fill="#ece8ff">LOGO</text></g><g><rect x="308.48" y="506.1" width="289.2" height="168.70000000000002" fill="#ece8ff" rx="4"/>
+    <text x="453.08000000000004" y="600.572" dominant-baseline="middle" text-anchor="middle" font-size="43.81818181818181" fill="#211633">MAIN OFFER</text></g><g><rect x="404.88" y="855.55" width="231.35999999999999" height="60.25" fill="#171126" rx="4"/>
+    <text x="520.56" y="889.29" dominant-baseline="middle" text-anchor="middle" font-size="21.689999999999998" fill="#ece8ff">DISCLOSURE</text></g></svg>

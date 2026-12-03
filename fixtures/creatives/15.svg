@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1070" height="1070" viewBox="0 0 1070 1070" font-family="sans-serif">
+  <defs><linearGradient id="scene" x2="1" y2="1"><stop stop-color="#150e23"/><stop offset="1" stop-color="#8e4335"/></linearGradient></defs>
+  <rect width="100%" height="100%" fill="url(#scene)"/><circle cx="727.6" cy="599.2" r="246.10000000000002" stroke="#f0e5ff" opacity=".24" fill="none" stroke-width="3"/>
+  <text x="107" y="107" font-size="37.45" fill="#efe3ff">SAFFRON ROOM</text>
+  <g><rect x="291.04" y="428" width="385.2" height="101.65" fill="#171126" rx="4"/>
+    <text x="483.64" y="484.924" dominant-baseline="middle" text-anchor="middle" font-size="36.594" fill="#ece8ff">HEADLINE</text></g><g><rect x="470.8" y="697.64" width="181.9" height="53.5" fill="#ece8ff" rx="4"/>
+    <text x="561.75" y="727.6" dominant-baseline="middle" text-anchor="middle" font-size="19.259999999999998" fill="#211633">BOOK NOW</text></g><g><rect x="612.0400000000001" y="877.4" width="160.5" height="53.5" fill="#171126" rx="4"/>
+    <text x="692.2900000000001" y="907.36" dominant-baseline="middle" text-anchor="middle" font-size="16.21212121212121" fill="#ece8ff">AGE RESTRICTION</text></g></svg>

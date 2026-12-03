@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1070" height="1070" viewBox="0 0 1070 1070" font-family="sans-serif">
+  <defs><linearGradient id="scene" x2="1" y2="1"><stop stop-color="#150e23"/><stop offset="1" stop-color="#8e4335"/></linearGradient></defs>
+  <rect width="100%" height="100%" fill="url(#scene)"/><circle cx="727.6" cy="599.2" r="246.10000000000002" stroke="#f0e5ff" opacity=".24" fill="none" stroke-width="3"/>
+  <text x="107" y="107" font-size="37.45" fill="#efe3ff">SAFFRON ROOM</text>
+  <g><rect x="280.34000000000003" y="149.8" width="417.3" height="107" fill="#171126" rx="4"/>
+    <text x="488.99" y="209.72000000000003" dominant-baseline="middle" text-anchor="middle" font-size="38.519999999999996" fill="#ece8ff">TICKET OFFER</text></g><g><rect x="460.09999999999997" y="879.5400000000001" width="288.90000000000003" height="64.2" fill="#ece8ff" rx="4"/>
+    <text x="604.55" y="915.4920000000001" dominant-baseline="middle" text-anchor="middle" font-size="23.112000000000002" fill="#211633">TICKET DISCLOSURE</text></g></svg>

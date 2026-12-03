@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1487" height="1430" viewBox="0 0 1487 1430" font-family="sans-serif">
+  <defs><linearGradient id="scene" x2="1" y2="1"><stop stop-color="#150e23"/><stop offset="1" stop-color="#233855"/></linearGradient></defs>
+  <rect width="100%" height="100%" fill="url(#scene)"/><circle cx="1011.1600000000001" cy="800.8000000000001" r="342.01" stroke="#f0e5ff" opacity=".24" fill="none" stroke-width="3"/>
+  <text x="148.70000000000002" y="143" font-size="52.045" fill="#efe3ff">MOONLINE</text>
+  <g><rect x="411.89900000000006" y="328.90000000000003" width="371.75" height="157.3" fill="#171126" rx="4"/>
+    <text x="597.7740000000001" y="416.98800000000006" dominant-baseline="middle" text-anchor="middle" font-size="56.628" fill="#ece8ff">LOGO</text></g><g><rect x="1111.9786000000001" y="1043.8999999999999" width="294.426" height="64.35" fill="#ece8ff" rx="4"/>
+    <text x="1259.1916" y="1079.936" dominant-baseline="middle" text-anchor="middle" font-size="23.165999999999997" fill="#211633">TERMS</text></g></svg>

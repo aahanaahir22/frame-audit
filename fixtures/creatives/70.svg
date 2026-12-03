@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1385" viewBox="0 0 1440 1385" font-family="sans-serif">
+  <defs><linearGradient id="scene" x2="1" y2="1"><stop stop-color="#150e23"/><stop offset="1" stop-color="#43295a"/></linearGradient></defs>
+  <rect width="100%" height="100%" fill="url(#scene)"/><circle cx="979.2" cy="775.6" r="331.2" stroke="#f0e5ff" opacity=".24" fill="none" stroke-width="3"/>
+  <text x="144" y="138.5" font-size="50.400000000000006" fill="#efe3ff">QUIET DYNAMO</text>
+  <g><rect x="390.24" y="318.55" width="360" height="152.35" fill="#171126" rx="4"/>
+    <text x="570.24" y="403.866" dominant-baseline="middle" text-anchor="middle" font-size="54.846" fill="#ece8ff">LOGO</text></g><g><rect x="1073.376" y="1011.05" width="285.12" height="62.324999999999996" fill="#ece8ff" rx="4"/>
+    <text x="1215.936" y="1045.952" dominant-baseline="middle" text-anchor="middle" font-size="22.436999999999998" fill="#211633">TERMS</text></g></svg>

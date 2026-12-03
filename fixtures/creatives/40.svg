@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1115" height="1115" viewBox="0 0 1115 1115" font-family="sans-serif">
+  <defs><linearGradient id="scene" x2="1" y2="1"><stop stop-color="#150e23"/><stop offset="1" stop-color="#43295a"/></linearGradient></defs>
+  <rect width="100%" height="100%" fill="url(#scene)"/><circle cx="758.2" cy="624.4000000000001" r="256.45" stroke="#f0e5ff" opacity=".24" fill="none" stroke-width="3"/>
+  <text x="111.5" y="111.5" font-size="39.025000000000006" fill="#efe3ff">AFTERGLOW</text>
+  <g><rect x="332.27000000000004" y="267.59999999999997" width="345.65" height="133.79999999999998" fill="#171126" rx="4"/>
+    <text x="505.095" y="342.52799999999996" dominant-baseline="middle" text-anchor="middle" font-size="48.16799999999999" fill="#ece8ff">HEADLINE</text></g><g><rect x="479.45" y="825.1" width="490.6" height="223" fill="#ece8ff" rx="4"/>
+    <text x="724.75" y="949.98" dominant-baseline="middle" text-anchor="middle" font-size="74.33333333333333" fill="#211633">DECORATION</text></g></svg>

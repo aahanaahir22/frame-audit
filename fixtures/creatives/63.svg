@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1113" height="1070" viewBox="0 0 1113 1070" font-family="sans-serif">
+  <defs><linearGradient id="scene" x2="1" y2="1"><stop stop-color="#150e23"/><stop offset="1" stop-color="#8e4335"/></linearGradient></defs>
+  <rect width="100%" height="100%" fill="url(#scene)"/><circle cx="756.84" cy="599.2" r="255.99" stroke="#f0e5ff" opacity=".24" fill="none" stroke-width="3"/>
+  <text x="111.30000000000001" y="107" font-size="38.955000000000005" fill="#efe3ff">SAFFRON ROOM</text>
+  <g><rect x="291.606" y="246.10000000000002" width="278.25" height="117.7" fill="#171126" rx="4"/>
+    <text x="430.731" y="312.01200000000006" dominant-baseline="middle" text-anchor="middle" font-size="42.372" fill="#ece8ff">LOGO</text></g><g><rect x="825.6234000000001" y="781.1" width="220.37400000000002" height="48.15" fill="#ece8ff" rx="4"/>
+    <text x="935.8104000000001" y="808.0640000000001" dominant-baseline="middle" text-anchor="middle" font-size="17.334" fill="#211633">TERMS</text></g></svg>

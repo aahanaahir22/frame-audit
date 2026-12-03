@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1160" viewBox="0 0 1160 1160" font-family="sans-serif">
+  <defs><linearGradient id="scene" x2="1" y2="1"><stop stop-color="#150e23"/><stop offset="1" stop-color="#233855"/></linearGradient></defs>
+  <rect width="100%" height="100%" fill="url(#scene)"/><circle cx="788.8000000000001" cy="649.6" r="266.8" stroke="#f0e5ff" opacity=".24" fill="none" stroke-width="3"/>
+  <text x="116" y="116" font-size="40.6" fill="#efe3ff">NORTH CIRCUIT</text>
+  <g><rect x="225.04000000000002" y="243.6" width="278.4" height="116" fill="#171126" rx="4"/>
+    <text x="364.24" y="308.56" dominant-baseline="middle" text-anchor="middle" font-size="41.76" fill="#ece8ff">LOGO</text></g><g><rect x="371.2" y="480.24000000000007" width="348" height="162.4" fill="#ece8ff" rx="4"/>
+    <text x="545.2" y="571.1840000000001" dominant-baseline="middle" text-anchor="middle" font-size="52.72727272727272" fill="#211633">MAIN OFFER</text></g><g><rect x="487.2" y="823.5999999999999" width="278.4" height="58" fill="#171126" rx="4"/>
+    <text x="626.4" y="856.0799999999999" dominant-baseline="middle" text-anchor="middle" font-size="20.88" fill="#ece8ff">DISCLOSURE</text></g></svg>

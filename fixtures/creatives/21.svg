@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="1340" viewBox="0 0 1340 1340" font-family="sans-serif">
+  <defs><linearGradient id="scene" x2="1" y2="1"><stop stop-color="#150e23"/><stop offset="1" stop-color="#8e4335"/></linearGradient></defs>
+  <rect width="100%" height="100%" fill="url(#scene)"/><circle cx="911.2" cy="750.4000000000001" r="308.2" stroke="#f0e5ff" opacity=".24" fill="none" stroke-width="3"/>
+  <text x="134" y="134" font-size="46.900000000000006" fill="#efe3ff">ANTENNA CLUB</text>
+  <g><rect x="368.50000000000006" y="536" width="482.4" height="127.3" fill="#171126" rx="4"/>
+    <text x="609.7" y="607.288" dominant-baseline="middle" text-anchor="middle" font-size="45.827999999999996" fill="#ece8ff">HEADLINE</text></g><g><rect x="589.6" y="877.7" width="227.8" height="67" fill="#ece8ff" rx="4"/>
+    <text x="703.5" y="915.22" dominant-baseline="middle" text-anchor="middle" font-size="24.119999999999997" fill="#211633">BOOK NOW</text></g><g><rect x="770.5000000000001" y="1098.8" width="201" height="67" fill="#171126" rx="4"/>
+    <text x="871.0000000000001" y="1136.32" dominant-baseline="middle" text-anchor="middle" font-size="20.3030303030303" fill="#ece8ff">AGE RESTRICTION</text></g></svg>

@@ -2,6 +2,8 @@ name: Frame Audit release gate
 on:
   workflow_dispatch:
   pull_request:
+  push:
+    branches: [main]
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -13,10 +15,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: npm run check
+      - run: npm run evaluate
+      - run: npm run build
       - name: Audit release fixture
         run: npm run --silent audit -- --fixture ready > frame-audit-results.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: frame-audit-results
-          path: frame-audit-results.json
+          path: |
+            frame-audit-results.json
+            public/frame-audit-evaluation.json

@@ -2,7 +2,7 @@
 
 Creative QA for marketing teams. Audit six ad placements, repair cropped or obscured content, and approve the exact revision that will launch.
 
-**[Try the live demo](https://frame-audit.vercel.app/)** · [90-second walkthrough](docs/media/frame-audit-walkthrough.mp4) · [Architecture](docs/architecture.md) · [Evaluation](https://frame-audit.vercel.app/review/evaluation)
+**[Try the live demo](https://frame-audit.vercel.app/)** · [90-second walkthrough](docs/media/frame-audit-walkthrough.mp4) · [Architecture](docs/architecture.md) · [Evaluation](https://frame-audit.vercel.app/review/evaluation) · [CI](https://github.com/aahanaahir22/frame-audit/actions/workflows/frame-audit.yml)
 
 [![NIGHT SIGNAL creative and placement audit](docs/media/night-signal-demo.webp)](https://frame-audit.vercel.app/)
 
@@ -13,6 +13,10 @@ Creative QA for marketing teams. Audit six ad placements, repair cropped or obsc
 3. Open the [guided approval demo](https://frame-audit.vercel.app/review?demo=1). Submit a simulated revision, approve it as the demo reviewer, then replace the disclaimer to see the next draft.
 
 Anyone can run the public demo without an account. The live review workspace uses named accounts, workspace membership, and protected evidence.
+
+The two failures have different fixes. Smart Crop finds a crop that restores the required regions in Vertical Story. In Wide Pre-roll, the offer and disclaimer span more vertical space than the safe area can fit, so the demo needs alternate artwork. When the search finds no viable crop and geometry cannot prove a conflict, the engine requests a human review.
+
+[Crop engine](lib/batch.ts) · [CLI gate](scripts/frame-audit.ts) · [Labeled fixtures](fixtures/review-evaluation.json) · [Approval and restore evidence](docs/final-verification.md)
 
 ## What it demonstrates
 
@@ -47,6 +51,7 @@ npm run develop
 npm test
 npm run check
 npm run build
+npm run evaluate
 ```
 
 Open the URL shown by Next.js. The production build uses the Next.js server runtime. Artwork in the anonymous workspace is decoded and stored locally in the browser. Accepted formats are PNG, JPEG and WebP, up to 15 MB, 12,000 px per side and 48 megapixels. Use **Upload creative** for a fresh campaign and **Upload variant** to replace the selected placement with a new asset. Use the placement selector to assign variants already in the campaign or leave a placement unassigned.

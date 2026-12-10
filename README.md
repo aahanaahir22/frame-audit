@@ -2,15 +2,15 @@
 
 Creative QA for marketing teams. Audit six ad placements, repair cropped or obscured content, and approve the exact revision that will launch.
 
-**[Try the live demo](https://frame-audit.vercel.app/)** · [90-second walkthrough](docs/media/frame-audit-walkthrough.mp4) · [Architecture](docs/architecture.md) · [Evaluation](https://frame-audit.vercel.app/review/evaluation) · [CI](https://github.com/aahanaahir22/frame-audit/actions/workflows/frame-audit.yml)
+**[Try the demo](https://frame-audit.vercel.app/)** · [Watch the walkthrough](docs/media/frame-audit-walkthrough.mp4) · [See the engineering case study](https://frame-audit.vercel.app/case-study) · [Architecture](docs/architecture.md) · [Evaluation](https://frame-audit.vercel.app/review/evaluation) · [CI](https://github.com/aahanaahir22/frame-audit/actions/workflows/frame-audit.yml)
 
 [![NIGHT SIGNAL creative and placement audit](docs/media/night-signal-demo.webp)](https://frame-audit.vercel.app/)
 
 ## Try it in 90 seconds
 
-1. Select **Run NIGHT SIGNAL demo**. Vertical Story clips required content, and Wide Pre-roll cannot fit the offer and disclaimer together.
-2. For **Vertical Story**, select **Find best crop**, compare the preview, and apply it. Assign the alternate artwork to **Wide Pre-roll**. All six placements are now ready under the simulated guides.
-3. Open the [guided approval demo](https://frame-audit.vercel.app/review?demo=1). Submit a simulated revision, approve it as the demo reviewer, then replace the disclaimer to see the next draft.
+1. Select **Try the sample campaign**. Vertical Story clips required content, and Wide Pre-roll cannot fit the offer and disclaimer together.
+2. For **Vertical Story**, select **Compare the Story fix**, compare the crops, and apply the suggestion. Select **Preview the wide fix** and assign the alternate artwork to **Wide Pre-roll**. All six placements are now ready under the simulated guides.
+3. Select **Continue to simulated review** to carry the repaired artwork and crops across. Approve the simulated revision, then replace the disclaimer and inspect the comparison with Revision 1. You can also open the [guided approval demo](https://frame-audit.vercel.app/review?demo=1) directly with the repaired fixture.
 
 Anyone can run the public demo without an account. The live review workspace uses named accounts, workspace membership, and protected evidence.
 
@@ -24,7 +24,7 @@ The two failures have different fixes. Smart Crop finds a crop that restores the
 | --- | --- |
 | Placement QA | The same TypeScript engine powers the interactive inspector and CLI. It measures required region visibility against crops, safe areas, and overlapping masks. |
 | Smart Crop | Ranks crop candidates, re-audits applied repairs, distinguishes provably impossible layouts from cases that need manual review, and supports alternative artwork. |
-| Revision approvals | PostgreSQL snapshots pin artwork hashes, crop geometry, placement rules, and preview evidence. Decisions apply to one immutable revision. |
+| Revision approvals | PostgreSQL snapshots pin artwork hashes, crop geometry, placement rules, and preview evidence. Decisions apply to one immutable revision. Reviewers can compare two authorized snapshots and inspect changed artwork, crop settings, region thresholds, pinned rules, and verdicts. |
 | Release handoff | Standalone HTML reports and signed JSON receipts. The verifier checks approval, the pinned audit, and original artwork hashes. |
 
 **Stack** · Next.js, TypeScript, React, Motion, PostgreSQL, Better Auth, Playwright, and Vercel.
@@ -37,7 +37,7 @@ The two failures have different fixes. Smart Crop finds a crop that restores the
 | Held-out verdict matched | 24/24 |
 | Repairable crop fixed and re-audited | 24/24 |
 | Required-content failures missed | 0/48 |
-| Engine latency, median / p95 | 0.0124 ms / 0.1443 ms |
+| Engine latency, median / p95 | 0.0203 ms / 0.1400 ms |
 
 Latency covers a single-placement audit on the recorded test host. See the [labeled fixtures](fixtures/review-evaluation.json), [raw results](public/frame-audit-evaluation.json), and [release verification](docs/final-verification.md). NIGHT SIGNAL uses simulated guides. Google Responsive Display image dimensions are sourced from official documentation, and live overlay geometry remains unverified.
 

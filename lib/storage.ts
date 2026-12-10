@@ -8,24 +8,26 @@ function open(){
     req.onerror=()=>reject(req.error)
   })
 }
-export async function loadAudit(){
+async function readAudit(slot:string){
   const db=await open()
   try{
     return await new Promise<Campaign|undefined>((resolve,reject)=>{
-      const req=db.transaction('audits').objectStore('audits').get('current')
+      const req=db.transaction('audits').objectStore('audits').get(slot)
       req.onsuccess=()=>resolve(req.result)
       req.onerror=()=>reject(req.error)
     })
   }finally{db.close()}
 }
 let writes:Promise<void>=Promise.resolve()
-export function saveAudit(campaign:Campaign){
+function writeAudit(slot:string,campaign:Campaign|null){
   writes=writes.catch(()=>{}).then(async()=>{
     const db=await open()
     try{
       await new Promise<void>((resolve,reject)=>{
         const tx=db.transaction('audits','readwrite')
-        tx.objectStore('audits').put(campaign,'current')
+        const store=tx.objectStore('audits')
+        if(campaign)store.put(campaign,slot)
+        else store.delete(slot)
         tx.oncomplete=()=>resolve()
         tx.onabort=()=>reject(tx.error)
         tx.onerror=()=>reject(tx.error)
@@ -34,6 +36,12 @@ export function saveAudit(campaign:Campaign){
   })
   return writes
 }
+export const loadAudit=()=>readAudit('current')
+export const saveAudit=(campaign:Campaign)=>writeAudit('current',campaign)
+export const loadDemoReview=()=>readAudit('demo-review')
+export const saveDemoReview=(campaign:Campaign)=>writeAudit('demo-review',campaign)
+export const clearDemoReview=()=>writeAudit('demo-review',null)
+
 export async function readLocalImage(file:File):Promise<Asset>{
   if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>15*1024*1024||!file.size)
     throw new Error('Choose a PNG, JPEG, or WebP image up to 15 MB.')

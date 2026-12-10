@@ -1,12 +1,15 @@
 'use client'
 import {Members} from './members'
+import {Comparison} from './comparison'
+import {motion,useReducedMotion} from 'motion/react'
+import {clearDemoReview,loadDemoReview} from '../../lib/storage'
 import {scoped,workspacePath} from '../../lib/review/scope'
 import Link from 'next/link'
 import {useEffect,useState,useRef,type FormEvent} from 'react'
 import {Frame} from '../canvas'
 import {initial,pct} from '../../lib/audit'
-import {auditCampaign,cropFor,explainRegion} from '../../lib/batch'
-import {demo} from '../../lib/fixture'
+import {auditCampaign,cropFor,explainRegion,type Campaign} from '../../lib/batch'
+import {demoAt} from '../../lib/fixture'
 import {getHistory,getPerson,getRevision,RequestError,reviewRequest,type WorkspaceChoice} from '../../lib/review/client'
 import {changeSummary,people,reviewReason,type DetailedRevision,type Person,type Revision,type ReviewAction} from '../../lib/review/model'
 
@@ -66,29 +69,56 @@ function Detail({data,simulated=false,children}:{data:DetailedRevision,simulated
     <Evidence data={data} simulated={simulated}/>
   </article>
 }
-function Demo(){
-  const [first]=useState(()=>{
-    const workspace=structuredClone(demo())
-    const row=auditCampaign(workspace).placements.find(item=>item.rule.id==='vertical-story')!
-    workspace.placements.find(item=>item.rule.id===row.rule.id)!.position=row.recommendation!.position
-    workspace.placements.find(item=>item.rule.id==='wide-preroll')!.assetId='wide-redesign'
-    const audit=auditCampaign(workspace)
-    return {id:'demo-1',number:1,hash:'demo',status:'Draft',name:'NIGHT SIGNAL',verdict:audit.summary.verdict,
-      createdAt:'2026-12-03T12:00:00.000Z',submittedAt:null,submittedBy:null,decision:null,changes:changeSummary(null,workspace),workspace,audit,evidence:false} satisfies DetailedRevision
-  })
-  const [history,setHistory]=useState<DetailedRevision[]>([first])
+function initialDemo(workspace:Campaign=demoAt('ready')):DetailedRevision{
+  const audit=auditCampaign(workspace)
+  return {id:'demo-1',number:1,hash:'demo',status:'Draft',name:workspace.name,verdict:audit.summary.verdict,
+    createdAt:'2026-12-03T12:00:00.000Z',submittedAt:null,submittedBy:null,decision:null,changes:changeSummary(null,workspace),workspace,audit,evidence:false}
+}
+
+function Demo({fromInspector}:{fromInspector:boolean}){
+  const [history,setHistory]=useState<DetailedRevision[]>(()=>[initialDemo()])
   const [active,setActive]=useState(1)
+  const [loadingTransfer,setLoadingTransfer]=useState(fromInspector)
+  const [transferNotice,setTransferNotice]=useState('')
+  const reduced=useReducedMotion()
+  useEffect(()=>{
+    if(!fromInspector)return
+    let live=true
+    loadDemoReview().then(workspace=>{
+      if(!live)return
+      if(workspace){
+        const revision=initialDemo(workspace)
+        if(revision.verdict==='Ready for review'){setHistory([revision]);return}
+      }
+      setTransferNotice('The inspector snapshot was unavailable. The walkthrough opened with the repaired NIGHT SIGNAL sample.')
+    }).catch(()=>{if(live)setTransferNotice('The browser could not open the inspector snapshot. Showing the repaired sample.')})
+      .finally(()=>{if(live)setLoadingTransfer(false)})
+    return ()=>{live=false}
+  },[fromInspector])
   const current=history.find(row=>row.number===active)!
   const update=(next:DetailedRevision)=>setHistory(items=>items.map(item=>item.id===next.id?next:item))
   return <>
-    <p className="notice">Simulated walkthrough. The artwork, audit and evidence use the real crop engine. Decisions here are illustrative.</p>
+    <div className="demo-intro">
+      <h2>See what approval locks in</h2>
+      <p className="mono">NIGHT SIGNAL · SIMULATED GUIDES</p>
+      <p>This is a sample. Play both roles without signing in. Submit as the marketer, approve as the reviewer, then edit the artwork to see why it needs a fresh approval.</p>
+    </div>
+    {loadingTransfer&&<p role="status">Loading the inspector snapshot…</p>}
+    {transferNotice&&<p className="notice" role="status">{transferNotice}</p>}
     <nav className="audit-actions" aria-label="Demo revision history">{history.map(row=><button className="outline" key={row.id} aria-pressed={active===row.number}
-      onClick={()=>setActive(row.number)}>Revision {row.number} · {row.status}</button>)}</nav>
+      onClick={()=>setActive(row.number)}>Revision {row.number} · {row.status}</button>)}
+      <button className="outline" onClick={async()=>{
+        try{await clearDemoReview();location.assign('/?demo=1#audit')}
+        catch{setTransferNotice('The browser could not reset the walkthrough.')}
+      }}>Restart demo</button>
+    </nav>
+    <div aria-live="polite" className="visually-hidden">Revision {current.number} · {current.status}</div>
     <Detail data={current} simulated>
-      <div className="review-decision">
-        {current.status==='Draft'&&<button className="primary" onClick={()=>update({...current,status:'In review',submittedAt:'2026-12-03T12:01:00.000Z',submittedBy:people.marketer})}>Submit simulated revision</button>}
+      <motion.div className="review-decision" key={current.id+current.status} initial={reduced?false:{opacity:.35,y:6}}
+        animate={{opacity:1,y:0}} transition={{duration:.22}}>
+        {current.status==='Draft'&&<button className="primary" disabled={loadingTransfer} onClick={()=>update({...current,status:'In review',submittedAt:'2026-12-03T12:01:00.000Z',submittedBy:people.marketer})}>Submit simulated revision</button>}
         {current.status==='In review'&&<button className="primary" onClick={()=>update({...current,status:'Approved',decision:{kind:'approve',reason:null,by:people.reviewer,at:'2026-12-03T12:02:00.000Z'}})}>Approve as demo reviewer</button>}
-        {current.number===1&&current.status==='Approved'&&history.length===1&&<button className="primary" onClick={()=>{
+        {current.number===1&&current.status==='Approved'&&history.length===1&&current.workspace.assets.some(asset=>asset.id==='wide-redesign')&&<button className="primary" onClick={()=>{
           const workspace=structuredClone(current.workspace)
           const asset=workspace.assets.find(item=>item.id==='wide-redesign')!
           asset.src='/night-signal-disclaimer.webp'
@@ -96,11 +126,18 @@ function Demo(){
             createdAt:'2026-12-03T12:03:00.000Z',submittedAt:null,submittedBy:null,decision:null,changes:changeSummary(current.workspace,workspace)}
           setHistory([...history,second]);setActive(2)
         }}>Replace disclaimer artwork</button>}
-      </div>
+        {current.status==='Approved'&&<a className="outline" href="https://github.com/aahanaahir22/frame-audit/blob/main/docs/release-operations.md#launch-gate">See how launch verification works</a>}
+      </motion.div>
+      <Comparison key={current.id} current={current} history={history} local={history} startOpen={current.number>1}/>
+      {history[0].status==='Approved'&&<div className="audit-actions">
+        <a className="outline" href="/night-signal-sample-receipt.zip" download>Download sample receipt</a>
+        <Link className="outline" href="/case-study">How Frame Audit works</Link>
+        <p className="small-note">The download is signed evidence for the bundled fixture. The review actions on this page are simulated.</p>
+      </div>}
     </Detail>
   </>
 }
-export function ReviewWorkspace({requested,demoMode,openEditor}:{requested?:string,demoMode:boolean,openEditor:boolean}){
+export function ReviewWorkspace({requested,demoMode,openEditor,fromInspector}:{requested?:string,demoMode:boolean,openEditor:boolean,fromInspector:boolean}){
   const [person,setPerson]=useState<(Person&{administrator:boolean})|null>(null)
   const [workspaces,setWorkspaces]=useState<WorkspaceChoice[]>([])
   const [workspace,setWorkspace]=useState<WorkspaceChoice>()
@@ -117,12 +154,18 @@ export function ReviewWorkspace({requested,demoMode,openEditor}:{requested?:stri
   const [reason,setReason]=useState('')
   const [change,setChange]=useState(false)
   const [copied,setCopied]=useState(false)
+  const reduced=useReducedMotion()
+  const requestSequence=useRef(0)
   async function refresh(id?:string){
+    const request=++requestSequence.current
     const {revisions}=await getHistory()
-    setHistory(revisions)
     const selected=id??revisions[0]?.id
-    if(selected){setChosen(selected);setDetail((await getRevision(selected)).revision)}
-    else{setChosen(undefined);setDetail(null)}
+    const next=selected?(await getRevision(selected)).revision:null
+    if(request!==requestSequence.current)return false
+    setHistory(revisions)
+    setChosen(selected)
+    setDetail(next)
+    return true
   }
   useEffect(()=>{
     if(demoMode)return
@@ -160,19 +203,21 @@ export function ReviewWorkspace({requested,demoMode,openEditor}:{requested?:stri
       await refresh(detail.id);setChange(false);setReason('')
     }catch(e){
       setError((e as Error).message)
-      if(e instanceof RequestError&&e.status===409)await refresh(detail.id)
+      if(e instanceof RequestError&&e.status===409){
+        try{await refresh(detail.id)}catch{setError('The decision could not be refreshed. Reopen this revision to see its current state.')}
+      }
     }finally{setBusy(false)}
   }
   return <main className="audit release review-page" id="top">
-    <header className="audit-header"><div><p className="mono kicker"><span/> CREATIVE APPROVAL</p><h1>{demoMode?'NIGHT SIGNAL REVIEW':'CAMPAIGN REVIEW'}</h1></div>
+    <header className="audit-header"><div><p className="mono kicker"><span/> CREATIVE APPROVAL</p><h1>{demoMode?'NIGHT SIGNAL REVIEW':'TEAM WORKSPACE'}</h1></div>
       <div className="audit-actions">
         <Link className="outline" href="/">Open crop inspector</Link>
-        <Link className="outline" href={demoMode?'/review':'/review?demo=1'}>{demoMode?'Shared review workspace':'Guided approval demo'}</Link>
+        <Link className="outline" href={demoMode?'/review':'/review?demo=1'}>{demoMode?'Team sign-in':'Try sample review'}</Link>
         <Link className="outline" href="/review/evaluation">Evaluation results</Link>
         {person&&<button className="outline" onClick={async()=>{try{await reviewRequest('logout',{});setPerson(null);setDetail(null);setHistory([]);setError('')}catch(e){setError((e as Error).message)}}}>Sign out</button>}
       </div>
     </header>
-    {demoMode?<Demo/>:loading?<p role="status">Loading review workspace…</p>:<>
+    {demoMode?<Demo fromInspector={fromInspector}/>:loading?<p role="status">Loading review workspace…</p>:<>
       {error&&<p ref={alert} tabIndex={-1} className="notice" role="alert">{error}</p>}
       {workspaces.length>0&&<nav className="audit-actions" aria-label="Your workspaces">
         {workspaces.map(item=><Link className="outline" key={item.id} href={workspacePath('/review',item.id)}>{item.name}</Link>)}
@@ -194,22 +239,33 @@ export function ReviewWorkspace({requested,demoMode,openEditor}:{requested?:stri
         <label>Choose or enter your password<input name="password" type="password" minLength={12} maxLength={128}/></label>
         <button className="primary" disabled={busy}>Accept invitation</button>
       </form>}
-      {!person?<form className="review-login" onSubmit={signIn}>
-        <h2>{requested?'Sign in to view this revision':'Sign in to the campaign'}</h2>
+      {!person?<div className="review-entry">
+        <section className="demo-intro" aria-labelledby="guest-review-title">
+          <h2 id="guest-review-title">Just exploring Frame Audit?</h2>
+          <p>Open a sample campaign to see how ad checks, fixes, and approvals work. You can try the full demo without an account.</p>
+          <Link className="primary" href="/?demo=1#audit">Try the sample campaign</Link>
+          <Link className="outline" href="/review?demo=1">Skip to sample review</Link>
+        </section>
+        <form className="review-login" onSubmit={signIn}>
+        <h2>{requested?'Sign in to view this revision':'Team sign-in'}</h2>
+        <p>This workspace is invite-only. Use the email on your invitation. Ask your workspace admin for a link if you haven’t received one.</p>
         <label>Workspace email<input name="member" autoComplete="username" defaultValue={email} key={email} required maxLength={254}/></label>
         <label>Password<input name="password" type="password" autoComplete="current-password" required maxLength={200}/></label>
         <button className="primary" disabled={busy}>Sign in</button>
-      </form>:<>
+      </form></div>:<>
         <p className="review-identity">Signed in as <strong>{person.name}</strong>{person.role==='marketer'&&<> · <Link href={scoped('/?edit=latest#audit')}>Edit latest revision</Link></>}</p>
         {person.administrator&&workspace&&<Members workspace={workspace.id}/>}
         <nav className="review-history" aria-label="Campaign revision history">{history.map(row=><button className="outline" aria-pressed={row.id===chosen} key={row.id}
-          onClick={async()=>{setError('');setReason('');setChange(false);setCopied(false);try{await refresh(row.id);window.history.replaceState(null,'',scoped('/review?revision='+row.id))}catch(e){setError((e as Error).message)}}}>
+          onClick={async()=>{setError('');setReason('');setChange(false);setCopied(false);try{if(await refresh(row.id))window.history.replaceState(null,'',scoped('/review?revision='+row.id))}catch(e){setError((e as Error).message)}}}>
           Revision {row.number} · {row.status}{row.decision&&<small>{row.decision.by.name} · <Clock value={row.decision.at}/></small>}
         </button>)}</nav>
         {!detail?<p>There are no visible revisions yet.</p>:<Detail data={detail}>
-          <div className="review-decision">
+          <p className="visually-hidden" role="status">Revision {detail.number} · {detail.status}</p>
+          <motion.div className="review-decision" key={detail.id+detail.status} initial={reduced?false:{opacity:.35,y:6}}
+            animate={{opacity:1,y:0}} transition={{duration:.22}}>
             {detail.status==='Approved'&&(['html','json'] as const).map(format=><a key={format} className="outline"
               href={scoped('/api/review/revisions/'+detail.id+'/receipt/'+format)}>Release receipt · {format.toUpperCase()}</a>)}
+            {detail.status==='Approved'&&<p className="receipt-context">Receipt for <code>{detail.id}</code>. <a href="https://github.com/aahanaahir22/frame-audit/blob/main/docs/release-operations.md#launch-gate">Verify for launch ↗</a></p>}
             {detail.submittedAt&&<button className="outline" onClick={async()=>{try{await navigator.clipboard.writeText(location.origin+scoped('/review?revision='+detail.id));setCopied(true)}catch{setError('Copy the revision URL from your address bar.')}}}>{copied?'Link copied':'Copy review link'}</button>}
             {person.role==='reviewer'&&detail.status==='In review'&&<>
               <button className="primary" disabled={busy} onClick={()=>void decide('approve')}>Approve revision</button>
@@ -219,7 +275,8 @@ export function ReviewWorkspace({requested,demoMode,openEditor}:{requested?:stri
                 <button className="primary" disabled={busy}>Send change request</button>
               </form>}
             </>}
-          </div>
+          </motion.div>
+          <Comparison key={detail.id} current={detail} history={history}/>
         </Detail>}
       </>}
     </>}

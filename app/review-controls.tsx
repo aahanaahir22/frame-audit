@@ -74,8 +74,8 @@ export function ReviewControls({workspace,onLoad,onShared,canSubmit}:{
 
   if(!connected)return <div className="review-actions"><Link className="outline" href="/review">Review workspace</Link></div>
   if(person?.role!=='marketer')return <div className="review-actions">
-    <Link className="outline" href={scoped(person?'/review':'/review?editor=1')}>{person?'Open your review queue':'Sign in to submit a revision'}</Link>
-    <Link className="outline" href="/review?demo=1">Guided approval demo</Link>
+    <Link className="outline" href={scoped(person?'/review':'/review?editor=1')}>{person?'Open your review queue':'Team sign-in to submit'}</Link>
+    <Link className="outline" href="/review?demo=1">Try sample review</Link>
     {error&&<p role="status">{error}</p>}
   </div>
   return <section className="review-actions" aria-label="Campaign review actions">

@@ -104,7 +104,10 @@ function Demo({fromInspector}:{fromInspector:boolean}){
   const current=history.find(row=>row.number===active)!
   const update=(next:DetailedRevision)=>setHistory(items=>items.map(item=>item.id===next.id?next:item))
   return <>
-    <p className="notice">Simulated walkthrough. The artwork, audit and evidence use the real crop engine. Decisions here are illustrative.</p>
+    <div className="demo-intro">
+      <h2>See what approval locks in</h2>
+      <p>This is a sample. Play both roles without signing in. Submit as the marketer, approve as the reviewer, then edit the artwork to see why it needs a fresh approval.</p>
+    </div>
     {loadingTransfer&&<p role="status">Loading the inspector snapshot…</p>}
     {transferNotice&&<p className="notice" role="status">{transferNotice}</p>}
     <nav className="audit-actions" aria-label="Demo revision history">{history.map(row=><button className="outline" key={row.id} aria-pressed={active===row.number}
@@ -206,10 +209,10 @@ export function ReviewWorkspace({requested,demoMode,openEditor,fromInspector}:{r
     }finally{setBusy(false)}
   }
   return <main className="audit release review-page" id="top">
-    <header className="audit-header"><div><p className="mono kicker"><span/> CREATIVE APPROVAL</p><h1>{demoMode?'NIGHT SIGNAL REVIEW':'CAMPAIGN REVIEW'}</h1></div>
+    <header className="audit-header"><div><p className="mono kicker"><span/> CREATIVE APPROVAL</p><h1>{demoMode?'NIGHT SIGNAL REVIEW':'TEAM WORKSPACE'}</h1></div>
       <div className="audit-actions">
         <Link className="outline" href="/">Open crop inspector</Link>
-        <Link className="outline" href={demoMode?'/review':'/review?demo=1'}>{demoMode?'Shared review workspace':'Guided approval demo'}</Link>
+        <Link className="outline" href={demoMode?'/review':'/review?demo=1'}>{demoMode?'Team sign-in':'Try sample review'}</Link>
         <Link className="outline" href="/review/evaluation">Evaluation results</Link>
         {person&&<button className="outline" onClick={async()=>{try{await reviewRequest('logout',{});setPerson(null);setDetail(null);setHistory([]);setError('')}catch(e){setError((e as Error).message)}}}>Sign out</button>}
       </div>
@@ -236,12 +239,20 @@ export function ReviewWorkspace({requested,demoMode,openEditor,fromInspector}:{r
         <label>Choose or enter your password<input name="password" type="password" minLength={12} maxLength={128}/></label>
         <button className="primary" disabled={busy}>Accept invitation</button>
       </form>}
-      {!person?<form className="review-login" onSubmit={signIn}>
-        <h2>{requested?'Sign in to view this revision':'Sign in to the campaign'}</h2>
+      {!person?<div className="review-entry">
+        <section className="demo-intro" aria-labelledby="guest-review-title">
+          <h2 id="guest-review-title">Just exploring Frame Audit?</h2>
+          <p>Open a sample campaign to see how ad checks, fixes, and approvals work. You can try the full demo without an account.</p>
+          <Link className="primary" href="/?demo=1#audit">Try the sample campaign</Link>
+          <Link className="outline" href="/review?demo=1">Skip to sample review</Link>
+        </section>
+        <form className="review-login" onSubmit={signIn}>
+        <h2>{requested?'Sign in to view this revision':'Team sign-in'}</h2>
+        <p>This workspace is invite-only. Use the email on your invitation. Ask your workspace admin for a link if you haven’t received one.</p>
         <label>Workspace email<input name="member" autoComplete="username" defaultValue={email} key={email} required maxLength={254}/></label>
         <label>Password<input name="password" type="password" autoComplete="current-password" required maxLength={200}/></label>
         <button className="primary" disabled={busy}>Sign in</button>
-      </form>:<>
+      </form></div>:<>
         <p className="review-identity">Signed in as <strong>{person.name}</strong>{person.role==='marketer'&&<> · <Link href={scoped('/?edit=latest#audit')}>Edit latest revision</Link></>}</p>
         {person.administrator&&workspace&&<Members workspace={workspace.id}/>}
         <nav className="review-history" aria-label="Campaign revision history">{history.map(row=><button className="outline" aria-pressed={row.id===chosen} key={row.id}

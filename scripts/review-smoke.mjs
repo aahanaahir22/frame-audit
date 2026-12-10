@@ -26,7 +26,7 @@ const stringHash=b=>createHash('sha256').update(b).digest('hex')
 
 try{
   await marketer.goto(origin)
-  await marketer.getByRole('button',{name:/Run NIGHT SIGNAL demo/}).click()
+  await marketer.getByRole('button',{name:/Try the sample campaign/}).click()
   assert.match(await marketer.locator('.release-summary').innerText(),/4 Ready\s+1 Needs edit\s+1 Blocked/)
   await picture(marketer,'00-night-signal')
   const reported=marketer.waitForEvent('download')
@@ -42,7 +42,7 @@ try{
   await marketer.getByLabel('Password',{exact:true}).fill(process.env.FRAME_TEST_MARKETER||'local-marketer-test')
   await marketer.getByRole('button',{name:'Sign in',exact:true}).click()
   await marketer.waitForURL(/edit=latest.*#audit/)
-  await marketer.getByRole('button',{name:/Run NIGHT SIGNAL demo/}).click()
+  await marketer.getByRole('button',{name:/Try the sample campaign/}).click()
   assert.equal(await marketer.getByRole('button',{name:'Submit for review'}).isDisabled(),true)
   await marketer.getByRole('button',{name:'Find best crop'}).click()
   await picture(marketer,'00b-smart-crop')

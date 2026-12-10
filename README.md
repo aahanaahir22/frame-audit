@@ -8,7 +8,7 @@ Creative QA for marketing teams. Audit six ad placements, repair cropped or obsc
 
 ## Try it in 90 seconds
 
-1. Select **Run NIGHT SIGNAL demo**. Vertical Story clips required content, and Wide Pre-roll cannot fit the offer and disclaimer together.
+1. Select **Try the sample campaign**. Vertical Story clips required content, and Wide Pre-roll cannot fit the offer and disclaimer together.
 2. For **Vertical Story**, select **Find best crop**, compare the preview, and apply it. Preview and assign the alternate artwork to **Wide Pre-roll**. All six placements are now ready under the simulated guides.
 3. Select **Continue to simulated review** to carry the repaired artwork and crops across. Approve the simulated revision, then replace the disclaimer and inspect the comparison with Revision 1. You can also open the [guided approval demo](https://frame-audit.vercel.app/review?demo=1) directly with the repaired fixture.
 

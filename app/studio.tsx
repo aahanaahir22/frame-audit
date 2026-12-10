@@ -88,6 +88,9 @@ export function Studio(){
   const displayed=positionPreview??target
   const crop=asset?cropFor(asset,rule,displayed):null
   const wideVariant=rule.id==='wide-preroll'&&asset?.id==='flagship'&&campaign.assets.find(item=>item.id===redesign.id)
+  const storyReady=batch.placements.some(item=>item.rule.id==='vertical-story'&&item.verdict==='Ready')
+  const wideReady=batch.placements.some(item=>item.rule.id==='wide-preroll'&&item.verdict==='Ready')
+  const guideStep=!storyReady?0:!wideReady?1:2
   const previousCrop=useRef<{rule:string,asset:string,crop:Rect}|null>(null)
   const [transitionCrop,setTransitionCrop]=useState<Rect|null>(null)
   const applyMotion=useRef<{stop:()=>void}|null>(null)
@@ -258,20 +261,45 @@ export function Studio(){
           }}>Export campaign report</button>
         </div>
       </header>
-      <ReviewControls workspace={campaign} onLoad={loadShared} onShared={setShared} canSubmit={batch.summary.verdict==='Ready for review'}/>
+      {demoActive&&<section className="sample-guide" aria-labelledby="sample-guide-title">
+        <div>
+          <p className="mono">NIGHT SIGNAL · SAMPLE CAMPAIGN</p>
+          <h3 id="sample-guide-title">Get a concert ad ready to launch</h3>
+          <ol aria-label="Sample steps">
+            {['Fix the Story crop','Fit the wide ad','Review the result'].map((label,index)=><li key={label}
+              aria-current={index===guideStep?'step':undefined}>
+              <span aria-hidden="true">{index<guideStep?'✓':index+1}</span>{label}
+            </li>)}
+          </ol>
+        </div>
+        <div className="guide-next">
+          <p role="status">{guideStep===0?'The vertical Story cuts off part of the offer and hides the disclaimer. Compare it with a crop that keeps both visible.':
+            guideStep===1?'The wide frame can’t fit the offer and disclaimer together. Try the alternate artwork designed for this shape.':
+            batch.summary.verdict==='Ready for review'?'All six formats passed the sample checks. See what happens when a reviewer approves this version.':
+            'Another format still needs attention. Open a flagged format below to see what changed.'}</p>
+          {guideStep===0&&batch.placements.some(item=>item.rule.id==='vertical-story'&&item.recommendation)&&<button className="primary" onClick={()=>{
+            if(rule.id!=='vertical-story')select('vertical-story')
+            setMarking(false);setPreview(50)
+            requestAnimationFrame(()=>document.getElementById('artwork-editor')?.focus())
+          }}>Compare the Story fix</button>}
+          {guideStep===1&&batch.placements.some(item=>item.rule.id==='wide-preroll'&&item.asset?.id==='flagship')&&campaign.assets.some(item=>item.id===redesign.id)&&<button className="primary" onClick={()=>{
+            if(rule.id!=='wide-preroll')select('wide-preroll')
+            setMarking(false);setVariantPreview(true)
+            requestAnimationFrame(()=>document.getElementById('artwork-editor')?.focus())
+          }}>Preview the wide fix</button>}
+          {guideStep===2&&batch.summary.verdict==='Ready for review'&&<button className="primary" onClick={async()=>{
+            try {await saveDemoReview(campaign);location.assign('/review?demo=1&from=inspector')}
+            catch {setNotice('The browser could not transfer this demo. Try again or open guided review from the footer.')}
+          }}>Continue to simulated review <span aria-hidden="true">↗</span></button>}
+        </div>
+      </section>}
+      {!demoActive&&<ReviewControls workspace={campaign} onLoad={loadShared} onShared={setShared} canSubmit={batch.summary.verdict==='Ready for review'}/>}
       <div className="release-summary">
         <div><p className="mono">CAMPAIGN STATUS</p><strong className={batch.summary.verdict==='Ready for review'?'pass':'flag'} role="status">{batch.summary.verdict}</strong><span>{batch.summary.qualified}</span></div>
         <ul aria-label="Placement counts">{(Object.entries(batch.summary.counts) as [Verdict,number][]).map(([status,n])=>
           <li className={statusClass(status)} key={status}><strong>{n}</strong> {status}</li>)}</ul>
       </div>
       {notice&&<p className="notice" role="status">{notice}</p>}
-      {demoActive&&<div className="demo-handoff">
-        <p>{batch.summary.verdict==='Ready for review'?'All six placements are ready under simulated guides. Send this version to guided review.':'Repair Vertical Story, then assign the alternate artwork for Wide Pre-roll.'}</p>
-        {batch.summary.verdict==='Ready for review'&&<button className="primary" onClick={async()=>{
-          try {await saveDemoReview(campaign);location.assign('/review?demo=1&from=inspector')}
-          catch {setNotice('The browser could not transfer this demo. Try again or open guided review from the footer.')}
-        }}>Continue to simulated review <span aria-hidden="true">↗</span></button>}
-      </div>}
       <div className="release-grid">
         <aside className="placement-list" aria-label="Placements"><h3>Placements</h3>
           <label className="mobile-placement">Placement <select aria-label="Placement" value={rule.id} onChange={e=>select(e.target.value)}>
@@ -284,7 +312,7 @@ export function Studio(){
             <span className={statusClass(item.verdict)}>{item.verdict}</span>
           </button>)}</LayoutGroup>
         </aside>
-        <section className="workbench" aria-label="Artwork workspace">
+        <section className="workbench" id="artwork-editor" tabIndex={-1} aria-label="Artwork workspace">
           <div className="stage-bar mono"><span>{marking?'SOURCE REGION EDITOR':rule.name.toUpperCase()}</span><span className={statusClass(row.verdict)}>{statusText(row)}</span></div>
           <div className="asset-line">
             <label>Assigned creative <select aria-label="Assigned creative" value={assignment.assetId??''} onChange={e=>assign(e.target.value||null)}>

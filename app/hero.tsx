@@ -73,17 +73,18 @@ export function Hero({onSample, onUpload}: {onSample: () => void, onUpload: () =
   return <section className="hero" id="top" aria-labelledby="hero-title">
     <header className="masthead">
       <a className="brand" href="#top"><i aria-hidden="true"/>FRAME<span>AUDIT</span></a>
-      <nav aria-label="Main navigation"><a className="masthead-link" href="/review">Review workspace</a></nav>
+      <nav aria-label="Main navigation"><a className="masthead-link" href="/review">Team sign-in</a></nav>
     </header>
     <div className="hero-body">
       <div className="hero-copy">
-        <p className="mono kicker"><span/> Creative placement QA</p>
-        <h1 id="hero-title">Your ad changed shape. <em>Did your message survive?</em></h1>
-        <p>See what each placement clips, fix the artwork, and approve the exact version that launches.</p>
+        <p className="mono kicker"><span/> Ad preview & approval</p>
+        <h1 id="hero-title">See what gets cut off <em>when your ad resizes.</em></h1>
+        <p>Check one campaign in six ad formats. Fix the crops that hide key details, then see exactly which version your team approved.</p>
         <div className="hero-actions">
-          <button className="primary" onClick={() => {setPlaying(false); onSample()}}>Run NIGHT SIGNAL demo <span aria-hidden="true">↘</span></button>
-          <button className="text-button" onClick={() => {setPlaying(false); onUpload()}}>Upload creative</button>
+          <button className="primary" onClick={() => {setPlaying(false); onSample()}}>Try the sample campaign <span aria-hidden="true">↘</span></button>
+          <button className="text-button" onClick={() => {setPlaying(false); onUpload()}}>Check your own image</button>
         </div>
+        <p className="guest-note">No account needed. The sample takes about 90 seconds.</p>
       </div>
       <div className="projection" ref={projection}>
         <div className="projection-head mono"><span>NIGHT SIGNAL</span><span>SIMULATED PLACEMENT</span></div>
@@ -103,7 +104,7 @@ export function Hero({onSample, onUpload}: {onSample: () => void, onUpload: () =
         </div>
         <div className="projection-verdict">
           <span>{frame.rule.name}</span>
-          <strong className={verdictClass[index]}>{frame.verdict === 'Ready' ? '✓ ' : '! '}{frame.verdict}</strong>
+          <strong className={verdictClass[index]}>{frame.verdict === 'Ready' ? '✓ Key details fit' : frame.verdict === 'Blocked' ? '! Needs a wide design' : '! Key details cut off'}</strong>
         </div>
         <div className="project-controls mono">
           <div className="ratio-switch" aria-label="Aperture preview">{frames.map((item, i) =>

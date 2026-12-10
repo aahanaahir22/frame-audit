@@ -450,3 +450,19 @@ footer span:first-child{color:var(--violet-light)}
   .sample-guide ol {gap:.3rem .75rem}
   .hero-copy .guest-note {margin-top:.25rem;font-size:.78rem}
 }
+
+.masthead nav {display:flex;flex-wrap:wrap;justify-content:end;gap:.15rem 1rem}
+.repair-confirmation {position:absolute;inset:0;pointer-events:none;border:2px solid var(--cyan);animation:repair-confirm .28s ease-out both}
+@keyframes repair-confirm {from {opacity:.7} to {opacity:0}}
+@media(prefers-reduced-motion:reduce){.repair-confirmation {display:none}}
+.case-study {max-width:1150px;margin-inline:auto}
+.case-study section {padding:1.25rem 0;border-top:1px solid var(--line)}
+.case-study h2 {font:800 clamp(1.75rem,3vw,2.7rem)/1 var(--display);margin-bottom:.5rem}
+.case-study section p {margin:.5rem 0 .85rem;max-width:76ch}
+.case-lead {margin-bottom:1.25rem}
+.case-study pre {overflow:auto;padding:.8rem;border:1px solid var(--line);background:#1c1821}
+.case-study .evaluation-list a {color:var(--cyan);text-decoration:underline;font-size:.85rem}
+.case-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.65rem}
+.case-grid article {background:#1c1821;border:1px solid var(--line);padding:.8rem}
+.frame-note {padding:.45rem .75rem;color:var(--muted);font-size:.87rem}
+.frame-note strong {color:var(--white)}

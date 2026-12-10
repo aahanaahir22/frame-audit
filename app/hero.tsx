@@ -24,12 +24,13 @@ function subscribeMotion(update:()=>void){
 export function Hero({onSample, onUpload}: {onSample: () => void, onUpload: () => void}){
   preload(flagship.src,{as:'image',fetchPriority:'high'})
   const reduced = useSyncExternalStore(subscribeMotion,prefersReduced,()=>false)
-  const [playing, setPlaying] = useState(true)
+  const [playing, setPlaying] = useState(false)
   const [visible, setVisible] = useState(false)
   const [tabVisible, setTabVisible] = useState(false)
-  const [index, setIndex] = useState(0)
+  const [index, setIndex] = useState(2)
+  const [storyboard,setStoryboard] = useState(false)
   const frame = frames[index]
-  const [crop, setCrop] = useState(frames[0].crop!)
+  const [crop, setCrop] = useState(frames[2].crop!)
   const latest = useRef(crop)
   const projection = useRef<HTMLDivElement>(null)
   const clip = useId()
@@ -65,15 +66,15 @@ export function Hero({onSample, onUpload}: {onSample: () => void, onUpload: () =
   }, [])
 
   useEffect(() => {
-    if(!playing || reduced || !visible || !tabVisible || index === frames.length - 1) return
+    if(!storyboard || !playing || reduced || !visible || !tabVisible || index === frames.length - 1) return
     const timer = window.setTimeout(() => setIndex(index + 1), 2000)
     return () => window.clearTimeout(timer)
-  }, [index, playing, reduced, visible, tabVisible])
+  }, [index, playing, reduced, visible, tabVisible, storyboard])
 
   return <section className="hero" id="top" aria-labelledby="hero-title">
     <header className="masthead">
       <a className="brand" href="#top"><i aria-hidden="true"/>FRAME<span>AUDIT</span></a>
-      <nav aria-label="Main navigation"><a className="masthead-link" href="/review">Team sign-in</a></nav>
+      <nav aria-label="Main navigation"><a className="masthead-link" href="/case-study">How it works</a><a className="masthead-link" href="/review">Team sign-in</a></nav>
     </header>
     <div className="hero-body">
       <div className="hero-copy">
@@ -111,9 +112,9 @@ export function Hero({onSample, onUpload}: {onSample: () => void, onUpload: () =
             <button key={item.rule.id} aria-label={`Preview ${item.rule.name}`} aria-pressed={index === i}
               onClick={() => {setIndex(i); setPlaying(false)}}>{item.rule.ratio}</button>)}</div>
           {!reduced && <button className="play-toggle" onClick={() => {
-            if(index === frames.length - 1){setIndex(0); setPlaying(true)}
+            if(!storyboard||index===frames.length-1){setStoryboard(true);setIndex(0);setPlaying(true)}
             else setPlaying(!playing)
-          }}>{index === frames.length - 1 ? 'Replay' : playing ? 'Pause' : 'Play'}</button>}
+          }}>{!storyboard ? 'Play format preview' : index === frames.length - 1 ? 'Replay' : playing ? 'Pause' : 'Play'}</button>}
         </div>
       </div>
     </div>

@@ -9,7 +9,7 @@ import {useEffect,useState,useRef,type FormEvent} from 'react'
 import {Frame} from '../canvas'
 import {initial,pct} from '../../lib/audit'
 import {auditCampaign,cropFor,explainRegion,type Campaign} from '../../lib/batch'
-import {demo} from '../../lib/fixture'
+import {demoAt} from '../../lib/fixture'
 import {getHistory,getPerson,getRevision,RequestError,reviewRequest,type WorkspaceChoice} from '../../lib/review/client'
 import {changeSummary,people,reviewReason,type DetailedRevision,type Person,type Revision,type ReviewAction} from '../../lib/review/model'
 
@@ -69,13 +69,7 @@ function Detail({data,simulated=false,children}:{data:DetailedRevision,simulated
     <Evidence data={data} simulated={simulated}/>
   </article>
 }
-function initialDemo(workspace?:Campaign):DetailedRevision{
-  if(!workspace){
-    workspace=demo()
-    const row=auditCampaign(workspace).placements.find(item=>item.rule.id==='vertical-story')!
-    workspace.placements.find(item=>item.rule.id===row.rule.id)!.position=row.recommendation!.position
-    workspace.placements.find(item=>item.rule.id==='wide-preroll')!.assetId='wide-redesign'
-  }
+function initialDemo(workspace:Campaign=demoAt('ready')):DetailedRevision{
   const audit=auditCampaign(workspace)
   return {id:'demo-1',number:1,hash:'demo',status:'Draft',name:workspace.name,verdict:audit.summary.verdict,
     createdAt:'2026-12-03T12:00:00.000Z',submittedAt:null,submittedBy:null,decision:null,changes:changeSummary(null,workspace),workspace,audit,evidence:false}
@@ -106,6 +100,7 @@ function Demo({fromInspector}:{fromInspector:boolean}){
   return <>
     <div className="demo-intro">
       <h2>See what approval locks in</h2>
+      <p className="mono">NIGHT SIGNAL · SIMULATED GUIDES</p>
       <p>This is a sample. Play both roles without signing in. Submit as the marketer, approve as the reviewer, then edit the artwork to see why it needs a fresh approval.</p>
     </div>
     {loadingTransfer&&<p role="status">Loading the inspector snapshot…</p>}
@@ -134,6 +129,11 @@ function Demo({fromInspector}:{fromInspector:boolean}){
         {current.status==='Approved'&&<a className="outline" href="https://github.com/aahanaahir22/frame-audit/blob/main/docs/release-operations.md#launch-gate">See how launch verification works</a>}
       </motion.div>
       <Comparison key={current.id} current={current} history={history} local={history} startOpen={current.number>1}/>
+      {history[0].status==='Approved'&&<div className="audit-actions">
+        <a className="outline" href="/night-signal-sample-receipt.zip" download>Download sample receipt</a>
+        <Link className="outline" href="/case-study">How Frame Audit works</Link>
+        <p className="small-note">The download is signed evidence for the bundled fixture. The review actions on this page are simulated.</p>
+      </div>}
     </Detail>
   </>
 }

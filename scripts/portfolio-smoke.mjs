@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
-import {mkdir} from 'node:fs/promises'
+import {mkdir,readFile} from 'node:fs/promises'
+import {spawnSync} from 'node:child_process'
 import {chromium,firefox,webkit} from 'playwright'
 
 const origin=process.env.FRAME_TEST_ORIGIN||'http://127.0.0.1:4174'
@@ -20,6 +21,42 @@ try{
   await guest.getByRole('link',{name:'Try the sample campaign'}).click()
   await guest.getByRole('button',{name:'Compare the Story fix'}).waitFor()
   assert.equal(await guest.getByLabel('Password',{exact:true}).count(),0)
+  await guest.goto(origin+'/case-study')
+  await guest.getByRole('heading',{name:'How Frame Audit works'}).waitFor()
+  for(const stage of ['initial','ready']){
+    const response=await guest.request.get(origin+'/case-study/results/'+stage)
+    const cli=spawnSync(process.execPath,['scripts/frame-audit.ts','--fixture',stage],{encoding:'utf8'})
+    assert.equal(cli.status,stage==='ready'?0:1)
+    assert.deepEqual(await response.json(),JSON.parse(cli.stdout))
+  }
+  const sample=await guest.request.get(origin+'/night-signal-sample-receipt.zip')
+  assert.equal(sample.status(),200)
+  assert.equal((await sample.body()).subarray(0,2).toString(),'PK')
+  await guest.goto(origin)
+  await guest.getByLabel('Creative image file').setInputFiles({
+    name:'my-guest-artwork.webp',mimeType:'image/webp',buffer:await readFile('public/night-signal.webp')
+  })
+  await guest.getByRole('heading',{name:'my-guest-artwork.webp'}).waitFor()
+  await guest.waitForFunction(()=>new Promise((resolve,reject)=>{
+    const request=indexedDB.open('frame-audit-v2')
+    request.onerror=()=>reject(request.error)
+    request.onsuccess=()=>{
+      const db=request.result
+      const get=db.transaction('audits').objectStore('audits').get('current')
+      get.onsuccess=()=>{db.close();resolve(get.result?.name==='my-guest-artwork.webp')}
+      get.onerror=()=>{db.close();reject(get.error)}
+    }
+  }))
+  await guest.reload()
+  await guest.getByRole('heading',{name:'my-guest-artwork.webp'}).waitFor()
+  const exportDownload=guest.waitForEvent('download')
+  await guest.getByRole('button',{name:'Export campaign report'}).click()
+  assert.ok((await exportDownload).suggestedFilename().endsWith('.html'))
+  await guest.goto(origin+'/review?demo=1')
+  await guest.getByRole('button',{name:'Restart demo'}).click()
+  await guest.getByRole('button',{name:'Find best crop'}).waitFor()
+  await guest.goto(origin)
+  await guest.getByRole('heading',{name:'my-guest-artwork.webp'}).waitFor()
   await guest.close()
   for(const [width,height] of [[320,600],[390,844],[768,900],[1024,768],[1440,960]]){
     const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',hasTouch:width<768})
@@ -40,7 +77,7 @@ try{
     await page.getByRole('button',{name:'Original',exact:true}).click()
     assert.equal(await slider.inputValue(),'0')
     await page.getByRole('button',{name:'Suggested',exact:true}).click()
-    if(evidence&&[390,768,1440].includes(width)&&browserName==='chromium'){
+    if(evidence&&[390,768,1440].includes(width)){
       await slider.fill('50')
       await page.getByRole('region',{name:'Artwork workspace'}).scrollIntoViewIfNeeded()
       await page.screenshot({path:evidence+`/Frame_Audit_${{390:'Phone',768:'Tablet',1440:'Desktop'}[width]}.png`,animations:'disabled'})
@@ -48,6 +85,10 @@ try{
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`Inspector overflows at ${width}px`)
     await page.getByRole('button',{name:'Apply crop'}).click()
     assert.match(await summary.innerText(),/5 Ready\s+0 Needs edit\s+1 Blocked/)
+    await page.getByRole('button',{name:'Undo',exact:true}).click()
+    assert.match(await summary.innerText(),/4 Ready\s+1 Needs edit\s+1 Blocked/)
+    await page.getByRole('button',{name:'Compare the Story fix'}).click()
+    await page.getByRole('button',{name:'Apply crop'}).click()
     await page.getByRole('button',{name:'Preview the wide fix'}).click()
     await page.getByRole('img',{name:'Alternate wide artwork preview'}).waitFor()
     await page.getByRole('button',{name:'Assign this artwork'}).click()
@@ -60,6 +101,7 @@ try{
     await page.getByRole('button',{name:'Replace disclaimer artwork'}).click()
     await page.getByRole('region',{name:'Revision comparison'}).getByText('Original artwork changed.').waitFor()
     assert.match(await page.locator('.snapshot-grid').innerText(),/Revision 1 · Approved[\s\S]*Revision 2 · Draft/)
+    await page.getByRole('link',{name:'Download sample receipt'}).waitFor()
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`Review overflows at ${width}px`)
     await page.getByRole('button',{name:'Restart demo'}).click()
     await page.getByRole('button',{name:'Find best crop'}).waitFor()

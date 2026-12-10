@@ -21,17 +21,28 @@ const uid=()=>Array.from(crypto.getRandomValues(new Uint32Array(3)),n=>n.toStrin
 
 function ProofMap({asset,row}:{asset:Asset,row:PlacementResult}){
   if(!row.proof||!row.crop)return null
+  const {proof}=row
   const box=projectGuide(row.rule.safe,cropFor(asset,row.rule,{...row.position,zoom:row.rule.zoom[0]}))
+  const regions=asset.regions.filter(region=>proof.conflicts.includes(region.id))
+  const boxes=regions.map(region=>sourceBox(region,asset))
+  const vertical=proof.axis==='height'
+  const start=Math.min(...boxes.map(region=>vertical?region.y:region.x))
+  const edge=(from:number,to:number,inset:number)=>vertical
+    ? {x1:asset.w*inset,x2:asset.w*inset,y1:from,y2:to}
+    : {y1:asset.h*inset,y2:asset.h*inset,x1:from,x2:to}
+  const safeStart=vertical?box.y:box.x
   return <figure className="proof-map">
     <svg viewBox={`0 0 ${asset.w} ${asset.h}`} role="img" aria-label="Source image showing the conflicting regions and the largest usable safe area">
       <image href={asset.src.startsWith('/api/review/')?scoped(asset.src):asset.src} width={asset.w} height={asset.h} preserveAspectRatio="none" opacity=".68"/>
       <rect x={box.x} y={box.y} width={box.w} height={box.h} fill="#bafcff26" stroke="#bbfcff" strokeDasharray="6 4" strokeWidth="1.5" vectorEffect="non-scaling-stroke"/>
-      {asset.regions.filter(r=>row.proof?.conflicts.includes(r.id)).map(r=>{
-        const b=sourceBox(r,asset)
+      {regions.map((r,index)=>{
+        const b=boxes[index]
         return <rect key={r.id} x={b.x} y={b.y} width={b.w} height={b.h} fill="#ffacc844" stroke="#ffacc8" strokeWidth="2" vectorEffect="non-scaling-stroke"/>
       })}
+      <line {...edge(safeStart,safeStart+proof.available,.06)} stroke="#bbfcff" strokeWidth="3" vectorEffect="non-scaling-stroke"/>
+      <line {...edge(start,start+proof.span,.94)} stroke="#ffacc8" strokeWidth="3" vectorEffect="non-scaling-stroke"/>
     </svg>
-    <figcaption><span className="pass">Dashed · maximum safe area</span><span className="flag">Pink · conflicting regions</span></figcaption>
+    <figcaption><span className="pass">{Number(proof.available.toFixed(1))} px usable {proof.axis}</span><span className="flag">{Number(proof.span.toFixed(1))} px required span</span></figcaption>
   </figure>
 }
 
@@ -84,6 +95,8 @@ export function Studio(){
   const rule=row.rule
   const selected=asset?.regions.find(r=>r.id===region)
   const compare=preview!==null&&row.recommendation
+  const offered=row.regions.find(entry=>entry.region.id==='offer')
+  const suggestedOffer=compare&&compare.regions.find(entry=>entry.region.id==='offer')
   const target=assignment.position
   const displayed=positionPreview??target
   const crop=asset?cropFor(asset,rule,displayed):null
@@ -93,15 +106,14 @@ export function Studio(){
   const guideStep=!storyReady?0:!wideReady?1:2
   const previousCrop=useRef<{rule:string,asset:string,crop:Rect}|null>(null)
   const [transitionCrop,setTransitionCrop]=useState<Rect|null>(null)
-  const applyMotion=useRef<{stop:()=>void}|null>(null)
-  useEffect(()=>()=>applyMotion.current?.stop(),[])
+  const [repairCount,setRepairCount]=useState(0)
   useEffect(()=>{
     const next=asset?cropFor(asset,rule,target):null
     const from=previousCrop.current
     if(!next||!asset){previousCrop.current=null;setTransitionCrop(null);return}
     previousCrop.current={rule:rule.id,asset:asset.src,crop:next}
     if(reduced||!from||from.asset!==asset.src||from.rule===rule.id){
-      if(!applyMotion.current)setTransitionCrop(null);return
+      setTransitionCrop(null);return
     }
     setTransitionCrop(from.crop)
     const animation=animate(0,1,{duration:.25,ease:[.23,.82,.21,1],onUpdate(t){
@@ -120,7 +132,7 @@ export function Studio(){
     setPreview(null);setVariantPreview(false);setPositionPreview(null);setDraft(null)
   }
   function select(id:string){
-    gesture.current=null;applyMotion.current?.stop();applyMotion.current=null;setTransitionCrop(null);clearPreview();setActive(id);setRegion(undefined);setMarking(false);setPrevious(null);setNotice('')
+    gesture.current=null;setRepairCount(0);setTransitionCrop(null);clearPreview();setActive(id);setRegion(undefined);setMarking(false);setPrevious(null);setNotice('')
   }
   function launchDemo(){
     enteredWorkspace.current=true
@@ -166,17 +178,11 @@ export function Studio(){
     setCampaign(old=>({...old,placements:old.placements.map(p=>p.rule.id===rule.id?{...p,assetId,position:initial}:p)}))
   }
   function commit(position:Position,saveUndo=true){
-    if(asset&&compare&&!reduced){
-      const from=cropFor(asset,rule,target)
-      const next=cropFor(asset,rule,position)
-      setTransitionCrop(from)
-      applyMotion.current?.stop()
-      applyMotion.current=animate(0,1,{duration:.34, onUpdate(t){
-        const lerp=(a:number,b:number)=>a+(b-a)*t
-        setTransitionCrop({x:lerp(from.x,next.x),y:lerp(from.y,next.y),w:lerp(from.w,next.w),h:lerp(from.h,next.h)})
-      },onComplete(){applyMotion.current=null;setTransitionCrop(null)}})
-    }
     if(same(position,assignment.position)){clearPreview();return}
+    if(compare){
+      setRepairCount(count=>count+1)
+      requestAnimationFrame(()=>document.getElementById(demoActive?'guide-next':'artwork-editor')?.focus({preventScroll:true}))
+    }
     if(saveUndo)setPrevious(assignment.position)
     clearPreview()
     setCampaign(old=>({...old,placements:old.placements.map(p=>p.rule.id===rule.id?{...p,position}:p)}))
@@ -272,7 +278,7 @@ export function Studio(){
             </li>)}
           </ol>
         </div>
-        <div className="guide-next">
+        <div className="guide-next" id="guide-next" tabIndex={-1}>
           <p role="status">{guideStep===0?'The vertical Story cuts off part of the offer and hides the disclaimer. Compare it with a crop that keeps both visible.':
             guideStep===1?'The wide frame can’t fit the offer and disclaimer together. Try the alternate artwork designed for this shape.':
             batch.summary.verdict==='Ready for review'?'All six formats passed the sample checks. See what happens when a reviewer approves this version.':
@@ -280,12 +286,12 @@ export function Studio(){
           {guideStep===0&&batch.placements.some(item=>item.rule.id==='vertical-story'&&item.recommendation)&&<button className="primary" onClick={()=>{
             if(rule.id!=='vertical-story')select('vertical-story')
             setMarking(false);setPreview(50)
-            requestAnimationFrame(()=>document.getElementById('artwork-editor')?.focus())
+            document.getElementById('artwork-editor')?.focus()
           }}>Compare the Story fix</button>}
           {guideStep===1&&batch.placements.some(item=>item.rule.id==='wide-preroll'&&item.asset?.id==='flagship')&&campaign.assets.some(item=>item.id===redesign.id)&&<button className="primary" onClick={()=>{
             if(rule.id!=='wide-preroll')select('wide-preroll')
             setMarking(false);setVariantPreview(true)
-            requestAnimationFrame(()=>document.getElementById('artwork-editor')?.focus())
+            document.getElementById('artwork-editor')?.focus()
           }}>Preview the wide fix</button>}
           {guideStep===2&&batch.summary.verdict==='Ready for review'&&<button className="primary" onClick={async()=>{
             try {await saveDemoReview(campaign);location.assign('/review?demo=1&from=inspector')}
@@ -321,6 +327,7 @@ export function Studio(){
             {asset&&<><span>{asset.w} × {asset.h} px</span><button className="outline" onClick={replaceArtwork}>Replace artwork</button></>}
           </div>
           <div className="frame-stage">
+            {repairCount>0&&<span className="repair-confirmation" key={repairCount} aria-hidden="true"/>}
             {asset&&crop?compare?<div className="crop-split" style={{'--split':`${preview}%`,'--frame-width':`${crop.w/crop.h*450}px`} as React.CSSProperties}>
               <Frame asset={asset} rule={rule} crop={cropFor(asset,rule,target)} selected={region} marking={false} overlays={overlays}
                 binding={{role:'img','aria-label':'Original crop'}}/>
@@ -336,6 +343,8 @@ export function Studio(){
                   onKeyDown:key,onPointerDown:down,onPointerMove:move,onPointerUp:()=>up(),onPointerCancel:()=>up(true),onLostPointerCapture:()=>up(true)}}/>
             </motion.div>:<p className="empty">Assign a creative to show its crop.</p>}
           </div>
+          {demoActive&&offered&&suggestedOffer&&<p className="frame-note">Offer visible · <strong>{pct(offered.visible)} → {pct(suggestedOffer.visible)}</strong></p>}
+          {demoActive&&row.proof&&<p className="frame-note">Required span · <strong>{row.proof.span} px</strong>. Available · <strong>{Number(row.proof.available.toFixed(1))} px</strong>.</p>}
           <div className="control-bar">
             {asset&&marking?<>
               <button className="outline" onClick={()=>addRegion({x:.32,y:.45,w:.36,h:.1})}>Add centered region</button>

@@ -1,6 +1,6 @@
 'use client'
 import {scoped} from '../lib/review/scope'
-import {animate,useReducedMotion} from 'motion/react'
+import {animate,LayoutGroup,motion,useReducedMotion} from 'motion/react'
 import {useCallback,useEffect,useMemo,useRef,useState,type KeyboardEvent,type PointerEvent} from 'react'
 import {Hero} from './hero'
 import {ReviewControls} from './review-controls'
@@ -9,10 +9,9 @@ import {Frame} from './canvas'
 import {drawRegion,initial,limit,pct,projectGuide,type Position,type Rect} from '../lib/audit'
 import {auditCampaign,cropFor,explainRegion,pan,regionTypes,ruleRegistry,rules,sourcedRules,sourceBox,validate,type Asset,type Campaign,type Mark,type PlacementResult,type RegionType,type Verdict} from '../lib/batch'
 import {demo,redesign} from '../lib/fixture'
-import {loadAudit,readLocalImage,saveAudit} from '../lib/storage'
+import {loadAudit,readLocalImage,saveAudit,saveDemoReview} from '../lib/storage'
 import {exportAudit} from '../lib/export'
 
-type Mode='before'|'after'
 type Gesture={kind:'pan'|'draw'|'resize',left:number,top:number,width:number,height:number,x:number,y:number,
   position:Position,next:Position,mark?:Mark,box?:Rect}
 const statusClass=(verdict:Verdict)=>verdict==='Ready'?'pass':verdict==='Blocked'?'flag':verdict==='Needs edit'?'needs':'review'
@@ -39,17 +38,21 @@ function ProofMap({asset,row}:{asset:Asset,row:PlacementResult}){
 export function Studio(){
   const [campaign,setCampaign]=useState(demo)
   const [shared,setShared]=useState(false)
-  const loadShared=useCallback((value:Campaign)=>{setCampaign(value);setActive('vertical-story');setRegion(undefined)},[])
+  const [demoActive,setDemoActive]=useState(false)
+  const loadShared=useCallback((value:Campaign)=>{setDemoActive(false);setCampaign(value);setActive('vertical-story');setRegion(undefined)},[])
   const [active,setActive]=useState('vertical-story')
   const [region,setRegion]=useState<string>()
   const [marking,setMarking]=useState(false)
-  const [preview,setPreview]=useState<Mode|null>(null)
+  const [preview,setPreview]=useState<number|null>(null)
+  const [variantPreview,setVariantPreview]=useState(false)
+  const [overlays,setOverlays]=useState({safe:true,masks:true,regions:true})
   const [positionPreview,setPositionPreview]=useState<Position|null>(null)
   const [draft,setDraft]=useState<Rect|null>(null)
   const [busy,setBusy]=useState(false)
   const [notice,setNotice]=useState('')
   const [ready,setReady]=useState(false)
   const [previous,setPrevious]=useState<Position|null>(null)
+  const enteredWorkspace=useRef(false)
   const uploadMode=useRef<'new'|'variant'|'replace'>('new')
   const gesture=useRef<Gesture|null>(null)
   const file=useRef<HTMLInputElement>(null)
@@ -59,8 +62,11 @@ export function Studio(){
 
   useEffect(()=>{
     let mounted=true
+    if(new URLSearchParams(location.search).get('demo')==='1'){
+      setDemoActive(true);setReady(true);focus();return
+    }
     loadAudit().then(saved=>{
-      if(!mounted||!saved||new URLSearchParams(location.search).get('edit')==='latest')return
+      if(!mounted||enteredWorkspace.current||!saved||new URLSearchParams(location.search).get('edit')==='latest')return
       validate(saved)
       setCampaign(saved)
       if(!saved.placements.some(p=>p.rule.id==='vertical-story'))setActive(saved.placements[0].rule.id)
@@ -69,44 +75,53 @@ export function Studio(){
     return ()=>{mounted=false}
   },[])
   useEffect(()=>{
-    if(ready&&!shared)void saveAudit(campaign).catch(()=>setNotice('The browser could not save this workspace. Export a report to keep its results.'))
-  },[campaign,ready,shared])
+    if(ready&&!shared&&!demoActive)void saveAudit(campaign).catch(()=>setNotice('The browser could not save this workspace. Export a report to keep its results.'))
+  },[campaign,ready,shared,demoActive])
   const batch=useMemo(()=>auditCampaign(campaign),[campaign])
   const row=batch.placements.find(row=>row.rule.id===active)??batch.placements[0]
   const assignment=campaign.placements.find(p=>p.rule.id===row.rule.id)!
   const asset=campaign.assets.find(a=>a.id===assignment.assetId)
   const rule=row.rule
   const selected=asset?.regions.find(r=>r.id===region)
-  const target=preview==='after'?row.recommendation?.position??assignment.position:assignment.position
-  const animated=useRef<Position|null>(null)
+  const compare=preview!==null&&row.recommendation
+  const target=assignment.position
   const displayed=positionPreview??target
   const crop=asset?cropFor(asset,rule,displayed):null
-  const differences=preview&&row.recommendation?new Map(row.regions.flatMap((r,i)=>{
-    const next=row.recommendation!.regions[i]
-    return Math.abs(r.visible-next.visible)>.001?[[r.region.id,`${pct(r.visible)} → ${pct(next.visible)}`] as const]:[]
-  })):undefined
+  const wideVariant=rule.id==='wide-preroll'&&asset?.id==='flagship'&&campaign.assets.find(item=>item.id===redesign.id)
+  const previousCrop=useRef<{rule:string,asset:string,crop:Rect}|null>(null)
+  const [transitionCrop,setTransitionCrop]=useState<Rect|null>(null)
+  const applyMotion=useRef<{stop:()=>void}|null>(null)
+  useEffect(()=>()=>applyMotion.current?.stop(),[])
   useEffect(()=>{
-    const from=animated.current
-    if(!preview||!from||reduced||same(from,target)){animated.current=target;setPositionPreview(null);return}
-    setPositionPreview(from)
-    const animation=animate(0,1,{duration:.55,ease:[.23,.82,.21,1],onUpdate(t){
-      const next={x:from.x+(target.x-from.x)*t,y:from.y+(target.y-from.y)*t,zoom:from.zoom+(target.zoom-from.zoom)*t}
-      animated.current=next;setPositionPreview(next)
-    },onComplete(){animated.current=target;setPositionPreview(null)}})
+    const next=asset?cropFor(asset,rule,target):null
+    const from=previousCrop.current
+    if(!next||!asset){previousCrop.current=null;setTransitionCrop(null);return}
+    previousCrop.current={rule:rule.id,asset:asset.src,crop:next}
+    if(reduced||!from||from.asset!==asset.src||from.rule===rule.id){
+      if(!applyMotion.current)setTransitionCrop(null);return
+    }
+    setTransitionCrop(from.crop)
+    const animation=animate(0,1,{duration:.25,ease:[.23,.82,.21,1],onUpdate(t){
+      const lerp=(a:number,b:number)=>a+(b-a)*t
+      const shown={x:lerp(from.crop.x,next.x),y:lerp(from.crop.y,next.y),w:lerp(from.crop.w,next.w),h:lerp(from.crop.h,next.h)}
+      previousCrop.current={rule:rule.id,asset:asset.src,crop:shown}
+      setTransitionCrop(shown)
+    },onComplete(){setTransitionCrop(null)}})
     return ()=>animation.stop()
-  },[target,preview,reduced])
+  },[asset,rule,target,reduced])
   function focus(){
     section.current?.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'})
     section.current?.focus({preventScroll:true})
   }
   function clearPreview(){
-    setPreview(null);setPositionPreview(null);setDraft(null)
+    setPreview(null);setVariantPreview(false);setPositionPreview(null);setDraft(null)
   }
   function select(id:string){
-    clearPreview();setActive(id);setRegion(undefined);setMarking(false);setPrevious(null);setNotice('')
+    gesture.current=null;applyMotion.current?.stop();applyMotion.current=null;setTransitionCrop(null);clearPreview();setActive(id);setRegion(undefined);setMarking(false);setPrevious(null);setNotice('')
   }
   function launchDemo(){
-    setCampaign(demo());select('vertical-story');focus()
+    enteredWorkspace.current=true
+    setDemoActive(!shared&&!new URLSearchParams(location.search).has('edit'));setCampaign(demo());select('vertical-story');focus()
   }
   function openUpload(mode:'new'|'variant'){
     uploadMode.current=mode;file.current?.click()
@@ -117,7 +132,8 @@ export function Studio(){
     try{
       const variant=await readLocalImage(image)
       if(uploadMode.current==='new'){
-        setCampaign({name:variant.name,assets:[variant],placements:rules.map(rule=>({rule,assetId:variant.id,position:initial}))})
+        enteredWorkspace.current=true
+        setDemoActive(false);setCampaign({name:variant.name,assets:[variant],placements:rules.map(rule=>({rule,assetId:variant.id,position:initial}))})
         select('square-feed')
       }else if(uploadMode.current==='replace'&&asset){
         setCampaign(old=>({...old,assets:old.assets.map(item=>item.id===asset.id?{...variant,id:item.id,regions:item.regions}:item)}))
@@ -147,6 +163,16 @@ export function Studio(){
     setCampaign(old=>({...old,placements:old.placements.map(p=>p.rule.id===rule.id?{...p,assetId,position:initial}:p)}))
   }
   function commit(position:Position,saveUndo=true){
+    if(asset&&compare&&!reduced){
+      const from=cropFor(asset,rule,target)
+      const next=cropFor(asset,rule,position)
+      setTransitionCrop(from)
+      applyMotion.current?.stop()
+      applyMotion.current=animate(0,1,{duration:.34, onUpdate(t){
+        const lerp=(a:number,b:number)=>a+(b-a)*t
+        setTransitionCrop({x:lerp(from.x,next.x),y:lerp(from.y,next.y),w:lerp(from.w,next.w),h:lerp(from.h,next.h)})
+      },onComplete(){applyMotion.current=null;setTransitionCrop(null)}})
+    }
     if(same(position,assignment.position)){clearPreview();return}
     if(saveUndo)setPrevious(assignment.position)
     clearPreview()
@@ -167,7 +193,7 @@ export function Studio(){
     updateRegions(asset.regions.map(r=>r.id===selected.id?{...r,...fields}:r))
   }
   function key(event:KeyboardEvent<SVGSVGElement>){
-    if(!asset||marking||preview)return
+    if(!asset||marking||compare||variantPreview)return
     const nudge=event.shiftKey?32:8
     const movements:Record<string,[number,number]>={ArrowLeft:[-nudge,0],ArrowRight:[nudge,0],ArrowUp:[0,-nudge],ArrowDown:[0,nudge]}
     const vector=movements[event.key]
@@ -178,7 +204,7 @@ export function Studio(){
     }
   }
   function down(event:PointerEvent<SVGSVGElement>){
-    if(!asset||!event.isPrimary||event.button!==0||preview)return
+    if(!asset||!event.isPrimary||event.button!==0||compare||variantPreview)return
     const b=event.currentTarget.getBoundingClientRect()
     const resize=marking&&selected&&(event.target as Element).closest('[data-resize]')
     gesture.current={kind:resize?'resize':marking?'draw':'pan',left:b.left,top:b.top,width:b.width,height:b.height,
@@ -239,12 +265,24 @@ export function Studio(){
           <li className={statusClass(status)} key={status}><strong>{n}</strong> {status}</li>)}</ul>
       </div>
       {notice&&<p className="notice" role="status">{notice}</p>}
+      {demoActive&&<div className="demo-handoff">
+        <p>{batch.summary.verdict==='Ready for review'?'All six placements are ready under simulated guides. Send this version to guided review.':'Repair Vertical Story, then assign the alternate artwork for Wide Pre-roll.'}</p>
+        {batch.summary.verdict==='Ready for review'&&<button className="primary" onClick={async()=>{
+          try {await saveDemoReview(campaign);location.assign('/review?demo=1&from=inspector')}
+          catch {setNotice('The browser could not transfer this demo. Try again or open guided review from the footer.')}
+        }}>Continue to simulated review <span aria-hidden="true">↗</span></button>}
+      </div>}
       <div className="release-grid">
         <aside className="placement-list" aria-label="Placements"><h3>Placements</h3>
-          {batch.placements.map(item=><button key={item.rule.id} aria-pressed={item.rule.id===rule.id} onClick={()=>select(item.rule.id)}>
+          <label className="mobile-placement">Placement <select aria-label="Placement" value={rule.id} onChange={e=>select(e.target.value)}>
+            {batch.placements.map(item=><option key={item.rule.id} value={item.rule.id}>{item.rule.name} · {item.verdict}</option>)}
+          </select></label>
+          <LayoutGroup id="inspector">{batch.placements.map(item=><button key={item.rule.id} aria-pressed={item.rule.id===rule.id} onClick={()=>select(item.rule.id)}>
+            {item.rule.id===rule.id&&<motion.i aria-hidden="true" className="active-placement" layoutId={reduced?undefined:'selected'}
+              transition={{duration:.24}}/>}
             <span><strong>{item.rule.name}</strong><small>{item.rule.ratio} · v{item.rule.version}</small></span>
             <span className={statusClass(item.verdict)}>{item.verdict}</span>
-          </button>)}
+          </button>)}</LayoutGroup>
         </aside>
         <section className="workbench" aria-label="Artwork workspace">
           <div className="stage-bar mono"><span>{marking?'SOURCE REGION EDITOR':rule.name.toUpperCase()}</span><span className={statusClass(row.verdict)}>{statusText(row)}</span></div>
@@ -255,27 +293,46 @@ export function Studio(){
             {asset&&<><span>{asset.w} × {asset.h} px</span><button className="outline" onClick={replaceArtwork}>Replace artwork</button></>}
           </div>
           <div className="frame-stage">
-            {asset&&crop?<Frame asset={asset} rule={rule} crop={crop} selected={region} conflicts={row.proof?.conflicts}
-              draft={draft} marking={marking} visibilities={preview==='after'?differences:undefined}
-              binding={{role:'group',tabIndex:0,'aria-label':marking?'Source canvas. Draw a region or drag its resize handle.':'Crop canvas. Arrow keys pan and plus or minus zoom.',
-                onKeyDown:key,onPointerDown:down,onPointerMove:move,onPointerUp:()=>up(),onPointerCancel:()=>up(true),onLostPointerCapture:()=>up(true)}}/>
-              :<p className="empty">Assign a creative to show its crop.</p>}
+            {asset&&crop?compare?<div className="crop-split" style={{'--split':`${preview}%`,'--frame-width':`${crop.w/crop.h*450}px`} as React.CSSProperties}>
+              <Frame asset={asset} rule={rule} crop={cropFor(asset,rule,target)} selected={region} marking={false} overlays={overlays}
+                binding={{role:'img','aria-label':'Original crop'}}/>
+              <div className="split-suggestion"><Frame asset={asset} rule={rule} crop={cropFor(asset,rule,compare.position)} selected={region} marking={false} overlays={overlays}
+                binding={{role:'img','aria-label':'Suggested crop'}}/></div>
+              {preview!==0&&preview!==100&&<i className="split-divider" aria-hidden="true"/>}
+            </div>:variantPreview&&wideVariant?<Frame asset={wideVariant} rule={rule} crop={cropFor(wideVariant,rule,initial)}
+              marking={false} overlays={overlays} binding={{role:'img','aria-label':'Alternate wide artwork preview'}}/>
+            :<motion.div className="stage-frame" key={asset.id+asset.src.slice(-32)} initial={reduced?false:{opacity:.65}} animate={{opacity:1}} transition={{duration:.22}}>
+              <Frame asset={asset} rule={rule} crop={marking||positionPreview?crop:transitionCrop??crop} selected={region} conflicts={row.proof?.conflicts}
+                draft={draft} marking={marking} overlays={overlays}
+                binding={{role:'group',tabIndex:0,'aria-label':marking?'Source canvas. Draw a region or drag its resize handle.':'Crop canvas. Arrow keys pan and plus or minus zoom.',
+                  onKeyDown:key,onPointerDown:down,onPointerMove:move,onPointerUp:()=>up(),onPointerCancel:()=>up(true),onLostPointerCapture:()=>up(true)}}/>
+            </motion.div>:<p className="empty">Assign a creative to show its crop.</p>}
           </div>
           <div className="control-bar">
             {asset&&marking?<>
               <button className="outline" onClick={()=>addRegion({x:.32,y:.45,w:.36,h:.1})}>Add centered region</button>
               <button className="primary" onClick={()=>setMarking(false)}>Done marking</button>
             </>:asset&&<>
-              {preview?<div className="segmented" aria-label="Crop comparison">
-                <button className="outline" aria-pressed={preview==='before'} onClick={()=>setPreview('before')}>Before</button>
-                <button className="outline" aria-pressed={preview==='after'} onClick={()=>setPreview('after')}>After</button>
-              </div>:<label className="scrubber">Zoom <input aria-label="Crop zoom" type="range" min={rule.zoom[0]} max={rule.zoom[1]} step=".01" value={assignment.position.zoom}
-                onChange={e=>commit({...assignment.position,zoom:e.target.valueAsNumber})}/><output>{Math.round(assignment.position.zoom*100)}%</output></label>}
-              {preview&&row.recommendation?<><button className="primary" onClick={()=>commit(row.recommendation!.position)}>Apply crop</button>
-                <button className="outline" onClick={clearPreview}>Close comparison</button></>:<>
-                {row.recommendation&&<button className="primary" onClick={()=>setPreview('after')}>Find best crop</button>}
+              {compare?<><div className="segmented" aria-label="Crop comparison">
+                <button className="outline" aria-pressed={preview===0} onClick={()=>setPreview(0)}>Original</button>
+                <button className="outline" aria-pressed={preview===100} onClick={()=>setPreview(100)}>Suggested</button>
+              </div>
+              <label className="scrubber">Compare <input aria-label="Suggested crop reveal" type="range" min="0" max="100" value={preview??50}
+                aria-valuetext={`${preview}% suggested crop`} onChange={e=>setPreview(e.target.valueAsNumber)}/></label>
+              <button className="primary" onClick={()=>commit(compare.position)}>Apply crop</button>
+              <button className="outline" onClick={clearPreview}>Close comparison</button></>:variantPreview&&wideVariant?<>
+                <button className="primary" onClick={()=>assign(wideVariant.id)}>Assign this artwork</button>
+                <button className="outline" onClick={clearPreview}>Close preview</button>
+              </>:<>
+                <label className="scrubber">Zoom <input aria-label="Crop zoom" type="range" min={rule.zoom[0]} max={rule.zoom[1]} step=".01" value={target.zoom}
+                  onChange={e=>commit({...target,zoom:e.target.valueAsNumber})}/><output>{Math.round(target.zoom*100)}%</output></label>
+                {row.recommendation&&<button className="primary" onClick={()=>setPreview(50)}>Find best crop</button>}
                 <button className="outline" disabled={!previous} onClick={()=>{if(previous){commit(previous,false);setPrevious(null)}}}>Undo</button>
-                <button className="outline" onClick={()=>commit(initial)}>Reset crop</button>
+                <details className="crop-options"><summary>Crop controls</summary>
+                  <div className="nudge-controls" aria-label="Pan crop">{([['Left',-8,0],['Right',8,0],['Up',0,-8],['Down',0,8]] as const)
+                    .map(([label,x,y])=><button className="outline" key={label} onClick={()=>commit(pan(asset,rule,target,x,y))}>Pan {label.toLowerCase()}</button>)}</div>
+                  <button className="outline" onClick={()=>commit(initial)}>Reset crop</button>
+                </details>
               </>}
             </>}
           </div>
@@ -283,15 +340,20 @@ export function Studio(){
         <aside className="findings" aria-label="Placement diagnostics">
           <div className="finding-header"><h3>Diagnostics</h3>{asset&&<button className="text-button" onClick={()=>{clearPreview();setMarking(!marking)}}>{marking?'Back to crop':'Mark regions'}</button>}</div>
           <p className="diagnostic-reason">{row.reason}</p>
+          {asset&&!marking&&<details className="guide-options"><summary>Artwork overlays</summary>
+            {(['safe','masks','regions'] as const).map((key,i)=><label key={key}><input type="checkbox" checked={overlays[key]}
+              onChange={event=>setOverlays({...overlays,[key]:event.target.checked})}/> {['Safe area','Placement masks','Marked regions'][i]}</label>)}
+          </details>}
           {row.proof&&asset&&<ProofMap asset={asset} row={row}/>}
+          {wideVariant&&!variantPreview&&<button className="outline redesign" onClick={()=>setVariantPreview(true)}>Preview wide redesign</button>}
           {row.verdict==='Blocked'&&<button className="outline redesign" onClick={()=>{
             if(rule.id==='wide-preroll'&&asset?.id==='flagship'&&campaign.assets.some(a=>a.id===redesign.id))assign(redesign.id)
             else openUpload('variant')
           }}>Assign redesigned creative</button>}
-          {preview&&row.recommendation&&<p className="recommendation">{row.recommendation.reason}</p>}
+          {compare&&<p className="recommendation">{compare.reason}</p>}
           <div className="finding-list">
             {row.regions.map((r,i)=>{
-              const proposed=preview&&row.recommendation?row.recommendation.regions[i]:null
+              const proposed=compare?compare.regions[i]:null
               return <div className="region-item" key={r.region.id}>
                 <button className="finding-row" aria-pressed={region===r.region.id} onClick={()=>setRegion(region===r.region.id?undefined:r.region.id)}>
                   <span className={r.pass?'pass':r.region.required?'flag':'needs'} aria-hidden="true">{r.pass?'✓':'!'}</span>
@@ -310,6 +372,18 @@ export function Studio(){
             <label className="required-toggle"><input type="checkbox" checked={selected.required} onChange={e=>editSelected({required:e.target.checked})}/> Required region</label>
             {selected.required&&<label>Visibility threshold (%)<input type="number" min="0" max="100" step=".1" value={Math.round((selected.threshold??1)*1000)/10}
               onChange={e=>{if(Number.isFinite(e.target.valueAsNumber))editSelected({threshold:limit(e.target.valueAsNumber/100)})}}/></label>}
+            <fieldset className="region-bounds"><legend>Region bounds (%)</legend>
+              {(['x','y','w','h'] as const).map((key,index)=>{
+                const axis=key==='x'||key==='w'?'x':'y'
+                const size=axis==='x'?'w':'h'
+                const isSize=key===size
+                return <label key={key}>{['Left','Top','Width','Height'][index]}<input type="number" min={isSize ? .5 : 0}
+                  max={Math.round((1-selected[isSize?axis:size])*1000)/10} step=".1" value={Math.round(selected[key]*1000)/10}
+                  onChange={event=>{const value=event.target.valueAsNumber;if(Number.isFinite(value))editSelected({
+                    [key]:limit(value/100,isSize ? .005 : 0,1-selected[isSize?axis:size])
+                  })}}/></label>
+              })}
+            </fieldset>
             <button className="text-button" onClick={()=>{updateRegions(asset!.regions.filter(r=>r.id!==selected.id));setRegion(undefined)}}>Remove region</button>
           </div>}
           {marking&&!selected&&<p className="small-note">Draw a box or add a centered region. Select a region to rename it or drag its lower-right handle to resize.</p>}
@@ -327,6 +401,6 @@ export function Studio(){
         </aside>
       </div>
     </section>
-    <footer><span>FRAME AUDIT</span><Link href="/review">Review workspace</Link><a href="#top">Back to top</a></footer>
+    <footer><span>FRAME AUDIT</span><Link href="/review?demo=1">Guided review demo</Link><Link href="/review/evaluation">Evaluation</Link><Link href="/review">Review workspace</Link><a href="#top">Back to top</a></footer>
   </main>
 }

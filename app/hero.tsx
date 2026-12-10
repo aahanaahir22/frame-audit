@@ -7,6 +7,7 @@ import {projectGuide, type Rect} from '../lib/audit'
 import {auditCampaign, sourceBox} from '../lib/batch'
 import {demo, flagship} from '../lib/fixture'
 
+const heroArtwork='/night-signal-hero.webp'
 const fixture = auditCampaign(demo())
 const frames = ['square-feed', 'wide-preroll', 'vertical-story'].map(id =>
   fixture.placements.find(item => item.rule.id === id)!)
@@ -22,7 +23,7 @@ function subscribeMotion(update:()=>void){
 }
 
 export function Hero({onSample, onUpload}: {onSample: () => void, onUpload: () => void}){
-  preload(flagship.src,{as:'image',fetchPriority:'high'})
+  preload(heroArtwork,{as:'image',fetchPriority:'high'})
   const reduced = useSyncExternalStore(subscribeMotion,prefersReduced,()=>false)
   const [playing, setPlaying] = useState(false)
   const [visible, setVisible] = useState(false)
@@ -92,8 +93,8 @@ export function Hero({onSample, onUpload}: {onSample: () => void, onUpload: () =
         <div className="projection-window">
           <svg viewBox="-30 -30 1060 1060" role="img" aria-label={`Night Signal artwork in ${frame.rule.name}`}>
             <defs><clipPath id={clip}><rect {...coordinates(crop)}/></clipPath></defs>
-            <image href={flagship.src} width="1000" height="1000" opacity=".28"/>
-            <image href={flagship.src} width="1000" height="1000" clipPath={`url(#${clip})`}/>
+            <image href={heroArtwork} width="1000" height="1000" opacity=".28"/>
+            <image href={heroArtwork} width="1000" height="1000" clipPath={`url(#${clip})`}/>
             <g clipPath={`url(#${clip})`}>
               {frame.rule.masks.map(mask => <rect key={mask.name} {...coordinates(projectGuide(mask, crop))} fill="#161324" opacity=".75"/>)}
               <rect className="hero-safe" {...coordinates(safe)} fill="none" stroke="var(--cyan)" strokeWidth="3" strokeDasharray="9 8"/>

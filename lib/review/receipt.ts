@@ -30,21 +30,31 @@ export function createReceipt(data:DetailedRevision,campaign:string):Receipt{
     previews:data.audit.placements.map(row=>({placement:row.rule.id,before:prefix+'/'+row.rule.id+'/before'+scope,
       applied:prefix+'/'+row.rule.id+'/applied'+scope}))
   }
+  return {payload,signature:signPayload(payload)}
+}
+export function signPayload(payload:unknown){
   if(!process.env.FRAME_RECEIPT_PRIVATE_KEY)throw new Error('Release receipt signing has not been configured.')
   const privateKey=createPrivateKey({key:Buffer.from(process.env.FRAME_RECEIPT_PRIVATE_KEY,'base64'),format:'der',type:'pkcs8'})
-  return {payload,signature:sign(null,Buffer.from(stable(payload)),privateKey).toString('base64')}
+  return sign(null,Buffer.from(stable(payload)),privateKey).toString('base64')
 }
-export function verifyReceipt(receipt:Receipt,revision:string,publicKey:string,files:Map<string,Uint8Array>){
+export function verifyReceiptSnapshot(receipt:Receipt,revision:string,publicKey:string){
   const {payload,signature}=receipt
-  const key=createPublicKey({key:Buffer.from(publicKey,'base64'),format:'der',type:'spki'})
-  if(!verify(null,Buffer.from(stable(payload)),key,Buffer.from(signature,'base64')))throw new Error('Receipt signature did not match.')
+  if(!verifyPayload(payload,signature,publicKey))throw new Error('Receipt signature did not match.')
   if(payload.format!=='frame-audit.release.v1'||payload.revision.id!==revision||payload.approval.kind!=='approve'||
     !payload.approval.by.id||payload.approval.by.id===payload.revision.submittedBy||!Number.isFinite(Date.parse(payload.approval.at)))
     throw new Error('The candidate revision does not have its own valid approval.')
   if(sha256(stable(payload.creative))!==payload.revision.hash)throw new Error('The saved creative snapshot hash did not match.')
   const fresh=auditCampaign(payload.creative)
   if(fresh.summary.verdict!=='Ready for review'||stable(fresh)!==stable(payload.audit))throw new Error('The pinned placement audit did not pass or differs from the saved results.')
-  for(const asset of payload.creative.assets){
+  return fresh
+}
+export function verifyPayload(payload:unknown,signature:string,publicKey:string){
+  const key=createPublicKey({key:Buffer.from(publicKey,'base64'),format:'der',type:'spki'})
+  return verify(null,Buffer.from(stable(payload)),key,Buffer.from(signature,'base64'))
+}
+export function verifyReceipt(receipt:Receipt,revision:string,publicKey:string,files:Map<string,Uint8Array>){
+  const fresh=verifyReceiptSnapshot(receipt,revision,publicKey)
+  for(const asset of receipt.payload.creative.assets){
     const digest=asset.src.split('/').at(-1)!
     const bytes=files.get(digest)
     if(!bytes||sha256(bytes)!==digest)throw new Error('Missing or mismatched artwork for '+asset.name+'.')

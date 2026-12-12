@@ -4,8 +4,9 @@ import {useId,type SVGProps} from 'react'
 import type {Rect} from '../lib/audit'
 import type {Asset,Rule} from '../lib/batch'
 
-export function Frame({asset,rule,crop,selected,conflicts=[],draft,marking,binding,overlays}:{
+export function Frame({asset,rule,crop,selected,conflicts=[],draft,marking,binding,overlays,pins=[]}:{
   asset:Asset,rule:Rule,crop:Rect,selected?:string,conflicts?:string[],draft?:Rect|null,marking:boolean,
+  pins?:{x:number,y:number,active:boolean}[],
   binding:SVGProps<SVGSVGElement>,
   overlays?:{safe:boolean,masks:boolean,regions:boolean}
 }){
@@ -48,6 +49,8 @@ export function Frame({asset,rule,crop,selected,conflicts=[],draft,marking,bindi
       {marking&&active&&!draft&&<g data-resize="true"><rect x={active.x+active.width-30} y={active.y+active.height-30}
         width="57" height="57" fill="transparent"/><rect x={active.x+active.width-9} y={active.y+active.height-9}
         width="18" height="18" fill="#bbfcff" pointerEvents="none"/></g>}
+      {pins.map((pin,index)=><path key={index} d="M0 0v20m-10-10h20" transform={`translate(${pin.x*1000} ${pin.y*1000-10})`}
+        stroke={pin.active?'#ffacdb':'#bafcff'} strokeWidth={pin.active?4:2} vectorEffect="non-scaling-stroke" pointerEvents="none" />)}
       {draft&&<rect {...project(draft)} fill="#bbfcff22" stroke="#bbfcff" strokeWidth="2" vectorEffect="non-scaling-stroke"/>}
     </svg>
   </div>

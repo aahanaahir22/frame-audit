@@ -18,6 +18,10 @@ The two failures have different fixes. Smart Crop finds a crop that restores the
 
 [Crop engine](lib/batch.ts) · [CLI gate](scripts/frame-audit.ts) · [Labeled fixtures](fixtures/review-evaluation.json) · [Approval and restore evidence](docs/final-verification.md)
 
+## Run a team campaign
+
+Open **Audit your campaign** for single-image and multi-asset checks. The batch matrix shows which files are assigned to which placement, and opens the shared crop inspector for fixes. Invited team members can submit a revision, leave pinned feedback, and download a signed launch pack after approval. [Campaign QA walkthrough and verification](docs/campaign-qa.md)
+
 ## What it demonstrates
 
 | Capability | Implementation |

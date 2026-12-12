@@ -518,3 +518,40 @@ footer span:first-child{color:var(--violet-light)}
 }
 .sample-evidence {margin-top:1rem;border-top:1px solid var(--line)}
 .sample-evidence summary {cursor:pointer;font-weight:700;padding:.65rem 0;color:var(--violet-light)}
+
+.batch-audit { padding: 1rem; margin-bottom: 1rem; border: 1px solid var(--line); border-radius: .75rem; }
+.batch-audit input { width: min(100%, 20rem); }
+.batch-drop { padding: 1rem; margin-block: .75rem; border: 1px dashed var(--line); }
+.batch-drop button + button { margin-inline-start: .75rem; }
+.batch-audit li, .batch-table th, .batch-cell { overflow-wrap: anywhere; }
+.batch-table { overflow-x: auto; }
+.batch-table table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.batch-table caption { text-align: left; padding-block: .65rem; }
+.batch-table th, .batch-table td { border: 1px solid var(--line); padding: .5rem; text-align: left; vertical-align: top; }
+.batch-cell { display: grid; justify-items: start; gap: .25rem; }
+.batch-cell button { text-align: left; }
+.batch-mobile { display: none; }
+@media (max-width: 900px) {
+  .batch-table { display: none; }
+  .batch-mobile { display: grid; gap: .75rem; padding: 0; list-style: none; }
+  .batch-mobile li { border-top: 1px solid var(--line); padding-block: .75rem; }
+  .batch-mobile select { max-width: 100%; }
+}
+.review-feedback { border: 1px solid var(--line); border-radius: .75rem; padding: 1rem; margin-block: 1rem; }
+.review-feedback ul { list-style: none; padding: 0; }
+.review-feedback li { padding: .75rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.review-feedback form { display: grid; justify-items: start; gap: .75rem; }
+.review-feedback textarea { display: block; width: min(100%, 32rem); }
+.review-feedback form > label:has(textarea) { width: 100%; }
+.review-feedback .pin-inputs { display: flex; flex-wrap: wrap; gap: .75rem; }
+.review-feedback input[type=number] { width: 5rem; }
+.review-feedback li button.outline { margin-inline-start: .75rem; }
+.template-form { display: grid; justify-items: start; gap: .75rem; padding-block: 1rem; }
+.template-form fieldset { border: 1px solid var(--line); max-width: 100%; }
+.template-form fieldset label { display: inline-block; margin-inline-end: 1rem; }
+.template-form input[type=number] { width: 5rem; }
+.template-form input[type=checkbox] { width: auto; }
+.template-form label:has(textarea) { display: grid; width: min(100%, 32rem); }
+.template-form select { max-width: 100%; }
+.batch-placement { display: block; margin-block: .4rem; }
+.batch-audit .batch-placement input { width: auto; }

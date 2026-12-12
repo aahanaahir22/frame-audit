@@ -83,7 +83,7 @@ export function Hero({onSample, onUpload, onInspect}: {onSample: () => void, onU
         <p>Follow a sample concert ad from its first crop to an approved revision.</p>
         <div className="hero-actions">
           <button className="primary" onClick={() => {setPlaying(false); onSample()}}>Try the sample campaign <span aria-hidden="true">↘</span></button>
-          <button className="outline" onClick={() => {setPlaying(false); onUpload()}}>Check your own image</button>
+          <button className="outline" onClick={() => {setPlaying(false); onUpload()}}>Audit your campaign</button>
         </div>
         <p className="guest-note">Sample campaign · No account needed</p>
         <button className="text-button inspector-entry" onClick={onInspect}>Open the full inspector</button>

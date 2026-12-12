@@ -102,3 +102,14 @@ test('CLI and the UI audit share complete structured results',()=>{
   assert.equal(spawnSync(process.execPath,['scripts/frame-audit.ts','--fixture','ready']).status,0)
   assert.equal(spawnSync(process.execPath,['scripts/frame-audit.ts','--fixture','typo']).status,2)
 })
+
+test('the documented Google Display minimum leaves earlier versions reproducible',()=>{
+  const current=resolveRule('google-display-horizontal','1.2')!
+  const old=resolveRule(current.id,'1.1')!
+  const mark={id:'offer',name:'Offer',type:'Offer' as const,required:true,x:.2,y:.2,w:.2,h:.2}
+  const minimum={id:'minimum',name:'Documented minimum',src:'fixture',w:600,h:314,regions:[mark]}
+  const small={...minimum,id:'small',name:'Below minimum',w:598,h:313}
+  assert.equal(auditPlacement(minimum,current,initial).verdict,'Ready')
+  assert.equal(auditPlacement(small,current,initial).verdict,'Blocked')
+  assert.equal(auditPlacement(small,old,initial).verdict,'Ready')
+})

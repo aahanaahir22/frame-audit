@@ -79,7 +79,6 @@ export function Hero({onSample, onUpload, onInspect}: {onSample: () => void, onU
     </header>
     <div className="hero-body">
       <div className="hero-copy">
-        <p className="mono kicker"><span/> AD CREATIVE QA</p>
         <h1 id="hero-title">One ad. Six formats.<br/>See what gets cut off.</h1>
         <p>Follow a sample concert ad from its first crop to an approved revision.</p>
         <div className="hero-actions">
@@ -90,7 +89,7 @@ export function Hero({onSample, onUpload, onInspect}: {onSample: () => void, onU
         <button className="text-button inspector-entry" onClick={onInspect}>Open the full inspector</button>
       </div>
       <div className="projection" ref={projection}>
-        <div className="projection-head mono"><span>NIGHT SIGNAL</span><span>STORY CROP PREVIEW</span></div>
+        <div className="projection-head mono"><span>NIGHT SIGNAL</span><span>PLACEMENT PREVIEW</span></div>
         <div className="projection-window">
           <svg viewBox="-30 -30 1060 1060" role="img" aria-label={`Night Signal artwork in ${frame.rule.name}`}>
             <defs><clipPath id={clip}><rect {...coordinates(crop)}/></clipPath></defs>

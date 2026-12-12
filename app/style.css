@@ -477,7 +477,7 @@ footer span:first-child{color:var(--violet-light)}
 .demo-entrance .brand,.demo-entrance .brand span,.demo-entrance .masthead-link {color:#211c25}
 .demo-entrance .brand i {color:#4e3368}
 .demo-entrance .hero-body {max-width:1200px;gap:clamp(1.5rem,6vw,5rem);padding-block:clamp(2rem,7vw,5.5rem);grid-template-columns:1.1fr .9fr}
-.demo-entrance .hero h1,.demo-entrance h1 {color:#211c25;font-size:clamp(3rem,5.45vw,6.2rem);line-height:.92;letter-spacing:-.025em}
+.demo-entrance h1 {color:#211c25;font-size:clamp(2.75rem,4.7vw,5.5rem);line-height:.94;letter-spacing:-.025em;text-wrap:balance}
 .demo-entrance .kicker,.demo-entrance .hero-copy>p:not(.kicker,.guest-note),.demo-entrance .text-button {color:#4d4058}
 .demo-entrance .guest-note {color:#57505c}
 .demo-entrance .hero-actions {margin-top:1.25rem}

@@ -5,14 +5,15 @@ import {animate} from 'motion/react'
 import {useEffect, useId, useRef, useState, useSyncExternalStore} from 'react'
 import {projectGuide, type Rect} from '../lib/audit'
 import {auditCampaign, sourceBox} from '../lib/batch'
-import {demo, flagship} from '../lib/fixture'
+import {demo, demoAt, flagship, redesign} from '../lib/fixture'
 
 const heroArtwork='/night-signal-hero.webp'
 const fixture = auditCampaign(demo())
+const corrected = auditCampaign(demoAt('ready'))
 const frames = ['square-feed', 'wide-preroll', 'vertical-story'].map(id =>
   fixture.placements.find(item => item.rule.id === id)!)
 const coordinates = ({x, y, w, h}: Rect) => ({x, y, width: w, height: h})
-const verdictClass = ['pass', 'flag', 'needs']
+const names = ['Feed','Wide','Story']
 const motionQuery = '(prefers-reduced-motion: reduce)'
 const prefersReduced = () => window.matchMedia(motionQuery).matches
 
@@ -22,7 +23,7 @@ function subscribeMotion(update:()=>void){
   return () => media.removeEventListener('change',update)
 }
 
-export function Hero({onSample, onUpload, onInspect}: {onSample: () => void, onUpload: () => void, onInspect: () => void}){
+export function Hero({onSample, onUpload}: {onSample: () => void, onUpload: () => void}){
   preload(heroArtwork,{as:'image',fetchPriority:'high'})
   const reduced = useSyncExternalStore(subscribeMotion,prefersReduced,()=>false)
   const [playing, setPlaying] = useState(false)
@@ -30,7 +31,10 @@ export function Hero({onSample, onUpload, onInspect}: {onSample: () => void, onU
   const [tabVisible, setTabVisible] = useState(false)
   const [index, setIndex] = useState(2)
   const [storyboard,setStoryboard] = useState(false)
-  const frame = frames[index]
+  const [fixed,setFixed] = useState(false)
+  const original = frames[index]
+  const frame = fixed ? corrected.placements.find(item => item.rule.id === original.rule.id)! : original
+  const artwork = frame.asset?.id === redesign.id ? redesign.src : heroArtwork
   const [crop, setCrop] = useState(frames[2].crop!)
   const latest = useRef(crop)
   const projection = useRef<HTMLDivElement>(null)
@@ -68,54 +72,68 @@ export function Hero({onSample, onUpload, onInspect}: {onSample: () => void, onU
 
   useEffect(() => {
     if(!storyboard || !playing || reduced || !visible || !tabVisible || index === frames.length - 1) return
-    const timer = window.setTimeout(() => setIndex(index + 1), 2000)
+    const timer = window.setTimeout(() => {setFixed(false);setIndex(index + 1)}, 2300)
     return () => window.clearTimeout(timer)
   }, [index, playing, reduced, visible, tabVisible, storyboard])
 
-  return <section className="hero demo-entrance" id="top" aria-labelledby="hero-title">
+  return <section className="hero demo-entrance proof-entrance" id="top" aria-labelledby="hero-title">
     <header className="masthead">
-      <a className="brand" href="#top"><i aria-hidden="true"/>FRAME<span>AUDIT</span></a>
-      <nav aria-label="Main navigation"><a className="masthead-link" href="/case-study">How it works</a><a className="masthead-link" href="/review">Team sign-in</a></nav>
+      <a className="brand" href="#top" aria-label="Frame Audit home"><i aria-hidden="true"/>Frame Audit</a>
+      <nav aria-label="Main navigation">
+        <a className="masthead-link" href="/case-study">How it works</a>
+        <a className="masthead-link team-link" href="/review">Team workspace <span aria-hidden="true">↗</span></a>
+      </nav>
     </header>
     <div className="hero-body">
       <div className="hero-copy">
-        <h1 id="hero-title">One ad. Six formats.<br/>See what gets cut off.</h1>
-        <p>Follow a sample concert ad from its first crop to an approved revision.</p>
+        <p className="proof-label mono">Creative preflight</p>
+        <h1 id="hero-title">Catch the crop<br/>before it <em>ships.</em></h1>
+        <p className="proof-description">See where an ad loses its offer, logo, or fine print across six formats. Fix the crop before you send it for approval.</p>
         <div className="hero-actions">
           <button className="primary" onClick={() => {setPlaying(false); onSample()}}>Try the sample campaign <span aria-hidden="true">↘</span></button>
-          <button className="outline" onClick={() => {setPlaying(false); onUpload()}}>Check your own image</button>
+          <button className="outline" onClick={() => {setPlaying(false); onUpload()}}>Audit your campaign</button>
         </div>
-        <p className="guest-note">Sample campaign · No account needed</p>
-        <button className="text-button inspector-entry" onClick={onInspect}>Open the full inspector</button>
+        <p className="guest-note">No account needed to try the demo or check your own artwork.</p>
       </div>
-      <div className="projection" ref={projection}>
-        <div className="projection-head mono"><span>NIGHT SIGNAL</span><span>PLACEMENT PREVIEW</span></div>
-        <div className="projection-window">
-          <svg viewBox="-30 -30 1060 1060" role="img" aria-label={`Night Signal artwork in ${frame.rule.name}`}>
-            <defs><clipPath id={clip}><rect {...coordinates(crop)}/></clipPath></defs>
-            <image href={heroArtwork} width="1000" height="1000" opacity=".28"/>
-            <image href={heroArtwork} width="1000" height="1000" clipPath={`url(#${clip})`}/>
-            <g clipPath={`url(#${clip})`}>
-              {frame.rule.masks.map(mask => <rect key={mask.name} {...coordinates(projectGuide(mask, crop))} fill="#161324" opacity=".75"/>)}
-              <rect className="hero-safe" {...coordinates(safe)} fill="none" stroke="var(--cyan)" strokeWidth="3" strokeDasharray="9 8"/>
-            </g>
-            {failed && <rect {...coordinates(sourceBox(failed.region, flagship))} fill="#ffad9440" stroke="#ffad94" strokeWidth="4"/>}
-            <rect className="hero-aperture" {...coordinates(crop)} fill="none" stroke="#f4ede4" strokeWidth="4"/>
-            <path className="hero-corners" d="M-24 22v-46h46m956 0h46v46m0 956v46h-46m-956 0h-46v-46" fill="none" stroke="#d0afff" strokeWidth="3"/>
-          </svg>
-        </div>
-        <div className="projection-verdict">
-          <span>{frame.rule.name}</span>
-          <strong className={verdictClass[index]}>{frame.verdict === 'Ready' ? '✓ Key details fit' : frame.verdict === 'Blocked' ? '! Needs a wide design' : '! Key details cut off'}</strong>
-        </div>
-        <div className="project-controls mono">
-          <div className="ratio-switch" aria-label="Aperture preview">{frames.map((item, i) =>
-            <button key={item.rule.id} aria-label={`Preview ${item.rule.name}`} aria-pressed={index === i}
-              onClick={() => {setIndex(i); setPlaying(false)}}>{item.rule.ratio}</button>)}</div>
-          {!reduced && <button className="play-toggle" onClick={() => {
-            if(!storyboard||index===frames.length-1){setStoryboard(true);setIndex(0);setPlaying(true)}
-            else setPlaying(!playing)
-          }}>{!storyboard ? 'Play format preview' : index === frames.length - 1 ? 'Replay' : playing ? 'Pause' : 'Play'}</button>}
+      <div className="proof-station">
+        <div className="projection" ref={projection}>
+          <div className="projection-head mono"><span>NIGHT SIGNAL</span><span>Interactive proof</span></div>
+          <div className="projection-window">
+            <svg viewBox="-30 -30 1060 1060" role="img" aria-label={`Night Signal artwork in ${frame.rule.name}`}>
+              <defs><clipPath id={clip}><rect {...coordinates(crop)}/></clipPath></defs>
+              <image href={artwork} width="1000" height="1000" opacity=".26"/>
+              <image href={artwork} width="1000" height="1000" clipPath={`url(#${clip})`}/>
+              <g clipPath={`url(#${clip})`}>
+                {frame.rule.masks.map(mask => <rect key={mask.name} {...coordinates(projectGuide(mask, crop))} fill="#111a16" opacity=".75"/>)}
+                <rect className="hero-safe" {...coordinates(safe)} fill="none" stroke="#e1fa99" strokeWidth="3" strokeDasharray="9 8"/>
+              </g>
+              {failed && <rect {...coordinates(sourceBox(failed.region, flagship))} fill="#ffad9440" stroke="#ffad94" strokeWidth="4"/>}
+              <rect className="hero-aperture" {...coordinates(crop)} fill="none" stroke="#fbf3e8" strokeWidth="4"/>
+            </svg>
+            {fixed&&!reduced&&<span className="proof-pulse" aria-hidden="true"/>}
+          </div>
+          <div className="projection-verdict" aria-live="polite">
+            <span>{frame.rule.name}</span>
+            <strong className={frame.verdict==='Ready'?'pass':frame.verdict==='Blocked'?'flag':'needs'}>
+              {frame.verdict === 'Ready' ? '✓ Key details fit' : frame.verdict === 'Blocked' ? '! Needs a wide design' : '! Key details cut off'}
+            </strong>
+          </div>
+          <div className="project-controls">
+            <div className="ratio-switch" role="group" aria-label="Ad format">{frames.map((item, i) =>
+              <button key={item.rule.id} aria-label={`Preview ${item.rule.name}`} aria-pressed={index === i}
+                onClick={() => {setIndex(i); setFixed(false); setPlaying(false)}}>{names[i]} <small>{item.rule.ratio}</small></button>)}</div>
+            {!reduced && <button className="play-toggle" onClick={() => {
+              setFixed(false)
+              if(!storyboard||index===frames.length-1){setStoryboard(true);setIndex(0);setPlaying(true)}
+              else setPlaying(!playing)
+            }}>{!storyboard ? 'Play format preview' : index === frames.length - 1 ? 'Replay' : playing ? 'Pause' : 'Play'}</button>}
+          </div>
+          <div className="proof-switch">
+            <span>{original.verdict==='Ready'?'The square crop preserves the offer.':fixed?
+              'The marked details now fit inside the crop.':'Switch formats or preview a fix.'}</span>
+            {original.verdict!=='Ready'&&<button type="button" className="text-button" aria-pressed={fixed}
+              onClick={()=>{setFixed(!fixed);setPlaying(false)}}>{fixed?'Show original':original.verdict==='Blocked'?'Preview alternate artwork':'Preview repaired crop'}</button>}
+          </div>
         </div>
       </div>
     </div>

@@ -7,7 +7,11 @@ export type Revision={
   id:string,number:number,hash:string,status:ReviewStatus,name:string,verdict:BatchResult['summary']['verdict'],
   editedAt?:string|null,editedBy?:Person|null,createdAt:string,submittedAt:string|null,submittedBy:Person|null,decision:Decision|null,changes:string[]
 }
-export type DetailedRevision=Revision&{workspace:Campaign,audit:BatchResult,evidence:boolean}
+export type ReviewComment={
+  id:string,revision:string,revisionNumber:number,placement:string,fingerprint:string,regionId:string|null,
+  x:number,y:number,author:string,message:string,blocking:boolean,createdAt:string,resolvedAt:string|null
+}
+export type DetailedRevision=Revision&{workspace:Campaign,audit:BatchResult,evidence:boolean,comments?:ReviewComment[]}
 export type SaveInput={workspace:Campaign,base?:{id:string,hash:string}}
 export type ReviewAction={kind:Decision['kind'],reason?:string,requestId:string}
 
@@ -21,13 +25,16 @@ const stamp=(r:Mark)=>[r.id,r.name,r.type,r.required,r.threshold??1,r.x,r.y,r.w,
 export function changeSummary(before:Campaign|null,next:Campaign){
   if(!before)return ['Initial campaign revision.']
   const changes:string[]=[]
+  if(JSON.stringify(before.template)!==JSON.stringify(next.template))changes.push('Campaign template checks updated.')
   if(before.name!==next.name)changes.push('Campaign name updated.')
   for(const placement of next.placements){
     const prior=before.placements.find(p=>p.rule.id===placement.rule.id)
     if(!prior){changes.push(placement.rule.name+' added.');continue}
     const asset=next.assets.find(a=>a.id===placement.assetId)
     const oldAsset=before.assets.find(a=>a.id===prior.assetId)
-    if(oldAsset?.src!==asset?.src||oldAsset?.id!==asset?.id)changes.push(placement.rule.name+' artwork reassigned.')
+    if(oldAsset?.src!==asset?.src||oldAsset?.id!==asset?.id)changes.push(placement.rule.name+' artwork changed.')
+    if(oldAsset&&asset&&JSON.stringify(oldAsset.regions.map(stamp))!==JSON.stringify(asset.regions.map(stamp)))
+      changes.push(placement.rule.name+' required-region checks changed.')
     if(prior.position.x!==placement.position.x||prior.position.y!==placement.position.y||prior.position.zoom!==placement.position.zoom)changes.push(placement.rule.name+' crop updated.')
     if(prior.rule.version!==placement.rule.version)changes.push(placement.rule.name+' rule updated to v'+placement.rule.version+'.')
   }

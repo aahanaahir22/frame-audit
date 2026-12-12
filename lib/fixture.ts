@@ -29,3 +29,13 @@ export function demoAt(stage:FixtureStage):Campaign{
     return item
   })}
 }
+
+
+export function batchDemo():Campaign{
+  const campaign=demo()
+  const disclaimer:Asset={...redesign,id:'disclaimer-variant',src:'/night-signal-disclaimer.webp',
+    name:'NIGHT SIGNAL / Revised disclaimer'}
+  return {...campaign,assets:[...campaign.assets,disclaimer],placements:campaign.placements.map(item=>
+    item.rule.id==='square-feed'?{...item,assetId:disclaimer.id}:
+    item.rule.id==='portrait-feed'?{...item,assetId:redesign.id}:item)}
+}

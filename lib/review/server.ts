@@ -2,13 +2,14 @@ import {createHash,randomBytes,randomUUID} from 'node:crypto'
 import {Pool,type PoolClient} from 'pg'
 import {attachDatabasePool} from '@vercel/functions'
 import sharp,{type Metadata} from 'sharp'
-import {auditCampaign,cropFor,resolveRule,type Campaign} from '../batch'
+import {auditCampaign,cleanTemplate,cropFor,resolveRule,type Campaign,type TemplateSettings} from '../batch'
 import {initial,type Rect} from '../audit'
 import {stable} from './receipt'
-import {schema,workspaceSchema} from './schema'
+import {createLaunchPack} from './launch-pack'
+import {schema,workspaceSchema,campaignQaSchema} from './schema'
 import {authOptions,createAuth} from './auth'
 import {getMigrations} from 'better-auth/db/migration'
-import {people,changeSummary,reviewReason,type Person,type Revision,type DetailedRevision,type SaveInput,type ReviewAction} from './model'
+import {people,changeSummary,reviewReason,type Person,type Revision,type DetailedRevision,type SaveInput,type ReviewAction,type ReviewComment} from './model'
 
 export const campaignId='night-signal'
 const hash=(value:string|Buffer)=>createHash('sha256').update(value).digest('hex')
@@ -44,6 +45,7 @@ export async function ready(){
     const migration=await getMigrations(authOptions(db()))
     await migration.runMigrations()
     await client.query(workspaceSchema)
+    await client.query(campaignQaSchema)
     const bootstrap=await client.query('insert into fa_schema_migrations(version) values (3) on conflict do nothing returning version')
     if(!bootstrap.rowCount)return
     for(const role of ['marketer','reviewer'] as const){
@@ -220,13 +222,20 @@ export async function revisions(actor:Actor){
 export async function revision(id:string,actor:Actor):Promise<DetailedRevision>{
   const row=validUuid(id)?await findRevision(id,actor):null
   if(!row||(!row.submitted_at&&actor.role==='reviewer'))throw new ReviewError('Revision not found.',404)
-  return {...toRevision(row),workspace:row.workspace,audit:row.audit,evidence:!!row.submitted_at}
+  const comments=(await db().query(`select c.*,r.number,u.name from fa_revision_comments c
+    join fa_revisions r on r.id=c.revision join "user" u on u.id=c.author
+    where r.campaign=$1 and r.number<=$2 order by r.number desc,c.created_at,c.id`,[actor.campaign,row.number])).rows
+  return {...toRevision(row),workspace:row.workspace,audit:row.audit,evidence:!!row.submitted_at,
+    comments:comments.map((comment):ReviewComment=>({id:comment.id,revision:comment.revision,revisionNumber:comment.number,
+      placement:comment.placement,fingerprint:comment.fingerprint,regionId:comment.region_id,x:comment.x,y:comment.y,
+      author:comment.name,message:comment.message,blocking:comment.blocking,createdAt:comment.created_at.toISOString(),
+      resolvedAt:comment.resolved_at?.toISOString()??null}))}
 }
 function cleanWorkspace(input:Campaign):Campaign{
   try{auditCampaign(input)}catch(error){throw new ReviewError(error instanceof Error?error.message:'Invalid campaign.',400)}
   if(input.name.length>160||input.assets.some(a=>a.name.length>180||a.regions.some(r=>r.name.length>150)))
     throw new ReviewError('Use shorter campaign, artwork and region names.',400)
-  const workspace={name:input.name,
+  const workspace={name:input.name,...(input.template?{template:cleanTemplate(input.template)}:{}),
     assets:input.assets.map(a=>({id:a.id,name:a.name,w:a.w,h:a.h,src:a.src,regions:a.regions.map(r=>({
       id:r.id,name:r.name,type:r.type,required:r.required,threshold:r.threshold,x:r.x,y:r.y,w:r.w,h:r.h}))})),
     placements:input.placements.map(p=>({rule:resolveRule(p.rule.id,p.rule.version)!,assetId:p.assetId,position:{x:p.position.x,y:p.position.y,zoom:p.position.zoom}}))}
@@ -290,6 +299,7 @@ export async function submit(actor:Actor,id:string,expected:string){
     const row=await findRevision(id,actor,client)
     if(row.hash!==expected)throw new ReviewError('The draft changed before submission.',409,toRevision(row))
     if(row.submitted_at)return toRevision(row)
+    await ensureNoBlockers(client,actor.campaign,row.number)
     for(const item of evidence){
       await client.query("insert into fa_evidence values($1,$2,'before',$3),($1,$2,'applied',$4)",[id,item.id,item.before,item.applied])
     }
@@ -297,6 +307,53 @@ export async function submit(actor:Actor,id:string,expected:string){
     return toRevision(await findRevision(id,actor,client))
   })
 }
+async function ensureNoBlockers(client:PoolClient,campaign:string,number:number){
+  const blockers=await client.query(`select 1 from fa_revision_comments c join fa_revisions r on r.id=c.revision
+    where r.campaign=$1 and r.number<=$2 and c.blocking and c.resolved_at is null limit 1`,[campaign,number])
+  if(blockers.rowCount)throw new ReviewError('Ask a reviewer to resolve the open blocking feedback before proceeding.',409)
+}
+export async function addComment(actor:Actor,id:string,input:{placement?:unknown,regionId?:unknown,x?:unknown,y?:unknown,message?:unknown,blocking?:unknown}){
+  requireRole(actor,'reviewer')
+  const message=typeof input?.message==='string'?input.message.trim():''
+  const {x,y,placement,regionId,blocking}=input??{}
+  if(!validUuid(id)||!message||message.length>1000||typeof x!=='number'||!Number.isFinite(x)||x<0||x>1||
+    typeof y!=='number'||!Number.isFinite(y)||y<0||y>1||typeof placement!=='string'||
+    (regionId!==null&&regionId!==undefined&&typeof regionId!=='string')||typeof blocking!=='boolean')
+    throw new ReviewError('Provide a valid placement, pin location and comment of up to 1,000 characters.',400)
+  await transaction(async client=>{
+    await client.query('select id from fa_campaigns where id=$1 for update',[actor.campaign])
+    const row=await findRevision(id,actor,client)
+    if(!row?.submitted_at)throw new ReviewError('No submitted revision was found.',404)
+    if(row.kind)throw new ReviewError('This revision already has a decision.',409)
+    if(row.submitted_by===actor.id)throw new ReviewError('A reviewer cannot comment on their own submission.',403)
+    const snapshot=row.workspace as Campaign
+    const assignment=snapshot.placements.find(item=>item.rule.id===placement)
+    const asset=snapshot.assets.find(item=>item.id===assignment?.assetId)
+    if(!asset)throw new ReviewError('The submitted placement has no assigned artwork.',400)
+    const region=asset.regions.find(item=>item.id===regionId)
+    if(regionId&&!region)throw new ReviewError('This region is absent from the submitted artwork.',400)
+    const crop=cropFor(asset,assignment!.rule,assignment!.position)
+    const pinnedX=region?Math.max(0,Math.min(1,((region.x+region.w/2)*asset.w-crop.x)/crop.w)):x
+    const pinnedY=region?Math.max(0,Math.min(1,((region.y+region.h/2)*asset.h-crop.y)/crop.h)):y
+    const count=await client.query('select count(*)::integer as count from fa_revision_comments where revision=$1',[id])
+    if(count.rows[0].count>=80)throw new ReviewError('A revision can hold up to 80 comments.',409)
+    await client.query(`insert into fa_revision_comments(id,revision,placement,fingerprint,region_id,x,y,author,message,blocking)
+      values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
+    [randomUUID(),id,placement,asset.src.slice(assetUrl('').length),region?.id??null,pinnedX,pinnedY,actor.id,message,blocking])
+  })
+}
+export async function resolveComment(actor:Actor,id:string,comment:unknown){
+  requireRole(actor,'reviewer')
+  if(!validUuid(id)||typeof comment!=='string'||!validUuid(comment))throw new ReviewError('Invalid review comment.',400)
+  await transaction(async client=>{
+    await client.query('select id from fa_campaigns where id=$1 for update',[actor.campaign])
+    const changed=await client.query(`update fa_revision_comments c set resolved_at=coalesce(c.resolved_at,now()),
+      resolved_by=coalesce(c.resolved_by,$4) from fa_revisions r where r.id=c.revision and r.campaign=$1 and r.id=$2 and c.id=$3`,
+    [actor.campaign,id,comment,actor.id])
+    if(!changed.rowCount)throw new ReviewError('Comment not found.',404)
+  })
+}
+
 export async function decide(actor:Actor,id:string,action:ReviewAction){
   requireRole(actor,'reviewer')
   if(!validUuid(id)||typeof action?.requestId!=='string'||!validUuid(action.requestId)||!['approve','request_changes'].includes(action.kind))
@@ -304,12 +361,13 @@ export async function decide(actor:Actor,id:string,action:ReviewAction){
   let reason:string|null=null
   if(action.kind==='request_changes')try{reason=reviewReason(action.reason)}catch(error){throw new ReviewError((error as Error).message,400)}
   return transaction(async client=>{
-    await client.query('select id from fa_revisions where campaign=$1 and id=$2 for update',[actor.campaign,id])
+    await client.query('select id from fa_campaigns where id=$1 for update',[actor.campaign])
     const row=await findRevision(id,actor,client)
     if(!row?.submitted_at)throw new ReviewError('No submitted revision was found.',404)
     if(row.submitted_by===actor.id)throw new ReviewError('A reviewer cannot decide on their own submission.',403)
     if(row.request_id===action.requestId&&row.actor===actor.id&&row.kind===action.kind&&row.reason===reason)return toRevision(row)
     if(row.kind)throw new ReviewError('A decision has already been recorded for this revision.',409,toRevision(row))
+    if(action.kind==='approve')await ensureNoBlockers(client,actor.campaign,row.number)
     await client.query('insert into fa_revision_decisions(revision,request_id,actor,kind,reason) values($1,$2,$3,$4,$5)',[id,action.requestId,actor.id,action.kind,reason])
     return toRevision(await findRevision(id,actor,client))
   })
@@ -326,4 +384,62 @@ export async function artworkPart(id:string,part:number,actor:Actor){
   const row=(await db().query('select substring(bytes from $3 for $4) as chunk from fa_artwork where campaign=$1 and hash=$2',
     [actor.campaign,id,part*chunkBytes+1,chunkBytes])).rows[0]
   return row?.chunk?.length?row.chunk as Buffer:undefined
+}
+
+
+export async function launchPack(id:string,actor:Actor){
+  const data=await revision(id,actor)
+  if(data.status!=='Approved')throw new ReviewError('This revision needs its own approval before a launch pack can be downloaded.',409)
+  try{
+    const read=async()=>(await db().query('select bytes,filename as name,export_id as "exportId" from fa_launch_packs where revision=$1 and format=1',[id])).rows[0]
+    const cached=await read()
+    if(cached)return cached as Awaited<ReturnType<typeof createLaunchPack>>
+    const generated=await createLaunchPack(data,actor.campaign,async digest=>(await db().query(
+      'select bytes from fa_artwork where campaign=$1 and hash=$2',[actor.campaign,digest])).rows[0]?.bytes)
+    const inserted=await db().query('insert into fa_launch_packs(revision,format,filename,export_id,bytes) values($1,1,$2,$3,$4) on conflict do nothing',
+      [id,generated.name,generated.exportId,generated.bytes])
+    return inserted.rowCount?generated:await read() as typeof generated
+  }catch(error){
+    throw new ReviewError('Launch pack could not be generated. '+(error as Error).message,422)
+  }
+}
+
+
+export async function templates(actor:Actor){
+  requireRole(actor,'marketer')
+  return (await db().query('select name,version,settings from fa_templates where campaign=$1 order by name,version desc',[actor.campaign])).rows
+}
+export async function saveTemplate(actor:Actor,input:TemplateSettings){
+  requireRole(actor,'marketer')
+  let settings:TemplateSettings
+  try{settings=cleanTemplate(input)}catch(error){throw new ReviewError((error as Error).message,400)}
+  return transaction(async client=>{
+    await client.query('select id from fa_campaigns where id=$1 for update',[actor.campaign])
+    const prior=(await client.query('select version,settings from fa_templates where campaign=$1 and name=$2 order by version desc limit 1',
+      [actor.campaign,settings.name])).rows[0]
+    if(prior&&stable(prior.settings)===stable(settings))return {name:settings.name,version:prior.version,settings}
+    const version=(prior?.version??0)+1
+    await client.query('insert into fa_templates(campaign,name,version,settings) values($1,$2,$3,$4)',[actor.campaign,settings.name,version,settings])
+    return {name:settings.name,version,settings}
+  })
+}
+export async function createCampaign(actor:Actor,name:unknown,templateName:unknown,version:unknown){
+  requireRole(actor,'marketer')
+  if(typeof name!=='string'||!name.trim()||name.length>160||typeof templateName!=='string'||!Number.isSafeInteger(version))
+    throw new ReviewError('Name the campaign and pick a saved template version.',400)
+  return transaction(async client=>{
+    const settings=(await client.query('select settings from fa_templates where campaign=$1 and name=$2 and version=$3',
+      [actor.campaign,templateName,version])).rows[0]?.settings as TemplateSettings|undefined
+    if(!settings)throw new ReviewError('Template version not found.',404)
+    const id=randomUUID(),revisionId=randomUUID()
+    const workspace:Campaign={name:name.trim(),template:settings,assets:[],placements:settings.placements.map(
+      rule=>({rule:resolveRule(rule.id,rule.version)!,assetId:null,position:initial}))}
+    await client.query('insert into fa_campaigns(id,name) values($1,$2)',[id,workspace.name])
+    await client.query(`insert into fa_members(campaign,user_id,role,administrator)
+      select $1,user_id,role,administrator or user_id=$3 from fa_members where campaign=$2`,[id,actor.campaign,actor.id])
+    await client.query(`insert into fa_revisions(id,campaign,number,hash,workspace,audit,changes,edited_by,edited_at)
+      values($1,$2,1,$3,$4,$5,$6,$7,now())`,
+    [revisionId,id,hash(stable(workspace)),workspace,auditCampaign(workspace),JSON.stringify(['Campaign created from '+settings.name+'.']),actor.id])
+    return {id}
+  })
 }

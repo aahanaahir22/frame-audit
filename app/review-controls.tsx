@@ -1,6 +1,7 @@
 'use client'
 import {scoped} from '../lib/review/scope'
 import Link from 'next/link'
+import {CampaignTemplates} from './campaign-templates'
 import {useCallback,useEffect,useRef,useState} from 'react'
 import type {Campaign} from '../lib/batch'
 import {getHistory,getPerson,getRevision,putDraft,RequestError,reviewRequest,uploadWorkspace} from '../lib/review/client'
@@ -78,7 +79,7 @@ export function ReviewControls({workspace,onLoad,onShared,canSubmit}:{
     <Link className="outline" href="/review?demo=1">Try sample review</Link>
     {error&&<p role="status">{error}</p>}
   </div>
-  return <section className="review-actions" aria-label="Campaign review actions">
+  return <><section className="review-actions" aria-label="Campaign review actions">
     <div><strong>{current?'Revision '+current.number+' · '+current.status:'Shared review workspace'}</strong><br/><small>{pending?'Changes pending':saved||'Save the current audit as a shared draft.'}</small></div>
     <button className="outline" disabled={busy} onClick={()=>void load().catch(e=>setError(e.message))}>Load latest revision</button>
     <button className="outline" disabled={busy||halt} onClick={()=>void persist(true).catch(()=>{})}>Save draft</button>
@@ -94,5 +95,5 @@ export function ReviewControls({workspace,onLoad,onShared,canSubmit}:{
     }}>Submit for review</button>
     <Link className="outline" href={scoped(current?'/review?revision='+current.id:'/review')}>{current?'Open revision':'Review history'}</Link>
     {error&&<p role="alert">{error}</p>}
-  </section>
+  </section><CampaignTemplates campaign={workspace} onApply={onLoad}/></>
 }

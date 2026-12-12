@@ -75,3 +75,24 @@ create table if not exists fa_upload_chunks(
 );
 insert into fa_schema_migrations(version) values (2) on conflict do nothing;
 `
+
+export const campaignQaSchema = `
+create table if not exists fa_launch_packs(
+  revision uuid not null references fa_revisions(id), format integer not null, filename text not null,
+  export_id text not null, bytes bytea not null, primary key(revision,format)
+);
+create table if not exists fa_templates(
+  campaign text not null references fa_campaigns(id), name text not null, version integer not null,
+  settings jsonb not null, primary key(campaign,name,version)
+);
+create table if not exists fa_revision_comments(
+  id uuid primary key, revision uuid not null references fa_revisions(id),
+  placement text not null, fingerprint text not null, region_id text,
+  x double precision not null check (x between 0 and 1), y double precision not null check (y between 0 and 1),
+  author text not null references "user"(id), message text not null,
+  blocking boolean not null, created_at timestamptz not null default now(),
+  resolved_at timestamptz, resolved_by text references "user"(id)
+);
+create index if not exists fa_revision_comments_revision on fa_revision_comments(revision,created_at);
+insert into fa_schema_migrations(version) values (4) on conflict do nothing;
+`

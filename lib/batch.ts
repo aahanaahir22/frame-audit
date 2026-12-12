@@ -6,9 +6,12 @@ export type Mark=Rect & {id:string,name:string,type:RegionType,required:boolean,
 export type Asset=Size & {id:string,name:string,src:string,regions:Mark[]}
 export type Mask=Rect & {name:string}
 export type Rule=Size & {id:string,name:string,version:string,ratio:string,safe:Rect,masks:Mask[],
-  verification:'Simulated'|'Unverified',sourceEvidence?:{dimensions:string,overlayGeometry:string,preview:string,creationGuideUrl:string},sourceUrl:string|null,checked:string,note:string,zoom:[number,number],bounds:Rect}
+  verification:'Simulated'|'Unverified',minInput?:Size,sourceEvidence?:{dimensions:string,overlayGeometry:string,preview:string,creationGuideUrl:string},sourceUrl:string|null,checked:string,note:string,zoom:[number,number],bounds:Rect}
 export type Assignment={rule:Rule,assetId:string|null,position:Position}
-export type Campaign={name:string,assets:Asset[],placements:Assignment[]}
+export type TemplateSettings={
+  name:string,instructions:string,placements:{id:string,version:string}[],checks:{type:RegionType,threshold:number}[]
+}
+export type Campaign={name:string,assets:Asset[],placements:Assignment[],template?:TemplateSettings}
 export type Verdict='Ready'|'Needs edit'|'Blocked'|'Review required'
 const full={x:0,y:0,w:1,h:1}
 const checked='2026-12-03'
@@ -32,7 +35,7 @@ const originalSourcedRules:Rule[]=[
     verification:'Unverified',sourceUrl:'https://support.google.com/google-ads/answer/17090561',
     note:'Google documents a 1:1 square image asset, recommends 600 × 600 px in its specifications table and sets a 300 × 300 px minimum. Platform overlay and safe-area geometry are unspecified. Full canvas is the audit assumption.'}
 ]
-export const sourcedRules:Rule[]=originalSourcedRules.map(rule=>{
+const sourcedEvidenceRules:Rule[]=originalSourcedRules.map(rule=>{
   const horizontal=rule.id==='google-display-horizontal'
   const dimensions=horizontal?'1.91:1 · 1200 × 628 px recommended · 600 × 314 px minimum':
     '1:1 · 300 × 300 px minimum · 600 × 600 px in the specifications table and 1200 × 1200 px in the creation guide'
@@ -42,6 +45,9 @@ export const sourcedRules:Rule[]=originalSourcedRules.map(rule=>{
     creationGuideUrl:'https://support.google.com/google-ads/answer/7005917'},
     note:'Official image asset dimensions · '+dimensions+'. Overlay and safe-area geometry remain unverified.'}
 })
+export const sourcedRules:Rule[]=sourcedEvidenceRules.map(rule=>rule.id==='google-display-horizontal'?
+  {...rule,version:'1.2',minInput:{w:600,h:314},
+    note:rule.note+' This version checks that the crop contains at least 600 × 314 source pixels.'}:rule)
 export const evaluationRules:Rule[]=[
   {...guide('evaluation-overlay','Evaluation · overlapping overlay',1,1,full,[
     {name:'Shared overlay A',x:.30,y:.72,w:.50,h:.24},{name:'Shared overlay B',x:.52,y:.76,w:.38,h:.24}
@@ -50,7 +56,7 @@ export const evaluationRules:Rule[]=[
     {name:'Bottom player controls',x:0,y:.74,w:1,h:.26}
   ]),zoom:[1,1]}
 ]
-export const ruleRegistry:Rule[]=[...rules,...originalSourcedRules,...sourcedRules,...evaluationRules,{...rules[0],version:'1.1',safe:{x:.06,y:.06,w:.88,h:.88},
+export const ruleRegistry:Rule[]=[...rules,...originalSourcedRules,...sourcedEvidenceRules,...sourcedRules.filter(rule=>rule.version==='1.2'),...evaluationRules,{...rules[0],version:'1.1',safe:{x:.06,y:.06,w:.88,h:.88},
   note:'Frame Audit simulated revision with wider margins. Existing 1.0 reports still resolve.'}]
 export const resolveRule=(id:string,version:string)=>ruleRegistry.find(rule=>rule.id===id&&rule.version===version)
 export const sourceBox=(region:Rect,source:Size):Rect=>({x:region.x*source.w,y:region.y*source.h,w:region.w*source.w,h:region.h*source.h})
@@ -180,12 +186,21 @@ export function auditPlacement(asset:Asset|undefined,rule:Rule,position:Position
     crop:asset?cropFor(asset,rule,position):null,regions:[],verdict:'Review required',
     reason:'Assign a creative to audit this placement.',proof:null,recommendation:null}
   if(!asset)return row
+  if(rule.minInput&&row.crop&&(row.crop.w+1e-8<rule.minInput.w||row.crop.h+1e-8<rule.minInput.h)){
+    const widest=cropFor(asset,rule,{...position,zoom:rule.zoom[0]})
+    const fits=widest.w+1e-8>=rule.minInput.w&&widest.h+1e-8>=rule.minInput.h
+    return {...row,verdict:fits?'Review required':'Blocked',reason:fits?
+      'Zoom out to retain the required source pixels, then check the marked regions.':
+      `This artwork cannot supply the minimum ${rule.minInput.w} × ${rule.minInput.h} source pixels at the specified ratio.`}
+  }
   row.regions=assess(asset,rule,position)
   if(!asset.regions.some(r=>r.required))return {...row,reason:'Mark at least one region as required.'}
   if(passing(row.regions))return {...row,verdict:'Ready',reason:'All required regions meet their configured thresholds.'}
   const proof=prove(asset,rule)
   if(proof)return {...row,verdict:'Blocked',proof,reason:proof.reason}
-  const recommendation=search(asset,rule,position)
+  const suggestion=search(asset,rule,position)
+  const recommendation=suggestion&&(!rule.minInput||
+    (suggestion.crop.w+1e-8>=rule.minInput.w&&suggestion.crop.h+1e-8>=rule.minInput.h))?suggestion:null
   const failure=row.regions.find(r=>r.region.required&&!r.pass)!
   const reason=`${failure.region.name} is ${pct(failure.visible)} visible. ${explainRegion(failure)}`
   return recommendation?{...row,verdict:'Needs edit',recommendation,reason}:
@@ -199,7 +214,19 @@ export function summarize(rows:PlacementResult[]){
 }
 export function auditCampaign(campaign:Campaign){
   validate(campaign)
-  const rows=campaign.placements.map(p=>auditPlacement(campaign.assets.find(a=>a.id===p.assetId),p.rule,p.position))
+  const rows=campaign.placements.map(p=>{
+    const asset=campaign.assets.find(a=>a.id===p.assetId)
+    const checks=campaign.template?.checks
+    if(!asset||!checks?.length)return auditPlacement(asset,p.rule,p.position)
+    const configured={...asset,regions:asset.regions.map(mark=>{
+      const check=checks.find(item=>item.type===mark.type)
+      return check&&mark.required?{...mark,threshold:Math.max(check.threshold,mark.threshold??0)}:mark
+    })}
+    const result=auditPlacement(configured,p.rule,p.position)
+    const missing=checks.filter(check=>!asset.regions.some(mark=>mark.type===check.type&&mark.required))
+    return missing.length?{...result,verdict:'Review required' as const,proof:null,recommendation:null,
+      reason:'Mark or confirm required regions: '+missing.map(check=>check.type).join(', ')+'.'}:result
+  })
   return {schema:1,campaign:campaign.name,summary:summarize(rows),placements:rows}
 }
 export type BatchResult=ReturnType<typeof auditCampaign>
@@ -207,8 +234,24 @@ export type BatchResult=ReturnType<typeof auditCampaign>
 const normalized=(r:Rect)=>r&&[r.x,r.y,r.w,r.h].every(Number.isFinite)&&r.x>=0&&r.y>=0&&r.w>0&&r.h>0&&r.x+r.w<=1+1e-12&&r.y+r.h<=1+1e-12
 const fraction=(n:number)=>Number.isFinite(n)&&n>=0&&n<=1
 function requireInput(valid:unknown,message:string):asserts valid{if(!valid)throw new Error(message)}
+export function validateTemplate(template:TemplateSettings){
+  requireInput(template&&typeof template.name==='string'&&template.name.trim()&&template.name.length<=80&&
+    typeof template.instructions==='string'&&template.instructions.length<=600,'Use a template name and instructions of up to 600 characters.')
+  requireInput(Array.isArray(template.placements)&&template.placements.length>=1&&template.placements.length<=6&&
+    new Set(template.placements.map(item=>item?.id)).size===template.placements.length&&
+    template.placements.every(item=>item&&resolveRule(item.id,item.version)),'Choose one to six distinct pinned placement versions.')
+  requireInput(Array.isArray(template.checks)&&template.checks.length>=1&&template.checks.length<=4&&
+    new Set(template.checks.map(item=>item?.type)).size===template.checks.length&&
+    template.checks.every(item=>item&&regionTypes.includes(item.type)&&fraction(item.threshold)),'Set a visibility threshold for each required region type.')
+}
+export function cleanTemplate(template:TemplateSettings):TemplateSettings{
+  validateTemplate(template)
+  return {name:template.name.trim(),instructions:template.instructions.trim(),
+    placements:template.placements.map(({id,version})=>({id,version})),checks:template.checks.map(({type,threshold})=>({type,threshold}))}
+}
 export function validate(c:Campaign){
   requireInput(c&&typeof c.name==='string'&&c.name.trim()&&Array.isArray(c.placements)&&Array.isArray(c.assets),'Provide a named campaign with assets and placements.')
+  if(c.template!==undefined)validateTemplate(c.template)
   requireInput(c.assets.length<=12,'Use up to 12 creative variants per campaign.')
   requireInput(c.placements.length>0&&c.placements.length<=6,'Select between one and six distinct placements.')
   const ids=new Set<string>()
@@ -232,7 +275,7 @@ export function validate(c:Campaign){
     placements.add(rule.id)
     const pinned=resolveRule(rule.id,rule.version)!
     const sameRect=(a:Rect,b:Rect)=>a&&Object.keys(rectOf(b)).every(k=>a[k as keyof Rect]===b[k as keyof Rect])
-    requireInput(rule.w===pinned.w&&rule.h===pinned.h&&rule.ratio===pinned.ratio&&sameRect(rule.safe,pinned.safe)&&sameRect(rule.bounds,pinned.bounds)&&
+    requireInput(rule.minInput?.w===pinned.minInput?.w&&rule.minInput?.h===pinned.minInput?.h&&rule.w===pinned.w&&rule.h===pinned.h&&rule.ratio===pinned.ratio&&sameRect(rule.safe,pinned.safe)&&sameRect(rule.bounds,pinned.bounds)&&
       Array.isArray(rule.zoom)&&rule.zoom.length===2&&rule.zoom.every((z,i)=>z===pinned.zoom[i])&&Array.isArray(rule.masks)&&rule.masks.length===pinned.masks.length&&
       rule.masks.every((mask,i)=>sameRect(mask,pinned.masks[i])&&mask.name===pinned.masks[i].name)&&
       (['name','verification','sourceUrl','checked','note'] as const).every(k=>rule[k]===pinned[k])&&(['dimensions','overlayGeometry','preview','creationGuideUrl'] as const).every(k=>rule.sourceEvidence?.[k]===pinned.sourceEvidence?.[k]),'Rule snapshot differs from its pinned version.')

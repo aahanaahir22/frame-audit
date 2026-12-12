@@ -16,15 +16,29 @@ import {changeSummary,people,reviewReason,type DetailedRevision,type Person,type
 function Clock({value}:{value:string}){
   return <time dateTime={value}>{new Date(value).toUTCString()}</time>
 }
-export function Evidence({data,simulated=false}:{data:DetailedRevision,simulated?:boolean}){
-  const [active,setActive]=useState('vertical-story')
+export function Evidence({data,simulated=false,person,refresh}:{data:DetailedRevision,simulated?:boolean,
+  person?:Person|null,refresh?:()=>Promise<unknown>}){
+  const [pin,setPin]=useState({x:50,y:50})
+  const [chosenPin,setChosenPin]=useState<string>()
+  const [commentError,setCommentError]=useState('')
+  const [commentBusy,setCommentBusy]=useState(false)
+  async function postComment(path:string,values:unknown){
+    setCommentBusy(true);setCommentError('')
+    try{await reviewRequest(path,values);await refresh?.();return true}
+    catch(error){setCommentError((error as Error).message);return false}
+    finally{setCommentBusy(false)}
+  }
+  const [active,setActive]=useState(()=>typeof window==='undefined'?'vertical-story':new URLSearchParams(location.search).get('placement')??'vertical-story')
   const [mode,setMode]=useState<'before'|'applied'>('applied')
   const [marked,setMarked]=useState<string>()
   const row=data.audit.placements.find(r=>r.rule.id===active)??data.audit.placements[0]
   const asset=data.workspace.assets.find(a=>a.id===row.asset?.id)
   const original=asset?.id==='flagship'&&row.rule.id==='vertical-story'?{...initial,x:0}:initial
   const crop=asset?cropFor(asset,row.rule,mode==='before'?original:row.position):null
-  return <div className="release-grid review-grid">
+  const comments=data.comments?.filter(comment=>comment.revision===data.id&&comment.placement===row.rule.id)??[]
+  const earlier=data.comments?.filter(comment=>comment.revision!==data.id)??[]
+  const canComment=person?.role==='reviewer'&&data.status==='In review'&&data.submittedBy?.id!==person.id&&!!asset
+  return <><div className="release-grid review-grid">
     <aside className="placement-list" aria-label="Revision placements"><h3>Placement evidence</h3>
       {data.audit.placements.map(item=><button key={item.rule.id} aria-pressed={row.rule.id===item.rule.id} onClick={()=>{setActive(item.rule.id);setMarked(undefined)}}>
         <span><strong>{item.rule.name}</strong><small>{item.rule.ratio} · v{item.rule.version}</small></span><span className={item.verdict==='Ready'?'pass':'flag'}>{item.verdict}</span>
@@ -33,7 +47,15 @@ export function Evidence({data,simulated=false}:{data:DetailedRevision,simulated
     <section className="workbench" aria-label="Revision artwork">
       <div className="stage-bar mono"><span>{row.rule.name}</span><span>{row.rule.verification} guide</span></div>
       <div className="frame-stage">{asset&&crop?<Frame asset={asset} rule={row.rule} crop={crop} selected={marked} conflicts={row.proof?.conflicts} marking={false}
-        binding={{role:'img','aria-label':row.rule.name+' '+mode+' artwork with diagnostic guides'}}/>:<p>No artwork assigned.</p>}</div>
+        pins={mode==='applied'?[...comments.map(comment=>({...comment,active:chosenPin===comment.id})),
+          ...(canComment&&!marked?[{x:pin.x/100,y:pin.y/100,active:true}]:[])]:[]}
+        binding={{role:'img','aria-label':row.rule.name+' '+mode+' artwork with diagnostic guides',
+          onClick:canComment&&mode==='applied'?event=>{
+            const rect=event.currentTarget.getBoundingClientRect()
+            setMarked(undefined)
+            setPin({x:Math.max(0,Math.min(100,Math.round((event.clientX-rect.left)/rect.width*100))),
+              y:Math.max(0,Math.min(100,Math.round((event.clientY-rect.top)/rect.height*100)))})
+          }:undefined}}/>:<p>No artwork assigned.</p>}</div>
       <div className="control-bar">
         <button className="outline" aria-pressed={mode==='before'} onClick={()=>setMode('before')}>Original crop</button>
         <button className="outline" aria-pressed={mode==='applied'} onClick={()=>setMode('applied')}>Applied crop</button>
@@ -55,8 +77,53 @@ export function Evidence({data,simulated=false}:{data:DetailedRevision,simulated
       </details>
     </aside>
   </div>
+  {!simulated&&data.submittedAt&&<section className="review-feedback" aria-labelledby="review-feedback">
+    <h3 id="review-feedback">Placement feedback · {row.rule.name}</h3>
+    {commentError&&<p role="alert">{commentError}</p>}
+    {!comments.length&&<p>No feedback on this placement yet.</p>}
+    <ul>{comments.map(comment=><li key={comment.id}>
+      <button className="text-button" aria-pressed={chosenPin===comment.id} onClick={()=>{
+        setMode('applied');setChosenPin(comment.id)
+      }}>Show pin · {Math.round(comment.x*100)}%, {Math.round(comment.y*100)}%</button>
+      <p>{comment.message}</p>
+      <small>{comment.author} · <Clock value={comment.createdAt}/> · {comment.resolvedAt?'Resolved':'Open'}{comment.blocking?' · Blocking':''}</small>
+      {!comment.resolvedAt&&person?.role==='reviewer'&&<button className="outline" disabled={commentBusy}
+        onClick={()=>void postComment('revisions/'+comment.revision+'/resolve-comment',{comment:comment.id})}>Resolve feedback</button>}
+    </li>)}</ul>
+    {canComment&&<form key={row.rule.id} onSubmit={async event=>{
+      event.preventDefault()
+      const form=event.currentTarget
+      const fields=new FormData(form)
+      if(await postComment('revisions/'+data.id+'/comments',{placement:row.rule.id,regionId:marked??null,
+        x:pin.x/100,y:pin.y/100,message:fields.get('comment'),blocking:fields.has('blocking')}))form.reset()
+    }}>
+      <p>Choose a region in the diagnostics, click the applied crop, or enter a position as a percentage.</p>
+      {marked?<p>Region selected · {asset?.regions.find(region=>region.id===marked)?.name}
+        <button className="text-button" type="button" onClick={()=>setMarked(undefined)}>Use crop coordinates</button></p>:
+        <div className="pin-inputs">
+          <label>Across (%)<input type="number" min={0} max={100} required value={pin.x}
+            onChange={event=>{setMode('applied');setPin({...pin,x:event.target.valueAsNumber||0})}}/></label>
+          <label>Down (%)<input type="number" min={0} max={100} required value={pin.y}
+            onChange={event=>{setMode('applied');setPin({...pin,y:event.target.valueAsNumber||0})}}/></label>
+        </div>}
+      <label>Comment<textarea name="comment" required maxLength={1000}/></label>
+      <label><input type="checkbox" name="blocking"/> Block approval until resolved</label>
+      <button className="outline" disabled={commentBusy}>Add feedback</button>
+    </form>}
+  </section>}
+  {!!earlier.length&&<details className="review-feedback" open={earlier.some(comment=>comment.blocking&&!comment.resolvedAt)}>
+    <summary>Earlier feedback ({earlier.length})</summary>
+    <ul>{earlier.map(comment=><li key={comment.id}>
+      <a href={scoped('/review?revision='+comment.revision+'&placement='+encodeURIComponent(comment.placement)+'#review-feedback')}>Revision {comment.revisionNumber} · {comment.placement}</a>
+      <p>{comment.message} · {comment.resolvedAt?'Resolved':comment.blocking?'Open blocker':'Open'}</p>
+      {!comment.resolvedAt&&person?.role==='reviewer'&&<button className="outline" disabled={commentBusy}
+        onClick={()=>void postComment('revisions/'+comment.revision+'/resolve-comment',{comment:comment.id})}>Resolve feedback</button>}
+    </li>)}</ul>
+  </details>}
+  </>
 }
-function Detail({data,simulated=false,children}:{data:DetailedRevision,simulated?:boolean,children?:React.ReactNode}){
+function Detail({data,simulated=false,children,person,refresh}:{data:DetailedRevision,simulated?:boolean,children?:React.ReactNode,
+  person?:Person|null,refresh?:()=>Promise<unknown>}){
   return <article className="revision-detail">
     <div className="release-summary"><div><p className="mono">REVISION {data.number} {simulated?'· SIMULATED':''}</p>
       <span>{data.name}</span><strong className={data.status==='Approved'?'pass':''}>{data.status}</strong><span>{data.verdict} · {data.audit.summary.qualified}</span></div>
@@ -69,7 +136,7 @@ function Detail({data,simulated=false,children}:{data:DetailedRevision,simulated
     {simulated?<details className="sample-evidence">
       <summary>Inspect all six placements</summary>
       <Evidence data={data} simulated/>
-    </details>:<Evidence data={data}/>}
+    </details>:<Evidence key={data.id} data={data} person={person} refresh={refresh}/>}
   </article>
 }
 function initialDemo(workspace:Campaign=demoAt('ready')):DetailedRevision{
@@ -262,16 +329,20 @@ export function ReviewWorkspace({requested,demoMode,openEditor,fromInspector}:{r
           onClick={async()=>{setError('');setReason('');setChange(false);setCopied(false);try{if(await refresh(row.id))window.history.replaceState(null,'',scoped('/review?revision='+row.id))}catch(e){setError((e as Error).message)}}}>
           Revision {row.number} · {row.status}{row.decision&&<small>{row.decision.by.name} · <Clock value={row.decision.at}/></small>}
         </button>)}</nav>
-        {!detail?<p>There are no visible revisions yet.</p>:<Detail data={detail}>
+        {!detail?<p>There are no visible revisions yet.</p>:<Detail data={detail} person={person} refresh={()=>refresh(detail.id)}>
           <p className="visually-hidden" role="status">Revision {detail.number} · {detail.status}</p>
           <motion.div className="review-decision" key={detail.id+detail.status} initial={reduced?false:{opacity:.35,y:6}}
             animate={{opacity:1,y:0}} transition={{duration:.22}}>
+            {detail.status==='Approved'&&<a className="primary"
+              href={scoped('/api/review/revisions/'+detail.id+'/launch-pack')}>Download launch pack</a>}
             {detail.status==='Approved'&&(['html','json'] as const).map(format=><a key={format} className="outline"
               href={scoped('/api/review/revisions/'+detail.id+'/receipt/'+format)}>Release receipt · {format.toUpperCase()}</a>)}
             {detail.status==='Approved'&&<p className="receipt-context">Receipt for <code>{detail.id}</code>. <a href="https://github.com/aahanaahir22/frame-audit/blob/main/docs/release-operations.md#launch-gate">Verify for launch ↗</a></p>}
             {detail.submittedAt&&<button className="outline" onClick={async()=>{try{await navigator.clipboard.writeText(location.origin+scoped('/review?revision='+detail.id));setCopied(true)}catch{setError('Copy the revision URL from your address bar.')}}}>{copied?'Link copied':'Copy review link'}</button>}
             {person.role==='reviewer'&&detail.status==='In review'&&<>
-              <button className="primary" disabled={busy} onClick={()=>void decide('approve')}>Approve revision</button>
+              {detail.comments?.some(comment=>comment.blocking&&!comment.resolvedAt)&&<p role="status">Resolve open blocking feedback before approval.</p>}
+              <button className="primary" disabled={busy||detail.comments?.some(comment=>comment.blocking&&!comment.resolvedAt)}
+                onClick={()=>void decide('approve')}>Approve revision</button>
               <button className="outline" aria-expanded={change} onClick={()=>setChange(!change)}>Request changes</button>
               {change&&<form onSubmit={e=>{e.preventDefault();void decide('request_changes')}}>
                 <label>Reason for changes<textarea value={reason} onChange={e=>setReason(e.target.value)} required minLength={12} maxLength={1000}/></label>

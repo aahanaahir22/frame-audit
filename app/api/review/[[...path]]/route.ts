@@ -1,5 +1,5 @@
 import {NextRequest,NextResponse} from 'next/server'
-import {acceptInvite,artworkPart,campaignId,invite,listMembers,membership,memberships,updateMember,decide,finishArtwork,getArtwork,getEvidence,hasArtwork,login,logout,requireRole,revision,revisions,ReviewError,saveDraft,submit,uploadPart,validHash} from '../../../../lib/review/server'
+import {acceptInvite,createCampaign,saveTemplate,templates,addComment,resolveComment,artworkPart,campaignId,invite,listMembers,membership,memberships,updateMember,decide,finishArtwork,getArtwork,getEvidence,launchPack,hasArtwork,login,logout,requireRole,revision,revisions,ReviewError,saveDraft,submit,uploadPart,validHash} from '../../../../lib/review/server'
 
 import {createReceipt,receiptHtml} from '../../../../lib/review/receipt'
 
@@ -57,8 +57,15 @@ export async function GET(req:NextRequest,{params}:Context){
       return json({person,workspaces,workspace:current})
     }
     const user=await actor(req)
+    if(kind==='templates'&&!id)return json({templates:await templates(user)})
     if(kind==='members')return json({members:await listMembers(user)})
     if(kind==='revisions'&&!id)return json({revisions:await revisions(user)})
+    if(kind==='revisions'&&id&&detail==='launch-pack'&&!mode){
+      const pack=await launchPack(id,user)
+      return new NextResponse(new Uint8Array(pack.bytes),{headers:{...cache,'Content-Type':'application/zip',
+        'Content-Disposition':'attachment; filename="'+pack.name+'"','X-Frame-Audit-Export':pack.exportId,
+        'X-Content-Type-Options':'nosniff'}})
+    }
     if(kind==='revisions'&&id&&detail==='receipt'&&(mode==='json'||mode==='html')){
       const data=await revision(id,user)
       if(data.status!=='Approved')throw new ReviewError('The exact revision must be approved before a release receipt is available.',409)
@@ -106,6 +113,11 @@ export async function POST(req:NextRequest,{params}:Context){
       return json(await acceptInvite(input?.token,input?.name,input?.password,req.headers))
     }
     const user=await actor(req)
+    if(kind==='templates'&&!id)return json({template:await saveTemplate(user,await payload(req))})
+    if(kind==='campaigns'&&!id){
+      const input=await payload(req)
+      return json(await createCampaign(user,input?.name,input?.template,input?.version),201)
+    }
     if(kind==='members'&&id==='invite'){
       const input=await payload(req)
       return json({token:await invite(user,input?.email,input?.role)})
@@ -131,6 +143,14 @@ export async function POST(req:NextRequest,{params}:Context){
       const input=await payload(req)
       if(!input?.workspace)throw new ReviewError('A campaign is required.',400)
       return json({revision:await saveDraft(user,input)})
+    }
+    if(kind==='revisions'&&id&&detail==='comments'){
+      await addComment(user,id,await payload(req))
+      return json({revision:await revision(id,user)})
+    }
+    if(kind==='revisions'&&id&&detail==='resolve-comment'){
+      await resolveComment(user,id,(await payload(req))?.comment)
+      return json({updated:true})
     }
     if(kind==='revisions'&&id&&detail==='submit'){
       requireRole(user,'marketer')

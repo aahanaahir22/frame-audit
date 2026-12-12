@@ -3,12 +3,13 @@ import {scoped} from '../lib/review/scope'
 import {animate,LayoutGroup,motion,useReducedMotion} from 'motion/react'
 import {useCallback,useEffect,useMemo,useRef,useState,type KeyboardEvent,type PointerEvent} from 'react'
 import {Hero} from './hero'
+import {BatchMatrix} from './batch-matrix'
 import {ReviewControls} from './review-controls'
 import Link from 'next/link'
 import {Frame} from './canvas'
 import {drawRegion,initial,limit,pct,projectGuide,type Position,type Rect} from '../lib/audit'
 import {auditCampaign,cropFor,explainRegion,pan,regionTypes,ruleRegistry,rules,sourcedRules,sourceBox,validate,type Asset,type Campaign,type Mark,type PlacementResult,type RegionType,type Verdict} from '../lib/batch'
-import {demo,redesign} from '../lib/fixture'
+import {batchDemo,demo,redesign} from '../lib/fixture'
 import {loadAudit,readLocalImage,saveAudit,saveDemoReview} from '../lib/storage'
 import {exportAudit} from '../lib/export'
 
@@ -53,7 +54,7 @@ export function Studio(){
   const [workspaceVisible,setWorkspaceVisible]=useState(false)
   const [showTools,setShowTools]=useState(false)
   const guided=demoActive&&!showTools
-  const loadShared=useCallback((value:Campaign)=>{setDemoActive(false);setWorkspaceVisible(true);setCampaign(value);setActive('vertical-story');setRegion(undefined)},[])
+  const loadShared=useCallback((value:Campaign)=>{setDemoActive(false);setWorkspaceVisible(true);setCampaign(value);setActive(value.placements[0].rule.id);setRegion(undefined);if(!value.assets.length)setBatchOpen(true)},[])
   const [active,setActive]=useState('vertical-story')
   const [region,setRegion]=useState<string>()
   const [marking,setMarking]=useState(false)
@@ -63,6 +64,10 @@ export function Studio(){
   const [positionPreview,setPositionPreview]=useState<Position|null>(null)
   const [draft,setDraft]=useState<Rect|null>(null)
   const [busy,setBusy]=useState(false)
+  const [batchOpen,setBatchOpen]=useState(false)
+  const [batchFiles,setBatchFiles]=useState<{name:string,message:string}[]>([])
+  const batchPicker=useRef<HTMLInputElement>(null)
+  const decoding=useRef(false)
   const [notice,setNotice]=useState('')
   const [ready,setReady]=useState(false)
   const [previous,setPrevious]=useState<Position|null>(null)
@@ -85,7 +90,7 @@ export function Studio(){
       if(!mounted||enteredWorkspace.current||!saved||new URLSearchParams(location.search).get('edit')==='latest')return
       validate(saved)
       setCampaign(saved)
-      if(saved.assets.some(asset=>asset.src.startsWith('data:image/')))setWorkspaceVisible(true)
+      if(saved.assets.some(asset=>asset.src.startsWith('data:image/'))||saved.assets.length===3)setWorkspaceVisible(true)
       if(!saved.placements.some(p=>p.rule.id==='vertical-story'))setActive(saved.placements[0].rule.id)
     }).catch(()=>{if(mounted)setNotice('The saved workspace could not be loaded. Start a demo or upload a creative.')})
       .finally(()=>{if(mounted)setReady(true)})
@@ -151,6 +156,51 @@ export function Studio(){
   function openUpload(mode:'new'|'variant'){
     uploadMode.current=mode;file.current?.click()
   }
+  async function uploadBatch(files:FileList|null){
+    if(!files?.length||decoding.current||busy)return
+    decoding.current=true
+    setBusy(true)
+    const starting=demoActive||!workspaceVisible
+    const assets=starting?[]:campaign.assets
+    const accepted:Asset[]=[]
+    const total=files.length
+    const chosen=Array.from(files).slice(0,24)
+    setBatchFiles(chosen.map(file=>({name:file.name,message:'Queued'})))
+    try{
+      for(const [index,image] of chosen.entries()){
+        function result(message:string){
+          setBatchFiles(rows=>rows.map((row,i)=>i===index?{...row,message}:row))
+        }
+        result('Checking image')
+        try{
+          const candidate=await readLocalImage(image)
+          const existing=[...assets,...accepted]
+          const fingerprint=existing.some(item=>item.src.startsWith('/api/review/artwork/'))?
+            Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await image.arrayBuffer())),byte=>byte.toString(16).padStart(2,'0')).join(''):null
+          if(existing.some(item=>item.src===candidate.src||item.src==='/api/review/artwork/'+fingerprint)){
+            result('Duplicate file skipped')
+          }else if(assets.length+accepted.length>=12){
+            result('Campaign limit reached')
+          }else{
+            accepted.push(candidate)
+            result('Added')
+          }
+        }catch(error){result((error as Error).message)}
+      }
+      if(accepted.length){
+        enteredWorkspace.current=true
+        setDemoActive(false)
+        setCampaign(old=>starting?{name:'Untitled campaign',assets:accepted,
+          placements:rules.map(rule=>({rule,assetId:null,position:initial}))}:
+          {...old,assets:[...old.assets,...accepted]})
+        openWorkspace()
+      }
+      setNotice(chosen.length<total?'Select up to 24 files per import. A campaign can hold 12 variants.':'')
+    }finally{
+      decoding.current=false
+      setBusy(false)
+    }
+  }
   async function upload(image:File){
     if(uploadMode.current==='variant'&&campaign.assets.length>=12){setNotice('A campaign can hold up to 12 creative variants.');return}
     setBusy(true);setNotice('')
@@ -158,7 +208,9 @@ export function Studio(){
       const variant=await readLocalImage(image)
       if(uploadMode.current==='new'){
         enteredWorkspace.current=true
-        setDemoActive(false);setCampaign({name:variant.name,assets:[variant],placements:rules.map(rule=>({rule,assetId:variant.id,position:initial}))})
+        setDemoActive(false)
+        setCampaign(old=>old.template?{...old,assets:[variant],placements:old.placements.map(item=>({...item,assetId:variant.id,position:initial}))}:
+          {name:variant.name,assets:[variant],placements:rules.map(rule=>({rule,assetId:variant.id,position:initial}))})
         select('square-feed')
       }else if(uploadMode.current==='replace'&&asset){
         setCampaign(old=>({...old,assets:old.assets.map(item=>item.id===asset.id?{...variant,id:item.id,regions:item.regions}:item)}))
@@ -261,11 +313,23 @@ export function Studio(){
   }
 
   return <main className="public-studio">
-    <Hero onSample={launchDemo} onUpload={()=>openUpload('new')} onInspect={()=>{
-      setShowTools(true);openWorkspace()
+    <Hero onSample={launchDemo} onUpload={()=>{
+      if(!workspaceVisible||demoActive){
+        enteredWorkspace.current=true
+        setCampaign({name:'Untitled campaign',assets:[],placements:rules.map(rule=>({rule,assetId:null,position:initial}))})
+        setDemoActive(false)
+        select('square-feed')
+      }
+      setBatchOpen(true)
+      openWorkspace()
     }}/>
     <input ref={file} type="file" aria-label="Creative image file" accept="image/png,image/jpeg,image/webp" className="visually-hidden" tabIndex={-1}
       onChange={e=>{const image=e.target.files?.[0];e.target.value='';if(image)void upload(image)}}/>
+    <input ref={batchPicker} type="file" multiple accept="image/png,image/jpeg,image/webp" aria-label="Batch creative files"
+      className="visually-hidden" tabIndex={-1} onChange={event=>{
+        void uploadBatch(event.target.files)
+        event.target.value=''
+      }}/>
     {workspaceVisible&&<section className={`audit release ${guided?'guided-studio':''}`} id="audit" ref={section} tabIndex={-1} aria-labelledby="release-heading">
       <header className="audit-header">
         <div><h2 id="release-heading">{campaign.name}</h2>{guided&&<p className="guided-caption">Sample campaign · Simulated placement guides</p>}</div>
@@ -273,6 +337,7 @@ export function Studio(){
           {showTools?'Back to guided view':'Show all placements and tools'}
         </button>}
         {!guided&&<div className="audit-actions">
+          <button className="outline" aria-expanded={batchOpen} aria-controls="batch-audit" onClick={()=>setBatchOpen(!batchOpen)}>Multi-asset audit</button>
           <button className="outline" disabled={busy} onClick={()=>openUpload('variant')}>Upload variant</button>
           <button className="outline" disabled={busy} onClick={async()=>{
             setBusy(true);setNotice('')
@@ -282,9 +347,50 @@ export function Studio(){
           }}>Export campaign report</button>
         </div>}
       </header>
+      {!guided&&batchOpen&&<section id="batch-audit" className="batch-audit" aria-labelledby="batch-title">
+        <h3 id="batch-title">Multi-asset audit</h3>
+        {campaign.template&&<p><strong>{campaign.template.name}</strong> · {campaign.template.instructions||'Confirm each required region before submitting.'}</p>}
+        <label>Campaign name <input maxLength={160} value={campaign.name==='Untitled campaign'?'':campaign.name}
+          placeholder="Untitled campaign" onChange={event=>setCampaign(old=>({...old,name:event.target.value.trim()?event.target.value:'Untitled campaign'}))}/></label>
+        <div className="batch-drop" onDragOver={event=>event.preventDefault()} onDrop={event=>{
+          event.preventDefault();void uploadBatch(event.dataTransfer.files)
+        }}>
+          <button className="outline" disabled={busy} onClick={()=>batchPicker.current?.click()}>Add campaign images</button>
+          {!campaign.assets.length&&<><button className="text-button" disabled={busy} onClick={()=>openUpload('new')}>Check one image</button>
+            {!shared&&<button className="text-button" disabled={busy} onClick={()=>{setCampaign(batchDemo());select('vertical-story')}}>Load three sample creatives</button>}</>}
+          <p>Or drop PNG, JPEG, or WebP files here. Up to 12 creatives per campaign.</p>
+        </div>
+        {batchFiles.length>0&&<ul aria-label="Upload results" aria-live="polite">
+          {batchFiles.map((item,index)=><li key={index}><strong>{item.name}</strong> · {item.message}</li>)}
+        </ul>}
+        <details className="rule-details">
+          <summary>Choose placements ({campaign.placements.length})</summary>
+          {[...rules,...sourcedRules].map(guide=>{
+            const included=campaign.placements.some(item=>item.rule.id===guide.id)
+            return <label className="batch-placement" key={guide.id}><input type="checkbox" checked={included}
+              disabled={included?campaign.placements.length===1:campaign.placements.length===6}
+              onChange={()=>setCampaign(old=>({...old,placements:included?old.placements.filter(item=>item.rule.id!==guide.id):
+                [...old.placements,{rule:guide,assetId:null,position:initial}]}))}/> {guide.name}</label>
+          })}
+        </details>
+        {batch.placements.some(item=>item.verdict!=='Ready')&&<button className="text-button" onClick={()=>{
+          const unresolved=batch.placements.find(item=>item.verdict!=='Ready')!
+          select(unresolved.rule.id)
+          requestAnimationFrame(()=>document.getElementById('inspector-tools')?.focus())
+        }}>Go to next placement that needs attention</button>}
+        <BatchMatrix campaign={campaign} audit={batch} open={(placement,assetId)=>{
+          select(placement)
+          if(assetId&&campaign.placements.find(item=>item.rule.id===placement)?.assetId!==assetId){
+            setCampaign(old=>({...old,placements:old.placements.map(item=>item.rule.id===placement?
+              {...item,assetId,position:initial}:item)}))
+          }
+          requestAnimationFrame(()=>document.getElementById('inspector-tools')?.focus())
+        }}/>
+      </section>}
       {demoActive&&<section className="sample-guide" aria-labelledby="sample-guide-title">
         <div>
-          <h3 id="sample-guide-title">Step {guideStep+1} of 3</h3>
+          <p className="mono">Step {guideStep+1} of 3</p>
+          <h3 id="sample-guide-title">{['Bring the offer back','Make the wide ad fit','Review the repaired campaign'][guideStep]}</h3>
           <ol aria-label="Sample steps">
             {['Fix the Story crop','Fit the wide ad','Review the result'].map((label,index)=><li key={label}
               aria-current={index===guideStep?'step':undefined}>
@@ -320,7 +426,7 @@ export function Studio(){
           <li className={statusClass(status)} key={status}><strong>{n}</strong> {status}</li>)}</ul>
       </div>
       {notice&&<p className="notice" role="status">{notice}</p>}
-      <div className="release-grid" id="inspector-tools" hidden={guided&&batch.summary.verdict==='Ready for review'}>
+      <div className="release-grid" id="inspector-tools" tabIndex={-1} hidden={guided&&batch.summary.verdict==='Ready for review'}>
         <aside className="placement-list" aria-label="Placements" hidden={guided}><h3>Placements</h3>
           <label className="mobile-placement">Placement <select aria-label="Placement" value={rule.id} onChange={e=>select(e.target.value)}>
             {batch.placements.map(item=><option key={item.rule.id} value={item.rule.id}>{item.rule.name} · {item.verdict}</option>)}
@@ -452,16 +558,21 @@ export function Studio(){
         </aside>
       </div>
     </section>}
-    <section className="public-evidence" aria-labelledby="public-evidence-title">
-      <div>
-        <h2 id="public-evidence-title">Engineering evidence</h2>
-        <p>See how crop decisions are reproduced and how an approval stays tied to one revision.</p>
-      </div>
+    <section className="launch-sequence" aria-labelledby="launch-sequence-title">
+      <header>
+        <h2 id="launch-sequence-title">From ad artwork<br/>to approved files.</h2>
+        <p>Frame Audit follows the creative through each placement and keeps the final approval tied to the artwork that was checked.</p>
+      </header>
+      <ol>
+        <li><span className="mono">01 / Inspect</span><h3>Find what’s missing.</h3><p>Pick a format and see if the crop hides your offer, logo, CTA, or disclaimer.</p></li>
+        <li><span className="mono">02 / Repair</span><h3>See what the fix gets back.</h3><p>Compare the original with a suggested crop, or swap in artwork built for that format.</p></li>
+        <li><span className="mono">03 / Approve</span><h3>Ship the reviewed files.</h3><p>Review the exact revision. Approved campaigns export placement-ready images and a signed manifest.</p></li>
+      </ol>
       <div className="evidence-links">
-        <Link href="/case-study">Read the case study</Link>
-        <Link href="/review/evaluation">View audit results</Link>
+        <Link href="/case-study">Read the engineering case study</Link>
+        <Link href="/review/evaluation">See how the checks were tested</Link>
       </div>
     </section>
-    <footer><span>FRAME AUDIT</span><Link href="/review?demo=1">Guided review demo</Link><Link href="/review/evaluation">Evaluation</Link><Link href="/review">Review workspace</Link><a href="#top">Back to top</a></footer>
+    <footer><a href="#top" className="brand"><i aria-hidden="true"/>Frame Audit</a><Link href="/review?demo=1">Guided review demo</Link><Link href="/review">Team workspace</Link><a href="#top">Back to top ↑</a></footer>
   </main>
 }

@@ -22,7 +22,7 @@ function subscribeMotion(update:()=>void){
   return () => media.removeEventListener('change',update)
 }
 
-export function Hero({onSample, onUpload}: {onSample: () => void, onUpload: () => void}){
+export function Hero({onSample, onUpload, onInspect}: {onSample: () => void, onUpload: () => void, onInspect: () => void}){
   preload(heroArtwork,{as:'image',fetchPriority:'high'})
   const reduced = useSyncExternalStore(subscribeMotion,prefersReduced,()=>false)
   const [playing, setPlaying] = useState(false)
@@ -72,24 +72,25 @@ export function Hero({onSample, onUpload}: {onSample: () => void, onUpload: () =
     return () => window.clearTimeout(timer)
   }, [index, playing, reduced, visible, tabVisible, storyboard])
 
-  return <section className="hero" id="top" aria-labelledby="hero-title">
+  return <section className="hero demo-entrance" id="top" aria-labelledby="hero-title">
     <header className="masthead">
       <a className="brand" href="#top"><i aria-hidden="true"/>FRAME<span>AUDIT</span></a>
       <nav aria-label="Main navigation"><a className="masthead-link" href="/case-study">How it works</a><a className="masthead-link" href="/review">Team sign-in</a></nav>
     </header>
     <div className="hero-body">
       <div className="hero-copy">
-        <p className="mono kicker"><span/> Ad preview & approval</p>
-        <h1 id="hero-title">See what gets cut off <em>when your ad resizes.</em></h1>
-        <p>Check one campaign in six ad formats. Fix the crops that hide key details, then see exactly which version your team approved.</p>
+        <p className="mono kicker"><span/> AD CREATIVE QA</p>
+        <h1 id="hero-title">One ad. Six formats.<br/>See what gets cut off.</h1>
+        <p>Follow a sample concert ad from its first crop to an approved revision.</p>
         <div className="hero-actions">
           <button className="primary" onClick={() => {setPlaying(false); onSample()}}>Try the sample campaign <span aria-hidden="true">↘</span></button>
-          <button className="text-button" onClick={() => {setPlaying(false); onUpload()}}>Check your own image</button>
+          <button className="outline" onClick={() => {setPlaying(false); onUpload()}}>Check your own image</button>
         </div>
-        <p className="guest-note">No account needed. The sample takes about 90 seconds.</p>
+        <p className="guest-note">Sample campaign · No account needed</p>
+        <button className="text-button inspector-entry" onClick={onInspect}>Open the full inspector</button>
       </div>
       <div className="projection" ref={projection}>
-        <div className="projection-head mono"><span>NIGHT SIGNAL</span><span>SIMULATED PLACEMENT</span></div>
+        <div className="projection-head mono"><span>NIGHT SIGNAL</span><span>STORY CROP PREVIEW</span></div>
         <div className="projection-window">
           <svg viewBox="-30 -30 1060 1060" role="img" aria-label={`Night Signal artwork in ${frame.rule.name}`}>
             <defs><clipPath id={clip}><rect {...coordinates(crop)}/></clipPath></defs>

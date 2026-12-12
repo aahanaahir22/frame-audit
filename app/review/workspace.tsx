@@ -66,7 +66,10 @@ function Detail({data,simulated=false,children}:{data:DetailedRevision,simulated
     {data.decision?.reason&&<p className="notice">Requested changes: {data.decision.reason}</p>}
     <ul className="change-list" aria-label="Revision changes">{data.changes.map(change=><li key={change}>{change}</li>)}</ul>
     {children}
-    <Evidence data={data} simulated={simulated}/>
+    {simulated?<details className="sample-evidence">
+      <summary>Inspect all six placements</summary>
+      <Evidence data={data} simulated/>
+    </details>:<Evidence data={data}/>}
   </article>
 }
 function initialDemo(workspace:Campaign=demoAt('ready')):DetailedRevision{

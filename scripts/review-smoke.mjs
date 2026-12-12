@@ -29,6 +29,7 @@ try{
   await marketer.getByRole('button',{name:/Try the sample campaign/}).click()
   assert.match(await marketer.locator('.release-summary').innerText(),/4 Ready\s+1 Needs edit\s+1 Blocked/)
   await picture(marketer,'00-night-signal')
+  await marketer.getByRole('button',{name:'Show all placements and tools'}).click()
   const reported=marketer.waitForEvent('download')
   await marketer.getByRole('button',{name:'Export campaign report'}).click()
   const report=await readFile(await (await reported).path(),'utf8')

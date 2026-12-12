@@ -50,7 +50,10 @@ export function Studio(){
   const [campaign,setCampaign]=useState(demo)
   const [shared,setShared]=useState(false)
   const [demoActive,setDemoActive]=useState(false)
-  const loadShared=useCallback((value:Campaign)=>{setDemoActive(false);setCampaign(value);setActive('vertical-story');setRegion(undefined)},[])
+  const [workspaceVisible,setWorkspaceVisible]=useState(false)
+  const [showTools,setShowTools]=useState(false)
+  const guided=demoActive&&!showTools
+  const loadShared=useCallback((value:Campaign)=>{setDemoActive(false);setWorkspaceVisible(true);setCampaign(value);setActive('vertical-story');setRegion(undefined)},[])
   const [active,setActive]=useState('vertical-story')
   const [region,setRegion]=useState<string>()
   const [marking,setMarking]=useState(false)
@@ -73,13 +76,16 @@ export function Studio(){
 
   useEffect(()=>{
     let mounted=true
-    if(new URLSearchParams(location.search).get('demo')==='1'){
-      setDemoActive(true);setReady(true);focus();return
+    const query=new URLSearchParams(location.search)
+    if(query.get('demo')==='1'){
+      setDemoActive(true);setReady(true);openWorkspace();return
     }
+    if(location.hash==='#audit'||query.get('edit')==='latest')setWorkspaceVisible(true)
     loadAudit().then(saved=>{
       if(!mounted||enteredWorkspace.current||!saved||new URLSearchParams(location.search).get('edit')==='latest')return
       validate(saved)
       setCampaign(saved)
+      if(saved.assets.some(asset=>asset.src.startsWith('data:image/')))setWorkspaceVisible(true)
       if(!saved.placements.some(p=>p.rule.id==='vertical-story'))setActive(saved.placements[0].rule.id)
     }).catch(()=>{if(mounted)setNotice('The saved workspace could not be loaded. Start a demo or upload a creative.')})
       .finally(()=>{if(mounted)setReady(true)})
@@ -128,6 +134,10 @@ export function Studio(){
     section.current?.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'})
     section.current?.focus({preventScroll:true})
   }
+  function openWorkspace(){
+    setWorkspaceVisible(true)
+    requestAnimationFrame(focus)
+  }
   function clearPreview(){
     setPreview(null);setVariantPreview(false);setPositionPreview(null);setDraft(null)
   }
@@ -136,7 +146,7 @@ export function Studio(){
   }
   function launchDemo(){
     enteredWorkspace.current=true
-    setDemoActive(!shared&&!new URLSearchParams(location.search).has('edit'));setCampaign(demo());select('vertical-story');focus()
+    setDemoActive(!shared&&!new URLSearchParams(location.search).has('edit'));setShowTools(false);setCampaign(demo());select('vertical-story');openWorkspace()
   }
   function openUpload(mode:'new'|'variant'){
     uploadMode.current=mode;file.current?.click()
@@ -158,8 +168,8 @@ export function Studio(){
           p.rule.id===active?{...p,assetId:variant.id,position:initial}:p)}))
         clearPreview();setRegion(undefined);setPrevious(null)
       }
-      setMarking(true);focus()
-    }catch(error){setNotice((error as Error).message);focus()}
+      setMarking(true);openWorkspace()
+    }catch(error){setNotice((error as Error).message);openWorkspace()}
     finally{setBusy(false)}
   }
   function pinRule(key:string){
@@ -181,7 +191,7 @@ export function Studio(){
     if(same(position,assignment.position)){clearPreview();return}
     if(compare){
       setRepairCount(count=>count+1)
-      requestAnimationFrame(()=>document.getElementById(demoActive?'guide-next':'artwork-editor')?.focus({preventScroll:true}))
+      requestAnimationFrame(()=>document.getElementById(demoActive?'guide-next':'artwork-editor')?.focus())
     }
     if(saveUndo)setPrevious(assignment.position)
     clearPreview()
@@ -250,14 +260,19 @@ export function Studio(){
     else addRegion(g.box)
   }
 
-  return <main>
-    <Hero onSample={launchDemo} onUpload={()=>openUpload('new')}/>
+  return <main className="public-studio">
+    <Hero onSample={launchDemo} onUpload={()=>openUpload('new')} onInspect={()=>{
+      setShowTools(true);openWorkspace()
+    }}/>
     <input ref={file} type="file" aria-label="Creative image file" accept="image/png,image/jpeg,image/webp" className="visually-hidden" tabIndex={-1}
       onChange={e=>{const image=e.target.files?.[0];e.target.value='';if(image)void upload(image)}}/>
-    <section className="audit release" id="audit" ref={section} tabIndex={-1} aria-labelledby="release-heading">
+    {workspaceVisible&&<section className={`audit release ${guided?'guided-studio':''}`} id="audit" ref={section} tabIndex={-1} aria-labelledby="release-heading">
       <header className="audit-header">
-        <div><p className="mono kicker"><span/> CAMPAIGN RELEASE GATE</p><h2 id="release-heading">{campaign.name}</h2></div>
-        <div className="audit-actions">
+        <div><h2 id="release-heading">{campaign.name}</h2>{guided&&<p className="guided-caption">Sample campaign · Simulated placement guides</p>}</div>
+        {demoActive&&<button className="text-button" aria-expanded={showTools} aria-controls="inspector-tools" onClick={()=>setShowTools(!showTools)}>
+          {showTools?'Back to guided view':'Show all placements and tools'}
+        </button>}
+        {!guided&&<div className="audit-actions">
           <button className="outline" disabled={busy} onClick={()=>openUpload('variant')}>Upload variant</button>
           <button className="outline" disabled={busy} onClick={async()=>{
             setBusy(true);setNotice('')
@@ -265,12 +280,11 @@ export function Studio(){
             catch(error){setNotice((error as Error).message)}
             finally{setBusy(false)}
           }}>Export campaign report</button>
-        </div>
+        </div>}
       </header>
       {demoActive&&<section className="sample-guide" aria-labelledby="sample-guide-title">
         <div>
-          <p className="mono">NIGHT SIGNAL · SAMPLE CAMPAIGN</p>
-          <h3 id="sample-guide-title">Get a concert ad ready to launch</h3>
+          <h3 id="sample-guide-title">Step {guideStep+1} of 3</h3>
           <ol aria-label="Sample steps">
             {['Fix the Story crop','Fit the wide ad','Review the result'].map((label,index)=><li key={label}
               aria-current={index===guideStep?'step':undefined}>
@@ -306,8 +320,8 @@ export function Studio(){
           <li className={statusClass(status)} key={status}><strong>{n}</strong> {status}</li>)}</ul>
       </div>
       {notice&&<p className="notice" role="status">{notice}</p>}
-      <div className="release-grid">
-        <aside className="placement-list" aria-label="Placements"><h3>Placements</h3>
+      <div className="release-grid" id="inspector-tools" hidden={guided&&batch.summary.verdict==='Ready for review'}>
+        <aside className="placement-list" aria-label="Placements" hidden={guided}><h3>Placements</h3>
           <label className="mobile-placement">Placement <select aria-label="Placement" value={rule.id} onChange={e=>select(e.target.value)}>
             {batch.placements.map(item=><option key={item.rule.id} value={item.rule.id}>{item.rule.name} · {item.verdict}</option>)}
           </select></label>
@@ -320,7 +334,7 @@ export function Studio(){
         </aside>
         <section className="workbench" id="artwork-editor" tabIndex={-1} aria-label="Artwork workspace">
           <div className="stage-bar mono"><span>{marking?'SOURCE REGION EDITOR':rule.name.toUpperCase()}</span><span className={statusClass(row.verdict)}>{statusText(row)}</span></div>
-          <div className="asset-line">
+          <div className="asset-line" hidden={guided}>
             <label>Assigned creative <select aria-label="Assigned creative" value={assignment.assetId??''} onChange={e=>assign(e.target.value||null)}>
               <option value="">Unassigned</option>{campaign.assets.map(a=><option key={a.id} value={a.id}>{a.name}</option>)}
             </select></label>
@@ -361,20 +375,20 @@ export function Studio(){
                 <button className="primary" onClick={()=>assign(wideVariant.id)}>Assign this artwork</button>
                 <button className="outline" onClick={clearPreview}>Close preview</button>
               </>:<>
-                <label className="scrubber">Zoom <input aria-label="Crop zoom" type="range" min={rule.zoom[0]} max={rule.zoom[1]} step=".01" value={target.zoom}
-                  onChange={e=>commit({...target,zoom:e.target.valueAsNumber})}/><output>{Math.round(target.zoom*100)}%</output></label>
-                {row.recommendation&&<button className="primary" onClick={()=>setPreview(50)}>Find best crop</button>}
-                <button className="outline" disabled={!previous} onClick={()=>{if(previous){commit(previous,false);setPrevious(null)}}}>Undo</button>
-                <details className="crop-options"><summary>Crop controls</summary>
+                {!guided&&<label className="scrubber">Zoom <input aria-label="Crop zoom" type="range" min={rule.zoom[0]} max={rule.zoom[1]} step=".01" value={target.zoom}
+                  onChange={e=>commit({...target,zoom:e.target.valueAsNumber})}/><output>{Math.round(target.zoom*100)}%</output></label>}
+                {!guided&&row.recommendation&&<button className="primary" onClick={()=>setPreview(50)}>Find best crop</button>}
+                {(!guided||previous)&&<button className="outline" disabled={!previous} onClick={()=>{if(previous){commit(previous,false);setPrevious(null)}}}>Undo</button>}
+                {!guided&&<details className="crop-options"><summary>Crop controls</summary>
                   <div className="nudge-controls" aria-label="Pan crop">{([['Left',-8,0],['Right',8,0],['Up',0,-8],['Down',0,8]] as const)
                     .map(([label,x,y])=><button className="outline" key={label} onClick={()=>commit(pan(asset,rule,target,x,y))}>Pan {label.toLowerCase()}</button>)}</div>
                   <button className="outline" onClick={()=>commit(initial)}>Reset crop</button>
-                </details>
+                </details>}
               </>}
             </>}
           </div>
         </section>
-        <aside className="findings" aria-label="Placement diagnostics">
+        <aside className="findings" aria-label="Placement diagnostics" hidden={guided}>
           <div className="finding-header"><h3>Diagnostics</h3>{asset&&<button className="text-button" onClick={()=>{clearPreview();setMarking(!marking)}}>{marking?'Back to crop':'Mark regions'}</button>}</div>
           <p className="diagnostic-reason">{row.reason}</p>
           {asset&&!marking&&<details className="guide-options"><summary>Artwork overlays</summary>
@@ -436,6 +450,16 @@ export function Studio(){
             <p>Safe area {pct(rule.safe.w)} wide × {pct(rule.safe.h)} high. {rule.masks.length?rule.masks.map(m=>m.name).join(', '):'No overlay masks.'}</p>
           </details>
         </aside>
+      </div>
+    </section>}
+    <section className="public-evidence" aria-labelledby="public-evidence-title">
+      <div>
+        <h2 id="public-evidence-title">Engineering evidence</h2>
+        <p>See how crop decisions are reproduced and how an approval stays tied to one revision.</p>
+      </div>
+      <div className="evidence-links">
+        <Link href="/case-study">Read the case study</Link>
+        <Link href="/review/evaluation">View audit results</Link>
       </div>
     </section>
     <footer><span>FRAME AUDIT</span><Link href="/review?demo=1">Guided review demo</Link><Link href="/review/evaluation">Evaluation</Link><Link href="/review">Review workspace</Link><a href="#top">Back to top</a></footer>

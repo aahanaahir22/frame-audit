@@ -4,7 +4,7 @@ Creative QA for marketing teams. Audit six ad placements, repair cropped or obsc
 
 **[Try the demo](https://frame-audit.vercel.app/)** · [Watch the walkthrough](docs/media/frame-audit-walkthrough.mp4) · [See the engineering case study](https://frame-audit.vercel.app/case-study) · [Architecture](docs/architecture.md) · [Evaluation](https://frame-audit.vercel.app/review/evaluation) · [CI](https://github.com/aahanaahir22/frame-audit/actions/workflows/frame-audit.yml)
 
-[![NIGHT SIGNAL creative and placement audit](docs/media/night-signal-demo.webp)](https://frame-audit.vercel.app/)
+[![NIGHT SIGNAL sample poster](public/night-signal.webp)](https://frame-audit.vercel.app/)
 
 ## Try it in 90 seconds
 
@@ -92,7 +92,7 @@ Chromium checks exercised the browser workflow at desktop and mobile widths, cro
 
 ## Artwork
 
-`artwork/night-signal-background.webp` is the original generated photo backdrop. `artwork/make-poster.py` typesets the original and bundled wide redesign separately from the backdrop using the installed Fontsource packages. Run it after `npm ci` with Pillow and fontTools if you need to recreate the artwork.
+The current backdrop at `artwork/night-signal-background.webp` is a concert photograph supplied for the demo. NIGHT SIGNAL is a fictional campaign. `artwork/make-poster.py` crops the photo to a square and renders the poster, wide redesign, disclosure revision, and optimized hero image using the installed Fontsource packages. Run it after `npm ci` with Pillow and fontTools to recreate the artwork. Historical walkthroughs show the earlier artwork.
 
 ## Campaign approvals
 

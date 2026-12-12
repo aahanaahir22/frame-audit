@@ -53,4 +53,8 @@ disclosure(replacement,559,"ID required")
 replacement.convert("RGB").save(root / "public" / "night-signal-disclaimer.webp", quality=93, method=6)
 disclosure(base,559)
 base.convert("RGB").save(root / "public" / "night-signal-wide.webp", quality=93, method=6)
-img.convert("RGB").save(root / "public" / "night-signal.webp", quality=93, method=6)
+poster = img.convert("RGB")
+poster.save(root / "public" / "night-signal.webp", quality=93, method=6)
+poster.resize((720, 720), Image.Resampling.LANCZOS).save(
+    root / "public" / "night-signal-hero.webp", quality=84, method=6
+)

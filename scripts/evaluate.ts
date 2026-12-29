@@ -2,6 +2,7 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {arch,cpus,platform} from 'node:os'
 import {auditCampaign,resolveRule,rules,evaluationRules,type Asset,type Campaign,type Mark,type Verdict} from '../lib/batch.ts'
 import {initial} from '../lib/audit.ts'
+import {evaluationGateFailures} from './evaluation-gate.ts'
 
 type Fixture={name:string,category:string,split:'development'|'held-out',expected:Verdict,rationale:string,campaign:Campaign}
 const region=(id:string,type:Mark['type'],x:number,y:number,w:number,h:number,required=true,threshold=1):Mark=>
@@ -93,9 +94,12 @@ function summarize(rows:typeof records){
     environment:{node:process.version,platform:platform(),arch:arch(),cpu:cpus()[0]?.model}}}
 }
 const overall=summarize(records)
-const {metrics}=overall
 const output={kind:'Synthetic QA creative geometry',...overall,runsPerCase:runs,
   heldOut:summarize(records.filter(r=>r.split==='held-out')),records}
 writeFileSync('public/frame-audit-evaluation.json',JSON.stringify(output,null,2)+'\n')
 console.log(JSON.stringify({...output,records:undefined},null,2))
-if(metrics.labelsMatched.result!==metrics.labelsMatched.total)process.exitCode=1
+const failures=[...evaluationGateFailures(output.metrics,'overall'),...evaluationGateFailures(output.heldOut.metrics,'held-out')]
+if(failures.length){
+  for(const failure of failures)console.error(failure)
+  process.exitCode=1
+}

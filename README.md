@@ -1,8 +1,19 @@
 # Frame Audit
 
-Creative QA for marketing teams. Audit six ad placements, repair cropped or obscured content, and approve the exact revision that will launch.
+**Creative QA and revision-specific release approvals** · TypeScript, Next.js, PostgreSQL and Playwright.
+
+Audit six ad placements, repair cropped or obscured content, and approve the exact artwork revision that will launch. The same audit engine powers the browser inspector and CLI release gate.
 
 **[Try the demo](https://frame-audit.vercel.app/)** · [Watch the walkthrough](docs/media/frame-audit-walkthrough.mp4) · [See the engineering case study](https://frame-audit.vercel.app/case-study) · [Architecture](docs/architecture.md) · [Evaluation](https://frame-audit.vercel.app/review/evaluation) · [CI](https://github.com/aahanaahir22/frame-audit/actions/workflows/frame-audit.yml)
+
+| Verified on labeled synthetic fixtures | Result |
+|---|---:|
+| Expected placement verdicts matched | 72/72 |
+| Held-out placement verdicts matched | 24/24 |
+| Repairable crops fixed and re-audited | 24/24 |
+| Required-content failures missed | 0/48 |
+
+[Reproduce the evaluation](docs/final-verification.md) · The public artwork and placement guides are fictional/simulated, not a live ad-platform launch.
 
 [![NIGHT SIGNAL sample poster](public/night-signal.webp)](https://frame-audit.vercel.app/)
 
